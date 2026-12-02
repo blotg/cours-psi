@@ -75,6 +75,14 @@ commandes:
     exemple: "moyenne = np.mean(x: array) -> float"
     commentaire: valeur moyenne des éléments du tableau
 
+  numpy.std:
+    exemple: "s = np.std(x: array, ddof=1) -> float"
+    commentaire: écart-type expérimental des éléments du tableau (`ddof=1` pour diviser par $n-1$)
+
+  numpy.polyfit:
+    exemple: "a, b = np.polyfit(x: array, y: array, 1) -> array"
+    commentaire: régression linéaire ; coefficients de la droite $y = a x + b$ la plus proche des points (`2`, `3`… pour un polynôme de degré supérieur)
+
   numpy.clip:
     exemple: "y = np.clip(x: array, mini: float, maxi: float) -> array"
     commentaire: "écrête le tableau terme à terme ; les valeurs inférieures à `mini` sont remplacées par `mini`, celles supérieures à `maxi` par `maxi`"
@@ -102,6 +110,10 @@ commandes:
       - plt.plot(x, y)
       - "plt.plot(x, y, format: str)"
     commentaire: trace `y` en fonction de `x` ; `format` (ex. `"r+"`, `"g-"`) fixe couleur et style
+
+  matplotlib.pyplot.errorbar:
+    exemple: "plt.errorbar(x, y, xerr: array, yerr: array, fmt: str)"
+    commentaire: comme `plot`, avec des barres d'incertitude de demi-largeur `xerr` et `yerr` ; `fmt="+"` pour ne pas relier les points
 
   matplotlib.pyplot.semilogx:
     exemple: plt.semilogx(x, y)
