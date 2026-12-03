@@ -1,3 +1,34 @@
+
+\element{CONV3.contacteur}{
+  \begin{questionmult}{contacteurEntrefer}\bareme{haut=2,p=0}
+    Dans un contacteur électromagnétique en translation alimenté par un courant constant, hors saturation, lorsque l'épaisseur des entrefers diminue,
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{l'inductance du bobinage augmente.}
+        \bonne{l'énergie magnétique augmente.}
+        \bonne{le champ magnétique dans l'entrefer augmente.}
+        \bonne{la norme de la force électromagnétique augmente.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.contacteur}{
+  \begin{questionmult}{contacteurForce}\bareme{haut=2,p=0}
+    Dans un contacteur électromagnétique en translation, la force électromagnétique subie par la partie mobile
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{est attractive.}
+        \bonne{tend à diminuer l'épaisseur des entrefers.}
+        \bonne{tend à augmenter l'énergie magnétique, à courant constant.}
+        \mauvaise{change de sens lorsque le courant change de signe.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.contacteur}{cyclic}
+
+% Machine synchrone
+
 \element{CONV3.MSconstitution}{
   \begin{question}{MSconstitutionRotor}\bareme{1}
     Combien de circuits distincts sont enroulés sur le rotor d'une machine synchrone diphasée ?
@@ -26,6 +57,34 @@
 }
 \setgroupmode{CONV3.MSconstitution}{cyclic}
 
+\element{CONV3.induit}{
+  \begin{questionmult}{induitMS}\bareme{haut=2,p=0}
+    Dans une machine synchrone,
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{l'inducteur est le rotor.}
+        \bonne{le courant rotorique est continu.}
+        \bonne{les courants statoriques sont sinusoïdaux.}
+        \mauvaise{l'induit est le rotor.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.induit}{
+  \begin{questionmult}{induitMCC}\bareme{haut=2,p=0}
+    Dans une machine à courant continu,
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{l'inducteur est le stator.}
+        \bonne{l'induit est le rotor.}
+        \bonne{le courant inducteur est continu.}
+        \mauvaise{l'induit est le stator.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.induit}{cyclic}
+
 \element{CONV3.synchronisme}{
   \begin{question}{synchronisme1}\bareme{1}
     La condition de synchronisme stipule que, si la pulsation des courants statoriques et la vitesse angulaire du rotor sont différentes,
@@ -39,36 +98,48 @@
     % \end{multicols}
   \end{question}
 }
+\element{CONV3.synchronisme}{
+  \begin{question}{synchronisme50Hz}\bareme{1}
+    Une machine synchrone bipolaire est alimentée par des courants statoriques de fréquence \qty{50}{Hz}. En régime permanent, son rotor tourne à
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{\num{3000}~tr/min}
+        \mauvaise{\num{50}~tr/min}
+        \mauvaise{\num{314}~tr/min}
+        \mauvaise{\num{18800}~tr/min}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
 \setgroupmode{CONV3.synchronisme}{cyclic}
 
 \element{CONV3.MailleMS}{
   \begin{question}{MailleMSAlternateur}\bareme{1}
-    En fonctionnement alternateur, la loi des mailles sur une phase s'écrit
+    En fonctionnement alternateur, en convention générateur, la loi des mailles sur une phase s'écrit
     \begin{multicols}{2}
       \begin{reponses}
-        \bonne{$\underline{E_\text{ém}} = R\underline{I}+jL\omega\underline{I}+\underline{U}$}
-        \mauvaise{$E_\text{cém,eff} = RI_\text{eff}+L\omega I_\text{eff}+U_\text{eff}$}
-        \mauvaise{$\underline{E_\text{cém}} = R\underline{I}+jL\omega\underline{I}+\underline{U}$}
-        \mauvaise{$E_\text{ém,eff} = RI_\text{eff}+L\omega I_\text{eff}+U_\text{eff}$}
+        \bonne{$\underline{E} = R_s\underline{I}+jL\omega\underline{I}+\underline{U}$}
+        \mauvaise{$\underline{E} = R_s\underline{I}+L\omega\underline{I}+\underline{U}$}
+        \mauvaise{$E_\text{eff} = R_sI_\text{eff}+L\omega I_\text{eff}+U_\text{eff}$}
+        \mauvaise{$\underline{U} = R_s\underline{I}+jL\omega\underline{I}+\underline{E}$}
       \end{reponses}
     \end{multicols}
   \end{question}
 }
 \element{CONV3.MailleMS}{
   \begin{question}{MailleMSMoteur}\bareme{1}
-    En fonctionnement moteur, la loi des mailles sur une phase s'écrit
+    En fonctionnement moteur, en convention récepteur, la loi des mailles sur une phase s'écrit
     \begin{multicols}{2}
       \begin{reponses}
-        \bonne{$\underline{U} = R\underline{I}+jL\omega\underline{I}+\underline{E_\text{cém}}$}
-        \mauvaise{$U_\text{eff} = RI_\text{eff}+L\omega I_\text{eff}+E_\text{cém,eff}$}
-        \mauvaise{$\underline{U} = R\underline{I}+jL\omega\underline{I}+\underline{E_\text{ém}}$}
-        \mauvaise{$U_\text{eff} = RI_\text{eff}+L\omega I_\text{eff}+E_\text{ém,eff}$}
+        \bonne{$\underline{U} = R_s\underline{I}+jL\omega\underline{I}+\underline{E}$}
+        \mauvaise{$\underline{U} = R_s\underline{I}+L\omega\underline{I}+\underline{E}$}
+        \mauvaise{$U_\text{eff} = R_sI_\text{eff}+L\omega I_\text{eff}+E_\text{eff}$}
+        \mauvaise{$\underline{E} = R_s\underline{I}+jL\omega\underline{I}+\underline{U}$}
       \end{reponses}
     \end{multicols}
   \end{question}
 }
 \setgroupmode{CONV3.MailleMS}{cyclic}
-
 
 \element{CONV3.MSsignes}{
   \begin{questionmult}{MSsigneMoteur}\bareme{haut=2,p=0}
@@ -95,6 +166,8 @@
   \end{questionmult}
 }
 \setgroupmode{CONV3.MSsignes}{cyclic}
+
+% Machine à courant continu
 
 \element{CONV3.constContinu}{
   \begin{questionmult}{constContinu}\bareme{haut=2,p=0}
@@ -123,6 +196,7 @@
 }
 \setgroupmode{CONV3.constContinu}{cyclic}
 
+% Γ = Φ0 I_r : le couple de démarrage teste la même formule.
 \element{CONV3.Couple}{
   \begin{question}{CoupleContinu}\bareme{1}
     Pour une machine à courant continu, le couple électromagnétique s'écrit
@@ -149,8 +223,22 @@
     \end{multicols}
   \end{question}
 }
+\element{CONV3.Couple}{
+  \begin{question}{CoupleDemarrage}\bareme{1}
+    Un moteur à courant continu sans frottement, de résistance d'induit $R$, est alimenté sous une tension constante $U$. Son couple électromagnétique au démarrage ($\Omega=0$) vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{\Phi_0U}{R}$}
+        \mauvaise{$\frac{U}{\Phi_0R}$}
+        \mauvaise{$\Phi_0UR$}
+        \mauvaise{$\frac{U^2}{R}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
 \setgroupmode{CONV3.Couple}{cyclic}
 
+% E_cém = Φ0 Ω : la vitesse à vide teste la même formule.
 \element{CONV3.Omega}{
   \begin{question}{OmegaContinu}\bareme{1}
     Pour une machine à courant continu, la vitesse angulaire s'écrit
@@ -177,4 +265,190 @@
     \end{multicols}
   \end{question}
 }
+\element{CONV3.Omega}{
+  \begin{question}{OmegaVide}\bareme{1}
+    Un moteur à courant continu sans frottement, de résistance d'induit $R$, est alimenté sous une tension constante $U$. Sa vitesse angulaire à vide (couple résistant nul) vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{U}{\Phi_0}$}
+        \mauvaise{$\Phi_0U$}
+        \mauvaise{$\frac{\Phi_0U}{R}$}
+        \mauvaise{$\frac{U}{R}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
 \setgroupmode{CONV3.Omega}{cyclic}
+
+% Réponse à une augmentation du couple résistant, sens de variation seulement.
+\element{CONV3.charge}{
+  \begin{questionmult}{chargeMS}\bareme{haut=2,p=0}
+    Un moteur synchrone fonctionne en régime permanent stable. Le couple résistant augmente légèrement, sans provoquer de décrochage, les courants statoriques restant inchangés. Dans le nouveau régime permanent,
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{la vitesse angulaire du rotor est inchangée.}
+        \bonne{l'angle $\alpha$ entre le champ statorique et le rotor a augmenté.}
+        \bonne{le couple électromagnétique moyen a augmenté.}
+        \mauvaise{la vitesse angulaire du rotor a diminué.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.charge}{
+  \begin{questionmult}{chargeMCC}\bareme{haut=2,p=0}
+    Un moteur à courant continu alimenté sous une tension constante fonctionne en régime permanent. Le couple résistant augmente légèrement. Dans le nouveau régime permanent,
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{la vitesse angulaire du rotor a diminué.}
+        \bonne{le courant d'induit $I_r$ a augmenté.}
+        \bonne{le couple électromagnétique a augmenté.}
+        \mauvaise{la force contre-électromotrice $E_\text{cém}$ a augmenté.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.charge}{cyclic}
+
+\element{CONV3.pertes}{
+  \begin{questionmult}{pertesFer}\bareme{haut=2,p=0}
+    Les pertes fer d'une machine électrique sont dues
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{aux courants de Foucault.}
+        \bonne{à l'hystérésis du matériau ferromagnétique.}
+        \mauvaise{à l'effet Joule dans les enroulements.}
+        \mauvaise{au frottement des balais sur les collecteurs.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.pertes}{
+  \begin{questionmult}{pertesCuivre}\bareme{haut=2,p=0}
+    Dans un moteur à courant continu, les pertes cuivre
+    % \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{ont lieu dans l'induit et dans l'inducteur.}
+        \bonne{sont dues à l'effet Joule.}
+        \bonne{augmentent avec le couple fourni.}
+        \mauvaise{sont dues aux courants de Foucault.}
+      \end{reponses}
+    % \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.pertes}{cyclic}
+
+% Unités et homogénéité
+% Les quatre questions d'unités reposent sur les mêmes équivalences
+% (Wb = T.m² = V.s = N.m/A) : un seul groupe.
+
+\element{CONV3.unites}{
+  \begin{questionmult}{uniteFlux}\bareme{haut=2,p=0}
+    Un flux magnétique se mesure en
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{\unit{Wb}}
+        \bonne{\unit{T.m^2}}
+        \bonne{\unit{V.s}}
+        \bonne{\unit{N.m/A}}
+        \mauvaise{\unit{T}}
+        \mauvaise{\unit{V/s}}
+        \mauvaise{\unit{N.m.A}}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.unites}{
+  \begin{questionmult}{uniteChamp}\bareme{haut=2,p=0}
+    Un champ magnétique se mesure en
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{\unit{T}}
+        \bonne{\unit{Wb/m^2}}
+        \bonne{\unit{V.s/m^2}}
+        \bonne{\unit{N/(A.m)}}
+        \mauvaise{\unit{A/m}}
+        \mauvaise{\unit{Wb.m^2}}
+        \mauvaise{\unit{H/m}}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.unites}{
+  \begin{questionmult}{uniteK}\bareme{haut=2,p=0}
+    La constante $K$ de la relation $\Gamma_\text{ém}=KI_eI_r\sin\alpha$ se mesure en
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{\unit{N.m/A^2}}
+        \bonne{\unit{H}}
+        \bonne{\unit{Wb/A}}
+        \mauvaise{\unit{Wb}}
+        \mauvaise{\unit{N.m/A}}
+        \mauvaise{\unit{N.m.A^2}}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.unites}{
+  \begin{questionmult}{uniteCouple}\bareme{haut=2,p=0}
+    Le moment d'un couple est homogène à
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{\unit{N.m}}
+        \bonne{\unit{Wb.A}}
+        \bonne{\unit{kg.m^2.s^{-2}}}
+        \mauvaise{\unit{N/m}}
+        \mauvaise{\unit{W}}
+        \mauvaise{\unit{kg.m.s^{-2}}}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.unites}{cyclic}
+
+% Sans Φ0, pour ne pas redonner les relations des groupes Couple et Omega.
+\element{CONV3.homogeneite}{
+  \begin{questionmult}{homogenePuissance}\bareme{haut=2,p=0}
+    Pour une machine à courant continu, quelles grandeurs sont homogènes à une puissance ?
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{$E_\text{cém}I_r$}
+        \bonne{$\Gamma_\text{ém}\Omega$}
+        \bonne{$RI_r^2$}
+        \mauvaise{$\Gamma_\text{ém}I_r$}
+        \mauvaise{$E_\text{cém}\Omega$}
+        \mauvaise{$LI_r$}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.homogeneite}{
+  \begin{questionmult}{homogeneTension}\bareme{haut=2,p=0}
+    Pour une machine à courant continu, quelles grandeurs sont homogènes à une tension ?
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{$RI_r$}
+        \bonne{$L\frac{dI_r}{dt}$}
+        \bonne{$\frac{\Gamma_\text{ém}\Omega}{I_r}$}
+        \mauvaise{$LI_r$}
+        \mauvaise{$RI_r^2$}
+        \mauvaise{$\Gamma_\text{ém}\Omega$}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{CONV3.homogeneite}{
+  \begin{questionmult}{homogeneDuree}\bareme{haut=2,p=0}
+    Pour un moteur à courant continu de moment d'inertie $J$, soumis à un couple de frottement fluide $-f\Omega$, quelles grandeurs sont homogènes à une durée ?
+    \begin{multicols}{3}
+      \begin{reponses}
+        \bonne{$\frac{L}{R}$}
+        \bonne{$\frac{J}{f}$}
+        \bonne{$\frac{1}{\Omega}$}
+        \mauvaise{$\frac{R}{L}$}
+        \mauvaise{$\frac{f}{J}$}
+        \mauvaise{$J\Omega$}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\setgroupmode{CONV3.homogeneite}{cyclic}

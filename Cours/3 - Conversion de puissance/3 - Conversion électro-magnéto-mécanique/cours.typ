@@ -510,7 +510,7 @@ Le flux $Phi_1$ est en retard de $alpha$ sur le courant $i_1$, et la force contr
 
 #flashcard(
     recto: [Angle de pilotage],
-    verso: [Angle $Psi=pi/2 - alpha$ où $alpha$ est l'angle entre le champ glissanr statorique et le champ rotorique.],
+    verso: [Angle $Psi=pi/2 - alpha$ où $alpha$ est l'angle entre le champ statorique et le champ rotorique.],
 )
 
 #schéma(titre: "Angle de pilotage", hauteur: 3cm)
