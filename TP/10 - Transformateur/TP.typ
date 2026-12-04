@@ -321,3 +321,44 @@ L'amplificateur de puissance sera utilisé en mode "source de tension" (points $
 ][
     #image("Images/wattmètre.png", width: 100%)
 ]
+
+= Notices des multimètres
+
+== Owon D35T et D35T+
+
+#figure(table(
+    columns: 5,
+    align: center + horizon,
+    table.header[*Fonction*][*Calibre*][*Plage de mesure*][*Résolution*][*Précision*],
+    table.hline(stroke: 2pt),
+    table.cell(rowspan: 3)[*AC*\ Tension (V)],
+    unit("mV"), [#quan[60.00 mV] / #quan[600.0 mV]], quan[0.01 mV], [±(#quan[0.8 %] + 2~dig)],
+    table.cell(rowspan: 2, unit("V")), [#quan[60.00 mV] / #quan[600.0 mV] / #quan[6.000 V] / #quan[60.00 V]], quan[1 mV], [±(#quan[0.8 %] + 2~dig)],
+    [#quan[600.0 V] / #quan[750 V]], quan[0.1 V], [±(#quan[1 %] + 3~dig)],
+    table.hline(stroke: 2pt),
+    table.cell(rowspan: 3)[*AC*\ Courant (A)],
+    unit("uA"), quan[600.0 uA], quan[0.1 uA], [±(#quan[1 %] + 3~dig)],
+    unit("mA"), [#quan[600.0 uA] / #quan[6.00 mA] / #quan[60.00 mA] / #quan[600.0 mA] / #quan[6.000 A]], quan[0.01 mA], [±(#quan[0.8 %] + 2~dig)],
+    unit("A"), quan[20.00 A], quan[1 mA], [±(#quan[2 %] + 3~dig)],
+))
+
+== Metrix MX53 et MX53C
+
+#figure(table(
+    columns: 5,
+    align: center + horizon,
+    table.header[*Fonction*][*Calibre*][*Plage de mesure*][*Résolution*][*Précision*\ (#quan[40 Hz] à #quan[1 kHz])],
+    table.hline(stroke: 2pt),
+    table.cell(rowspan: 5)[*AC*\ Tension (V)],
+    unit("mV"), quan[500 mV], quan[100 uV], [±(#quan[1 %] + 3~dig)],
+    table.cell(rowspan: 4)[V], quan[5 V], quan[1 mV], [±(#quan[1 %] + 3~dig)],
+    quan[50 V], quan[10 mV], [±(#quan[1 %] + 3~dig)],
+    quan[500 V], quan[100 mV], [±(#quan[1 %] + 3~dig)],
+    quan[750 V], quan[1 V], [±(#quan[1 %] + 3~dig)],
+    table.hline(stroke: 2pt),
+    table.cell(rowspan: 4)[*AC*\ Courant (A)],
+    quan[5 mA], quan[5 mA], quan[1 uA], [±(#quan[1 %] + 3~dig)],
+    quan[50 mA], quan[50 mA], quan[10 uA], [±(#quan[1 %] + 3~dig)],
+    quan[500 mA], quan[500 mA], quan[100 uA], [±(#quan[1 %] + 3~dig)],
+    quan[10 A], quan[10 A], quan[10 mA], [±(#quan[1.5 %] + 3~dig)],
+))

@@ -48,6 +48,8 @@ Pour cela, une maquette comportant tous les composants utiles sera utilisée. Le
 
 On peut exploiter le lien entre les grandeurs électriques et mes grandeurs magnétiques pour tracer expérimentalement le cycle d'hystérésis.
 
+On utilisera $N_1=60$ spires pour la mesure de l'excitation et $N_2=20$ spires pour la mesure du champ magnétique.
+
 #application(titre: "Mesure de l'excitation")[
     Quel point de la maquette possède un potentiel proportionnel à l'excitation magnétique ? Calculer le coefficient de proportionnalité.
 ]<application-excitation>
@@ -71,8 +73,6 @@ La maquette comporte tous les circuits utiles pour réaliser les mesures nécess
 
 #application(titre: "Utilisation de la maquette")[
     Sur le schéma électrique ci-dessous, tracer les connexions qui permettent d'avoir sur la voie $X$ un potentiel proportionnel à l'excitation magnétique et sur la voie $Y$ un potentiel proportionnel au champ magnétique. Une lecture attentive de l'@annexe-maquette vous aidera certainement.
-    
-    On utilisera $N_1=60$ spires pour la mesure de l'excitation et $N_2=20$ spires pour la mesure du champ magnétique.
     
     Les adaptateurs BNC permettent simplement de réaliser des connexion entre deux formats de connecteurs : fiche BNC comme sur l'oscilloscope et fiche mini banane comme sur la maquette.
 
@@ -228,7 +228,7 @@ Les acquisitions seront réalisées grâce à Latis Pro via la plateforme d'acqu
 #manipulation()[
     Réaliser le montage et acquérir les voies $X$ et $Y$ sur une période.
 
-    Le GBF sera réglé pour produire un signal sinusoïdal de fréquence #quan[20 Hz] et d'amplitude #quan[2 V].
+    Le GBF sera réglé pour produire un signal sinusoïdal de fréquence #quan[20 Hz] et d'amplitude #quan[2.5 V].
 ]
 
 Une fois les données acquises, on utilise Python pour les traiter et calculer les grandeurs d'intérêt.
@@ -307,9 +307,12 @@ La maquette comporte deux matériaux ferromagnétiques toriques (fer et ferrite)
 
 Différents montages électroniques sont intégrés à la maquette pour faciliter l'étude.
 
-/ Transformateurs: Les transformateurs toriques sont constitués de fer ou de ferrite sur lesquels 3 bobinages distincts de 20, 40 et 60 spires sont enroulés. Le tore a une base carrée. Son diamètre intérieur vaut #quan[38 mm], sont diamètre extérieur vaut #quan[63 mm] et sa hauteur #quan[25 mm].
+/ Transformateurs: Les transformateurs toriques sont constitués de fer ou de ferrite sur lesquels 3 bobinages distincts de 20, 40 et 60 spires sont enroulés. Le tore a une base rectangulaire. Son diamètre intérieur vaut #quan[38 mm], sont diamètre extérieur vaut #quan[63 mm] et sa hauteur #quan[25 mm].
 
-/ Amplificateur de puissance: La puissance délivrée par un GBF est insuffisante pour exciter suffisamment les matériaux. L'amplificateur de puissance permet de délivrer un signal de même forme et de puissance plus importante. Il comporte un dissipateur thermique pouvant chauffer fortement. *Ne pas toucher au dissipateur thermique pendant l'utilisation.*
+/ Amplificateur de puissance: La puissance délivrée par un GBF est insuffisante pour exciter suffisamment les matériaux. L'amplificateur de puissance peut être utilisé
+- comme source de courant (points $C C$ et $R_p$ connectés), le courant sortant de $S_p$ est alors proportionnel à la tension d'entrée en $E_p$, ou
+- comme source de tension (points $C C$ et $R_p$ déconnectés), sa tension de sortie en $S_p$ suivant alors la tension d'entrée en $E_p$.
+Il comporte un dissipateur thermique pouvant chauffer fortement. *Ne pas toucher au dissipateur thermique pendant l'utilisation.*
 
 / Amplificateur de mesure du courant: Le courant peut être mesuré grâce à cet amplificateur. Le potentiel au point $C_1$ est proportionnel au courant : $V_(C_1) = k i$ avec $k=#zi.ohm[100]$ et où $i$ est le courant entrant au point $R_p$. L'amplificateur de mesure du courant et l'amplificateur de puissance s'utilisent conjointement en reliant les points $C_c$ et $R_p$.
 
