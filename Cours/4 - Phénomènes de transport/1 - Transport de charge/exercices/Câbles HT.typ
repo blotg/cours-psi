@@ -37,11 +37,13 @@ Les câbles haute tension ont une résistance linéique de l'ordre de #quan[0.1 
         table(
             columns: (auto, auto),
             [Matériau], [Masse linéique (#unit("kg/m"))],
-            [Cuivre], num(8.96e3 / (6e7 * 0.1e-3), chiffres: 1),
-            [Aluminium], num(2.7e3 / (3.8e7 * 0.1e-3), chiffres: 1),
-            [Graphite], num(2.25e3 / (2e4 * 0.1e-3), chiffres: 1),
+            [Cuivre], num(8.96e3 / (6e7 * 0.1e-3), chiffres: 2),
+            [Aluminium], num(2.7e3 / (3.8e7 * 0.1e-3), chiffres: 2),
+            [Graphite], num(2.25e3 / (2e4 * 0.1e-3), chiffres: 2),
         ),
     )
     Le matériau le plus léger est l'aluminium.
+
+    Le cuivre conduit pourtant mieux que l'aluminium : à résistance linéique donnée, il demande une section plus faible. Mais c'est le rapport $rho slash gamma$ qui fixe la masse linéique, et le cuivre est #num[3.3] fois plus dense que l'aluminium pour une conductivité seulement 1,6 fois plus grande. Les lignes réelles sont d'ailleurs en aluminium (ou en alliage d'aluminium), autour d'une âme en acier qui assure la résistance mécanique du câble.
 ]
 

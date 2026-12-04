@@ -678,3 +678,45 @@ laisse à cette limite et une note le dit, car **e doit toujours rester
 visible** (demande de l'utilisateur). En MLI, une case trace ce que la commande vise :
 E cos(2πt/T), et le courant sinusoïdal que cette tension ferait passer dans
 la charge.
+
+**Phénomènes de transport 1** — trois pages planes, des gaz de particules
+simulés pas à pas, chacune avec son générateur pseudo-aléatoire de graine
+fixe.
+
+`mesoscopique.js` : trente mille particules pesantes dans un récipient à
+parois réfléchissantes, tirées selon la loi de Boltzmann (positions en
+exp(−y/H), vitesses gaussiennes, H = σ²/g) : chacune décrit des paraboles, et
+la répartition reste stationnaire sans qu'il faille rien imposer. Le
+graphique trace δN/δV pour 160 côtés du carré à la fois, en progression
+géométrique (abscisse logarithmique), d'un seul passage sur le gaz : chaque
+particule va dans la case du plus petit carré qui la contient, puis des
+sommes cumulées. δV est l'aire du carré **qui est dans le récipient** : à
+grand côté, la courbe rejoint la densité moyenne au lieu de chuter. En
+pointillés, la densité exacte n(M). La répartition uniforme (sans pesanteur)
+montre un palier qui s'étend jusqu'aux grands côtés.
+
+`densite-de-courant.js` : des porteurs à vitesse d'ensemble horizontale,
+dans un domaine périodique un peu plus grand que la vue ; la charge qui
+traverse le segment dS est comptée par intersection de segments à chaque
+pas. **Piège :** sans agitation, les porteurs repassent devant dS à chaque
+tour du domaine ; tirés tout à fait au hasard, ils laissaient dans la bande
+que barre dS 10 % de porteurs de trop ou de moins, et le décompte restait
+faux sans jamais se corriger. Les ordonnées sont donc également réparties
+(une par tranche, permutées par blocs de douze), les abscisses suivent le
+nombre d'or et sont brouillées de ±0,7 côté : ni réseau visible, ni amas, et
+Q/t reste à quelques pour cent de j·dS dès les premières secondes (une
+suite R₂ ou une grille tirée au hasard dessinaient l'une un cristal, l'autre
+des colonnes). L'agitation redonne à chaque porteur une vitesse au hasard
+avec la probabilité dt/τ.
+
+`drude.js` : un électron par ion, dans un domaine périodique deux fois plus
+grand que la vue dans chaque direction ; choc avec la probabilité dt/τ
+(sous-pas de 0,04 τ au plus), vitesse redonnée au hasard sans mémoire,
+accélération −eE/m_e entre deux chocs. Le graphique balaie 20 s et repart de
+zéro ; il porte la moyenne des vitesses selon x et la solution exacte du
+modèle à frottement fluide, intégrée avec les mêmes réglages : couper le
+champ fait voir les deux régimes transitoires se superposer. Les ions ne sont
+qu'un décor (le modèle tire l'instant des chocs au hasard), la vue est
+ralentie et le champ énormément exagéré — le panneau le dit, avec le rapport
+réel, 10⁻¹⁰. L'électron suivi est remplacé par le plus proche du centre quand
+il sort de la vue.

@@ -5,7 +5,7 @@
     difficulté: 2,
 )
 
-On considère un cylindre creux plongé dans un champ magnétique uniforme et stationnaire $va(B_0)=B_0 ez$. Le cylindre est un conducteur ohmique de conductivité $gamma$ et de potentiel $V_1$ à l'intérieur (rayon $R_1$) et $V_2 < V_1$ à l'extérieur (rayon $R_2$). Le courant total est $I$. Le champ électrique est supposé purement radial : $va(E) = E er$.
+On considère un cylindre creux de hauteur $l$ plongé dans un champ magnétique uniforme et stationnaire $va(B_0)=B_0 ez$. Le cylindre est un conducteur ohmique de conductivité $gamma$ et de potentiel $V_1$ à l'intérieur (rayon $R_1$) et $V_2 < V_1$ à l'extérieur (rayon $R_2$). Le courant total est $I$. Le champ électrique est supposé purement radial : $va(E) = E er$.
 
 #figure(
     canvas({
@@ -105,4 +105,31 @@ On note $va(v) = v_r er + v_theta etheta$.
      = R I
     $
     Avec $ R = (m_e^2 + e^2 tau^2 B_0^2)/(n e^2 m_e tau 2 pi l) ln(R_2/R_1) $
+]
+
+#question(
+    coups-de-pouce: (
+        "Factoriser le numérateur par $m_e^2$ et faire apparaitre la conductivité $gamma = (n e^2 tau)/m_e$ du modèle de Drude.",
+        "La durée moyenne entre deux chocs dans le cuivre vaut $tau = #quan[2.5e-14 s]$.",
+    ),
+)[
+    Montrer que la résistance s'écrit $R = R_0 (1 + ((e tau B_0)/m_e)^2)$, où $R_0$ est la résistance en l'absence de champ magnétique. Évaluer la variation relative de la résistance pour un cylindre en cuivre plongé dans un champ de #quan[1 T]. Commenter.
+][
+    En factorisant le numérateur par $m_e^2$ :
+    $
+        R = m_e/(n e^2 tau) (1 + (e^2 tau^2 B_0^2)/m_e^2) ln(R_2/R_1)/(2 pi l) = ln(R_2/R_1)/(2 pi gamma l) (1 + ((e tau B_0)/m_e)^2)
+    $
+    avec $gamma = (n e^2 tau)/m_e$. On reconnait $R_0 = ln(R_2/R_1)/(2 pi gamma l)$, la résistance du cylindre creux en l'absence de champ magnétique.
+
+    L'effet du champ magnétique est quadratique : il ne dépend pas du signe de $B_0$. Il n'est sensible que si $(e tau B_0)/m_e$ n'est pas petit devant 1, c'est-à-dire si un électron a le temps de s'enrouler autour des lignes de champ entre deux chocs.
+
+    #let charge-e = 1.6e-19
+    #let masse-e = 9.1e-31
+    #let tau-cu = 2.5e-14
+    #let x = charge-e * tau-cu * 1 / masse-e
+    Pour le cuivre dans un champ de #quan[1 T] :
+    $
+        (e tau B_0)/m_e = #num(x, chiffres: 2) quad "d'où" quad (R - R_0)/R_0 = ((e tau B_0)/m_e)^2 = #num(x * x, chiffres: 2)
+    $
+    La magnéto-résistance du cuivre est négligeable, même dans un champ intense. Elle n'est notable que dans des matériaux où les porteurs subissent peu de chocs (semi-conducteurs à forte mobilité, métaux très purs à basse température).
 ]

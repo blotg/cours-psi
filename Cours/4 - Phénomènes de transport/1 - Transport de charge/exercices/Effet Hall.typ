@@ -61,7 +61,7 @@ On considère un conducteur ohmique parallélépipédique parcouru par un couran
     En régime stationnaire, les lignes de courant sont suivant $ey$. En déduire une expression de la composante $E_x$ du champ électrique suivant $ex$ en fonction de la charge $e$ d'un porteur, de leur densité $n$, de $va(j)$ et de $va(B)$.
 ][
     Si les lignes de courant sont selon $ey$, comme $va(j)=rho_"mobile" va(v)$, la vitesse est selon $ey$ également.
-    La seconde loi de Newton dans le référentiel du parallèlépipède s'écrit
+    La seconde loi de Newton dans le référentiel du parallélépipède s'écrit
     $
         m_e dv(va(v), t) = (-e)va(E) + (-e)va(v) and va(B) -m_e/tau va(v)
     $
@@ -114,7 +114,7 @@ On considère un conducteur ohmique parallélépipédique parcouru par un couran
     #let b = 1e-3
     #let e = 1.6e-19
     #let R-Cu = B/(n-Cu * e * b)
-    Pour le cuivre, on calcule la densité volumique de charges
+    Pour le cuivre, on calcule la densité volumique de porteurs
     $
         n_ce("Cu") = (mu Na) / M = #qty(n-Cu, "/m^3", chiffres: 1)
     $

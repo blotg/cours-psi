@@ -1,10 +1,10 @@
 #import "@local/prepa:0.1.1": *
 
 #show: exercice.with(
-    titre: "Resistance of a holed cylinder",
+    titre: "Resistance of a hollow cylinder",
 )
 
-We study an ohmic conductor whose shape is described below in steady state#footnote["Steady state" means "régime stationnaire".]. $gamma$ represents the conductivity of the material, and $V_1$ and $V_2<V_1$ the electrical potentials inside and outside the tube respectively. $I$ is the total current and $va(j)$ the current density vector.
+We study, in steady state#footnote["Steady state" means "régime stationnaire".], an ohmic conductor shaped as a hollow cylinder of height $l$, inner radius $R_1$ and outer radius $R_2$, shown below. $gamma$ represents the conductivity of the material, and $V_1$ and $V_2<V_1$ the electrical potentials inside and outside the tube respectively. $I$ is the total current and $va(j)$ the current density vector.
 
 The potential $V$ is supposed to depend only on $r$.
 
@@ -41,23 +41,23 @@ The potential $V$ is supposed to depend only on $r$.
 
 #question(
     coups-de-pouce: (
-        "Le courant va des potentiels les plus élevés vers les potentiels les moins élevés.",
+        "The current flows from the highest potentials to the lowest potentials.",
     ),
 )[
-    In which direction is $va(j)$ oriented ?
+    In which direction is $va(j)$ oriented?
 ][
     The current flows from the highest potential to the lowest potential, so $va(j)$ is oriented radially from the inside to the outside of the tube: $va(j)=j(r) va(e_r)$ with $j(r) >= 0$.
 ]
 
 #question(
     coups-de-pouce: (
-        "Laquelle des hypothèses de l'énoncé implique-t-elle que le régime est stationnaire ?",
-        "Exprimer le courant à travers un cylindre de rayon $r$ et de hauteur $l$ en fonction de $j$, $l$ et $r$.",
+        "What does charge conservation become in steady state?",
+        "Express the current through a cylinder of radius $r$ and height $l$ as a function of $j$, $l$ and $r$.",
     ),
 )[
-    Why is the flux of $va(j)$ conservative ? By applying this to cylinders of any radius $r$, deduce that $va(j)=C/r va(e_r)$ where $C$ is a constant that you will express as a function of $I$ and $l$.
+    Why is the flux of $va(j)$ conservative? By applying this to cylinders of any radius $r$, deduce that $va(j)=C/r va(e_r)$ where $C$ is a constant that you will express as a function of $I$ and $l$.
 ][
-    The regime is stationary. Thus, by conservation of charge, the flux of $va(j)$ is conservative. Meaning that the flux of $va(j)$ through the inner cylinder of radius $R_1$ is equal to the flux through any cylinder of radius $r$ between $R_1$ and $R_2$ :
+    We are in steady state. Thus, by conservation of charge, the flux of $va(j)$ is conservative. Meaning that the flux of $va(j)$ through the inner cylinder of radius $R_1$ is equal to the flux through any cylinder of radius $r$ between $R_1$ and $R_2$:
     $
         integral.double_S_1 va(j) dot va(dd(S))
         = integral.double_S_r va(j) dot va(dd(S))
@@ -65,7 +65,7 @@ The potential $V$ is supposed to depend only on $r$.
         = j(r) integral.double_S_r dd(S)
         = j(r) 2 pi r l
     $
-    The first term is independent of $r$ (and is in fact equal to $I$). Thus, we have :
+    The first term is independent of $r$ (and is in fact equal to $I$). Thus, we have:
     $
         j(r) = I / (2 pi r l) = C / r
     $
@@ -77,23 +77,23 @@ The potential $V$ is supposed to depend only on $r$.
 )[
     By integrating the previous expression between $R_1$ and $R_2$ and using Ohm's law, determine the resistance of the tube.
 ][
-    By Ohm's law, we have :
+    By Ohm's law, we have:
     $
         va(j) = gamma va(E) = - gamma grad(V)
     $
-    Thus :
+    Thus:
     $
         j(r) = - gamma dv(V,r)
     $
-    We have previously established that $j(r) = C/r$. Thus :
+    We have previously established that $j(r) = C/r$. Thus:
     $
         dv(V,r) = - (C / (gamma r))
     $
-    By integrating this expression between $R_1$ and $R_2$, we obtain :
+    By integrating this expression between $R_1$ and $R_2$, we obtain:
     $
         V_2 - V_1 = - C / gamma ln(R_2 / R_1)
     $
-    Finally, the resistance of the tube is :
+    Finally, the resistance of the tube is:
     $
         R = (V_1 - V_2) / I = C / (gamma I) ln(R_2 / R_1) = 1 / (2 pi l gamma) ln(R_2 / R_1)
     $

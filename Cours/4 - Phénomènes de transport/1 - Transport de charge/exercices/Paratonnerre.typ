@@ -132,14 +132,15 @@ Un paratonnerre est relié à une demi-boule métallique supposée parfaitement 
         "Dans le pire des cas, les pieds sont \"l'un derrière l'autre\" : leurs coordonnées $r$ sont séparées de $d$.",
     ),
 )[
-    Une personne qui n'a pas les deux pieds à la même distance de la demi-sphère peut avoir ses pieds à un potentiel différent. Sachant que la résistance entre ses pieds est de l'ordre #quan[5 kΩ] et qu'un courant de #quan[25 mA] à travers le corps peut être dangereux, calculer la distance minimum à laquelle un homme doit se tenir de la demi-sphère en cas d'orage. Comparer à la valeur proposée sur la photo et proposer une explication à l'éventuel écart.
+    Une personne qui n'a pas les deux pieds à la même distance de la demi-sphère peut avoir ses pieds à des potentiels différents. Un coup de foudre typique a une intensité de #quan[30 kA] et dure une centaine de microsecondes. Sous une tension de plusieurs kilovolts, la résistance du corps entre les deux pieds tombe à environ #quan[1 kΩ]. Pour une impulsion aussi brève, un courant devient dangereux au-delà de #quan[10 A] environ, alors que le seuil est de #quan[25 mA] pour un courant maintenu. Calculer la distance minimale à laquelle une personne doit se tenir de la demi-sphère en cas d'orage. Comparer à la valeur proposée sur la photo.
 ][
     La différence de potentiel maximale admissible entre les deux pieds est
-    #let R-corps = 5e3
-    #let I-seuil = 25e-3
+    #let I-typ = 30e3
+    #let R-corps = 1e3
+    #let I-seuil = 10
     #let V-max = R-corps * I-seuil
     $
-        V_"max" = R_"corps" I_"seuil" = #quan[125 V]
+        V_"max" = R_"corps" I_"seuil" = #qty(V-max, "V", chiffres: 2)
     $
 
     La distance typique entre les deux pieds est d'environ $d=#quan[0.3 m]$.
@@ -157,10 +158,12 @@ Un paratonnerre est relié à une demi-boule métallique supposée parfaitement 
 
     Les racines sont
     $r = (-d plus.minus sqrt(d^2 + 4 I d/(2 pi gamma V_"max")))/2$
-    La solution positive est 
+    La solution positive est
     #let d = 0.3
-    #let r-min = (-d + calc.sqrt(d*d + 4 * I * d / (2 * calc.pi * gamma-sol * V-max))) / 2
-    $ r_"min" = (-d + sqrt(d^2 + 4 I d/(2 pi gamma V_"max")))/2 = #qty(r-min, "m", chiffres: 2) $
+    #let r-min = (-d + calc.sqrt(d*d + 4 * I-typ * d / (2 * calc.pi * gamma-sol * V-max))) / 2
+    $ r_"min" = (-d + sqrt(d^2 + 4 I d/(2 pi gamma V_"max")))/2 = #qty(r-min, "m", chiffres: 1) $
 
-    Selon ce modèle, il faudrait se tenir à plus de #qty(r-min, "m", chiffres: 2) de la demi-sphère. Sur la photo, la distance est beaucoup plus faible. Cela peut s'expliquer par le fait que l'étude a été faite en régime stationnaire, ce qui n'est pas le cas pour un éclair.
+    Selon ce modèle, il faut se tenir à plus de #qty(r-min, "m", chiffres: 1) environ de la demi-sphère : c'est l'ordre de grandeur des #quan[3 m] du panneau, qui applique la norme NF EN 62305-3. Le modèle reste approché : une prise de terre réelle est faite de piquets enfoncés profondément ou d'une boucle enterrée, pas d'une demi-boule en surface, le sol n'est pas homogène et les chaussures ajoutent une résistance entre les pieds.
+
+    Avec les données d'un courant maintenu ($I_"seuil" = #quan[25 mA]$, $R_"corps" = #quan[5 kΩ]$) et le courant extrême de #quan[300 kA], on trouverait plus de #quan[100 m] : un seuil de danger dépend fortement de la durée du courant.
 ]

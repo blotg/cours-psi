@@ -40,16 +40,26 @@
     "L": (signification: "la longueur du conducteur", unité: unit("m")),
     "S": (signification: "la section du conducteur", unité: unit("m^2")),
     "p_\"vol\"": (signification: "la densité volumique de puissance dissipée par effet Joule", unité: unit("W/m^3")),
+    "va(B)": (signification: "le champ magnétique", unité: unit("T")),
+    "va(dd(F))": (signification: "la force de Laplace exercée sur l'élément de conducteur", unité: unit("N")),
+    "dd(V)": (signification: "le volume de l'élément de conducteur", unité: unit("m^3")),
+    "va(dd(l))": (signification: "l'élément de longueur du fil, orienté dans le sens du courant", unité: unit("m")),
+    "va(j_S)": (signification: "le vecteur densité surfacique de courant électrique", unité: unit("A/m")),
+    "dd(S)": (signification: "l'aire de l'élément de surface", unité: unit("m^2")),
 )
+
+// On appuie sur l'interrupteur : la lampe s'allume aussitôt. Pourtant, dans un fil de cuivre de section #quan[1 mm^2] parcouru par un courant de #quan[1 A], les électrons avancent en moyenne d'environ #quan[0.07 mm/s], quand un escargot fait #quan[1 mm/s]. À cette vitesse, un électron parti de l'interrupteur mettrait près de huit heures pour parcourir les deux mètres qui le séparent de la lampe.
+
+// Comment la lampe peut-elle s'allumer instantanément ?
 
 = Différentes descriptions de la charge électrique
 == Description macroscopique (OdG : #unit("cm"))
-Certains objets peuvent posséder une charge électrique. La charge électrique se mesure en Coulomb (C).
+Certains objets peuvent posséder une charge électrique. La charge électrique se mesure en coulomb (C).
 
 #exemple[
     Les armatures des condensateurs possèdent une charge électrique.
 ]
-Dans un milieu conducteur, un courant électrique peut apparaitre. Le courant électrique se mesure en Ampère (A).
+Dans un milieu conducteur, un courant électrique peut apparaitre. Le courant électrique se mesure en ampère (A).
 
 Le courant électrique est le débit de charge passant à travers une section.
 
@@ -61,13 +71,13 @@ Le courant électrique est le débit de charge passant à travers une section.
     $ I=dv(Q, t) $
 ]
 
-== Description microscopique (OdG : #quan[e-10 m])
+== Description microscopique (OdG : #quan[1e-10 m])
 Au niveau microscopique, la charge est portée par des particules chargées appelées "porteurs de charge".
 
 #exemple[
-    Électrons, protons, ions dans une solution, positons, noyau d'atome, trous dans les semi-conducteurs.
+    Électrons, protons, ions dans une solution, positons, noyaux d'atomes, trous dans les semi-conducteurs.
 ]
-Ces particules peuvent être fixes (comme les noyaux d'atomes dans un cristal) ou libres (comme certains électrons dans les métaux.)
+Ces particules peuvent être fixes (comme les noyaux d'atomes dans un cristal) ou libres (comme certains électrons dans les métaux).
 
 Les charges libres sont toujours animées d'un mouvement d'agitation. Le mouvement d'agitation peut être accompagné d'un mouvement global.
 
@@ -84,6 +94,10 @@ L'échelle mésoscopique est très grande devant l'échelle microscopique. Un sy
 
 #schéma(titre: "Système mésoscopique", hauteur: 3cm)
 Il y a constamment des particules qui rentrent et qui sortent du système mésoscopique. Comme le système est très grand, les fluctuations dues à l'agitation sont négligeables.
+
+L'animation ci-dessous compte les particules contenues dans un carré dont on règle la taille : trop petit, il donne un résultat qui fluctue sans cesse ; trop grand, il moyenne des régions de densités différentes ; entre les deux, il donne la densité particulaire au point où il est centré.
+
+#lien("https://blotg.github.io/cours-psi/transport-1/animations/mesoscopique.html")
 
 Le système mésoscopique permet de définir des grandeurs locales.
 
@@ -104,6 +118,16 @@ Le système mésoscopique permet de définir des grandeurs locales.
     $ rho=dv(Q, V, d: delta) $
 ]
 
+#question-de-début-de-cours(
+    "Le vecteur densité surfacique de courant électrique se mesure en",
+    (
+        "$unit(\"A/m\")$",
+        "$unit(\"A/m^2\")$",
+        "$unit(\"A\") dot unit(\"m\")$",
+        "$unit(\"A\")$",
+    ),
+)
+
 #encadré(
     titre: "Densité volumique de charge et densité particulaire",
     connaitre: true,
@@ -119,7 +143,7 @@ Le système mésoscopique permet de définir des grandeurs locales.
 Lorsqu'il y a plusieurs types de porteurs de charge, il faut sommer les contributions de chacun : $rho=sum_"types de porteurs de charge" n_i q_i$.
 
 #application[
-    Le fer $isotope("Fe", z: 26)$ a pour masse volumique $rho=#quan[7.9 g/cm^3]$ et une masse molaire $M=#quan[56 g/mol]$. Calculer la densité particulaire de noyaux de fer, la densité particulaire d'électrons et enfin la densité volumique de charge.
+    Le fer $isotope("Fe", z: 26)$ a pour masse volumique $mu=#quan[7.9 g/cm^3]$ et une masse molaire $M=#quan[56 g/mol]$. Calculer la densité particulaire de noyaux de fer, la densité particulaire d'électrons et enfin la densité volumique de charge.
 ]
 
 #flashcard(
@@ -181,6 +205,10 @@ Pour rendre compte du déplacement global des porteurs de charge, on définit le
 
 Lorsqu'il y a plusieurs types de porteurs de charge, il faut sommer les contributions de chacun : $va(j_"élec")= sum_"types de porteurs de charge"n_i q_i va(v)_i= sum_"types de porteurs de charge" rho_i va(v)_i$.
 
+L'animation ci-dessous compte, porteur par porteur, la charge qui traverse une surface $dd(S)$, avec un ou deux types de porteurs, et la compare à $va(j_"élec") dot va(dd(S))$.
+
+#lien("https://blotg.github.io/cours-psi/transport-1/animations/densite-de-courant.html")
+
 #flashcard(
     recto: [Vecteur densité de courant électrique.],
     verso: [$va(j_"élec") = rho_"libre" va(v) = n_"libre" q va(v)$],
@@ -207,7 +235,7 @@ Lorsqu'il y a plusieurs types de porteurs de charge, il faut sommer les contribu
 )
 
 == Grandeurs locales et globales
-Le vecteur densité de courant électrique (propriété locale) peut être reliée au courant électrique (propriété globale).
+Le vecteur densité de courant électrique (propriété locale) peut être relié au courant électrique (propriété globale).
 
 #encadré(
     titre: "Courant électrique",
@@ -216,15 +244,18 @@ Le vecteur densité de courant électrique (propriété locale) peut être reli�
     $ I=integral.double_S dd(I, d: delta) = integral.double_S va(j_"élec") dot va(dd(S)) $
 ]
 
+#application[
+    Un fil de cuivre de section #quan[1 mm^2] est parcouru par un courant de #quan[1 A]. Chaque atome de cuivre apporte un électron de conduction, ce qui donne $n_"libre" = #quan[8.5e28 /m^3]$. Calculer la vitesse moyenne des électrons de conduction.
+
+    Pourquoi l'appui sur un interrupteur provoque-t-il l'allumage instantané d'une lampe, alors que la vitesse moyenne des électrons est très faible ?
+]
+
 #flashcard(
     recto: [Courant traversant une surface finie],
     verso: [$I = integral.double_S va(j_"élec") dot va(dd(S))$],
 )
 #question-de-colle(
     [Relier le courant traversant une surface infinitésimale, puis finie, au vecteur densité de courant.],
-)
-#question-de-colle(
-    [Citer l'expression de la partie magnétique de la force de Lorentz. En déduire la force de Laplace exercée sur un élément de fil puis sur un élément de volume.],
 )
 
 == Conservation de la charge
@@ -258,7 +289,7 @@ L'équation locale de conservation de la charge peut également s'obtenir à par
 
 #flashcard(
     recto: [Équation locale de conservation de la charge.],
-    verso: [$ pdv(rho,t) = -div(va(j_"élec"))$],
+    verso: [$ pdv(rho,t) = -div(va(j_"élec")) $],
 )
 
 #question-de-début-de-cours(
@@ -312,6 +343,72 @@ En régime stationnaire, l'équation de conservation de la charge s'écrit $div 
     Démontrer la loi des nœuds en régime stationnaire.
 ]
 
+== Forces de Laplace
+Un porteur de charge $q$ de vitesse $va(v)$ plongé dans un champ électromagnétique subit la force de Lorentz $q va(E) + q va(v) and va(B)$. Sommée sur tous les porteurs de charge d'un conducteur parcouru par un courant, sa partie magnétique $q va(v) and va(B)$ donne la force de Laplace. Son expression dépend de la description du courant.
+
+Les porteurs de charge ne peuvent pas quitter le conducteur : la force qu'ils subissent est transmise au réseau cristallin, par les chocs et par le champ électrique qui apparait sur les bords du conducteur (effet Hall). C'est donc le conducteur tout entier qui subit la force de Laplace.
+
+=== Description volumique
+#encadré(
+    titre: "Force de Laplace volumique",
+    connaitre: true,
+    savoir-faire: true,
+    grandeurs: sub-dictionary(grandeurs, ("va(dd(F))", "va(j_\"élec\")", "dd(V)", "va(B)")),
+)[
+    $ va(dd(F)) = (va(j_"élec") dd(V)) and va(B) $
+]
+
+La relation reste vraie lorsqu'il y a plusieurs types de porteurs de charge : leurs contributions s'ajoutent, comme dans $va(j_"élec")$.
+
+#flashcard(
+    recto: [Force de Laplace volumique],
+    verso: [$ va(dd(F)) = (va(j_"élec") dd(V)) and va(B) $],
+)
+
+=== Description linéique
+Lorsque la section d'un fil est petite devant l'échelle de description, le fil est décrit par une courbe et le courant par son intensité $I$.
+
+#encadré(
+    titre: "Force de Laplace sur un élément de fil",
+    connaitre: true,
+    savoir-faire: true,
+    hypothèses: (
+        "La section du fil est petite devant l'échelle de description.",
+    ),
+    grandeurs: sub-dictionary(grandeurs, ("va(dd(F))", "I", "va(dd(l))", "va(B)")),
+)[
+    $ va(dd(F)) = I va(dd(l)) and va(B) $
+]
+
+#flashcard(
+    recto: [Force de Laplace exercée sur un élément de fil],
+    verso: [$ va(dd(F)) = I va(dd(l)) and va(B) $],
+)
+
+=== Description surfacique
+Lorsque le courant circule dans une couche d'épaisseur négligeable devant l'échelle de description (plaque mince, surface d'un conducteur), on le décrit par le vecteur densité surfacique de courant $va(j_S)$ : le courant qui traverse un segment de longueur $dd(l)$ tracé sur la surface, orthogonal au courant, vaut $j_S dd(l)$. $va(j_S)$ se mesure en #unit("A/m").
+
+#encadré(
+    titre: "Force de Laplace surfacique",
+    connaitre: true,
+    savoir-faire: true,
+    hypothèses: (
+        "Le champ magnétique est créé par des sources extérieures à la nappe de courant.",
+    ),
+    grandeurs: sub-dictionary(grandeurs, ("va(dd(F))", "va(j_S)", "dd(S)", "va(B)")),
+)[
+    $ va(dd(F)) = (va(j_S) dd(S)) and va(B) $
+]
+
+#flashcard(
+    recto: [Force de Laplace exercée sur un élément de surface parcouru par un courant surfacique],
+    verso: [$ va(dd(F)) = (va(j_S) dd(S)) and va(B) $],
+)
+
+#question-de-colle(
+    [Citer l'expression de la partie magnétique de la force de Lorentz. En déduire la force de Laplace volumique, puis la force de Laplace exercée sur un élément de fil.],
+)
+
 = Courant dans un métal : le modèle de Drude
 == Description microscopique d'un métal
 Les matériaux conducteurs d'électricité sont nombreux.
@@ -320,7 +417,7 @@ Les matériaux conducteurs d'électricité sont nombreux.
 ]
 On s'intéressera dans la suite uniquement aux corps simples#footnote[Un corps simple est une substance chimique constituée d'un seul type d'atome.] cristallins, métaux et semi-conducteurs. Les résultats pourront être généralisés à tout métal mais *pas* à tout conducteur, semi-conducteur ou solution ionique.
 
-Un métal est un cristal ionique dans lequel certains électrons de valence sont libres de se déplacer. Les électrons libres de se déplacer sont appelés électrons de conduction et forment la "mer d'électrons" qui transporte la charge macroscopiquement.
+Un métal est un cristal métallique dans lequel certains électrons de valence sont libres de se déplacer. Les électrons libres de se déplacer sont appelés électrons de conduction et forment la "mer d'électrons" qui transporte la charge macroscopiquement.
 
 Le modèle de Drude est un modèle classique du déplacement des électrons dans un cristal. Dans le modèle de Drude, les électrons de conduction ont des mouvements désordonnés dans le réseau cristallin du fait des collisions avec les atomes du réseau. La vitesse de l'électron est aléatoire après la collision et toutes les directions sont équiprobables.
 
@@ -342,7 +439,7 @@ Les interactions entre électrons et atomes du réseau cristallin sont modélis�
     $ va(F)= -m_e/tau va(v) $
 ]
 #application[
-    On s'intéresse à un électron d'un métal dans un champ électrique. Démontrer que la vitesse moyenne d'un électron soumis uniquement à la force de Lorentz et subissant des chocs avec le réseau cristallin est la même que celle d'un électron soumis à la force de Lorentz et à la force de frottement fluide ci-dessous.
+    On s'intéresse à un électron d'un métal dans un champ électrique. Démontrer que la vitesse moyenne d'un électron soumis uniquement à la force de Lorentz et subissant des chocs avec le réseau cristallin est la même que celle d'un électron soumis à la force de Lorentz et à la force de frottement fluide ci-dessus.
 ]
 
 #application[
@@ -350,6 +447,10 @@ Les interactions entre électrons et atomes du réseau cristallin sont modélis�
 ]
 
 La durée du régime transitoire est très courte. On considère que les électrons se déplacent toujours à leur vitesse limite.
+
+L'animation ci-dessous simule les chocs d'un grand nombre d'électrons : la moyenne de leurs vitesses tend vers la même vitesse limite que celle d'un électron soumis à la force de frottement fluide.
+
+#lien("https://blotg.github.io/cours-psi/transport-1/animations/drude.html")
 
 #flashcard(
     recto: [Force modélisant les interactions entre les électrons et le métal dans le modèle de Drude],
@@ -497,7 +598,7 @@ La puissance reçue par l'électron de la part du champ électrique est dissipé
 
 == Discussion de la validité du modèle
 #application[
-    La vitesse typique des électrons dans un métal est de #quan[e6 m/s]. Calculer le libre parcours moyen d'un électron. Le comparer à la distance interatomique dans un cristal.
+    La vitesse typique des électrons dans un métal est de #quan[1e6 m/s]. Calculer le libre parcours moyen d'un électron. Le comparer à la distance interatomique dans un cristal.
 ]
 
 Il semble peu probable qu'un électron puisse voyager aussi longtemps dans le cristal sans subir de choc.
