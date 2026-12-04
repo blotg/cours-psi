@@ -20,7 +20,16 @@
 + En régime permanent, annuler les dérivées : l'inductance n'intervient plus.
 
 = Calculer un rendement
-+ Identifier la puissance utile et la puissance couteuse : électrique puis mécanique pour un moteur, mécanique puis électrique pour un générateur.
++ Identifier la puissance utile et la puissance couteuse :
+  #table(
+      columns: 3,
+      stroke: none,
+      align: (left, center, center),
+      table.header([], table.vline(), [Moteur], [Générateur]),
+      table.hline(),
+      [Puissance d'entrée (couteuse)], [électrique], [mécanique],
+      [Puissance de sortie (utile)], [mécanique], [électrique],
+  )
 + Calculer chacune avec la grandeur adaptée : $u i$ en continu, $2 V I cos(phi)$ pour une machine diphasée en régime sinusoïdal, $Gamma Omega$ pour une puissance mécanique.
 + Lister les pertes : pertes cuivre ($R I^2$ dans l'induit, $U_e I_e$ dans l'inducteur), pertes fer, pertes mécaniques. Le rendement vaut $eta = P_"utile" / P_"couteuse" = P_"utile" / (P_"utile" + P_"pertes")$.
 + Contrôler le résultat par une seconde méthode, la différence $P_"couteuse" - P_"utile"$ devant redonner les pertes, et vérifier que $eta < 1$.

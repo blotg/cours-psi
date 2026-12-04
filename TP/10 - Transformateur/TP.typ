@@ -249,7 +249,7 @@ En court-circuit, les pertes dans le transformateur sont essentiellement dues au
 ]<application-court-circuit>
 
 #manipulation(titre: "Pertes cuivre")[
-    À l'aide du wattmètre, mesurer la puissance absorbée par le transformateur en court-circuit pour des tensions efficaces au primaire entre #quan[0.1 V] et #quan[1 V]. Dans cette manipulation, le secondaire du transformateur est court-circuité avec un fil, sans passer par un ampèremètre. On prendra soin de placer l'ampèremètre du primaire en amont du wattmètre afin que le wattmètre ne mesure pas la puissance (certes faible) dissipée dans l'ampèremètre.
+    À l'aide du wattmètre, mesurer la puissance absorbée par le transformateur en court-circuit pour des tensions efficaces au primaire entre #quan[0.1 V] et #quan[2 V]. Dans cette manipulation, le secondaire du transformateur est court-circuité avec un fil, sans passer par un ampèremètre. On prendra soin de placer l'ampèremètre du primaire en amont du wattmètre afin que le wattmètre ne mesure pas la puissance (certes faible) dissipée dans l'ampèremètre.
 
     Tracer la puissance absorbée en fonction du courant efficace au primaire.
 ]

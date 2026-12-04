@@ -503,7 +503,7 @@ On s'intéresse ici au cas où la source de tension est continue et idéale et l
 
 #schéma(titre: "Moteur à courant continu alimenté par un hacheur", hauteur: 4cm)
 
-On se place dans le cas d'une conduction continue ($i_s(t)>0$). On suppose la vitesse angulaire $Omega$ constante, la force contre-électromotrice $E_"cém"$ est donc constante elle aussi.
+On se place dans le cas d'une conduction continue ($i_s (t)>0$). On suppose la vitesse angulaire $Omega$ constante, la force contre-électromotrice $E_"cém"$ est donc constante elle aussi.
 
 === Chronogrammes
 
