@@ -9,10 +9,10 @@
 // électron soumis à la force de frottement fluide −m_e v/τ : le graphique
 // trace l'une et l'autre.
 //
-// Les ions du réseau ne sont qu'un décor : dans le modèle, l'instant d'un
-// choc est tiré au hasard, pas calculé sur des obstacles. Les longueurs se
-// comptent en distances d entre deux ions, et la vue est ralentie : τ se
-// compte en secondes au lieu de 10⁻¹⁴ s. Surtout, le champ est énormément
+// Les ions du réseau ne sont pas dessinés (demande de l'utilisateur) : dans le
+// modèle, l'instant d'un choc est tiré au hasard, pas calculé sur des
+// obstacles. Les longueurs se comptent dans une unité arbitraire d, et la vue
+// est ralentie : τ se compte en secondes au lieu de 10⁻¹⁴ s. Surtout, le champ est énormément
 // exagéré : la vitesse d'ensemble atteint ici une fraction notable de la
 // vitesse d'agitation v₀, quand dans un fil de cuivre elle en est environ
 // 10⁻¹⁰.
@@ -23,11 +23,11 @@ import { cadre, lance } from '#animations/page.js';
 import { Plan, chemin, disque, flèche } from '#animations/plan.js';
 import { Réglages } from '#animations/reglages.js';
 
-/** La vue, en distances interatomiques, et le domaine périodique, deux fois plus grand dans chaque direction. */
+/** La vue, en unités d, et le domaine périodique, deux fois plus grand dans chaque direction. */
 const VUE = { largeur: 24, hauteur: 13 };
 const DOMAINE = { largeur: 2 * VUE.largeur, hauteur: 2 * VUE.hauteur };
 
-/** Le nombre d'électrons : un par ion, en moyenne. */
+/** Le nombre d'électrons : un par d², en moyenne. */
 const N = DOMAINE.largeur * DOMAINE.hauteur;
 
 /** La vitesse d'agitation (quadratique moyenne), en d/s. */
@@ -60,8 +60,6 @@ class Électrons {
         this.vx = new Float64Array(N);
         this.vy = new Float64Array(N);
         this.hasard = générateur();
-        /** Le déplacement moyen selon x depuis le départ, sans les retours périodiques. */
-        this.déplacement = 0;
         for (let i = 0; i < N; i++) {
             this.x[i] = (this.hasard() - 0.5) * DOMAINE.largeur;
             this.y[i] = (this.hasard() - 0.5) * DOMAINE.hauteur;
@@ -88,7 +86,6 @@ class Électrons {
     avance(dt, τ, a, surChoc) {
         const { x, y, vx, vy } = this;
         const p = dt / τ;
-        let somme = 0;
         for (let i = 0; i < N; i++) {
             if (this.hasard() < p) {
                 this.choc(i);
@@ -98,13 +95,11 @@ class Électrons {
             vx[i] += a * dt;
             x[i] += dx;
             y[i] += vy[i] * dt;
-            somme += dx;
             if (x[i] < -DOMAINE.largeur / 2) x[i] += DOMAINE.largeur;
             else if (x[i] >= DOMAINE.largeur / 2) x[i] -= DOMAINE.largeur;
             if (y[i] < -DOMAINE.hauteur / 2) y[i] += DOMAINE.hauteur;
             else if (y[i] >= DOMAINE.hauteur / 2) y[i] -= DOMAINE.hauteur;
         }
-        this.déplacement += somme / N;
     }
 
     /** La moyenne des vitesses selon x. */
@@ -116,8 +111,9 @@ class Électrons {
 }
 
 const format = (chiffres) => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: chiffres, maximumFractionDigits: chiffres });
-/** Un nombre à la française, lisible par KaTeX. */
-const tex = (texte) => texte.replace('−', '-').replace(',', '{,}');
+/** Un nombre à la française, lisible par KaTeX : la virgule décimale
+ *  avant les espaces des milliers, dont le \, contient une virgule. */
+const tex = (texte) => texte.replace('−', '-').replace(',', '{,}').replace(/[\u00a0\u202f ]/g, '\\,');
 
 /** Des graduations du temps aux multiples de τ : au plus sept. */
 function graduationsDuTemps(τ) {
@@ -130,7 +126,7 @@ function graduationsDuTemps(τ) {
 function drude(section) {
     const { vue, réglages: panneau } = cadre(section);
     const électrons = new Électrons();
-    const état = { E: 0.8, τ: 0.6, appliqué: true, suivi: 0, déplacement: true };
+    const état = { E: 0.8, τ: 0.6, appliqué: true, suivi: 0 };
     const accélération = () => (état.appliqué ? -A_MAX * état.E : 0);
     const vLim = () => accélération() * état.τ;
 
@@ -142,7 +138,6 @@ function drude(section) {
         aide: 'En noir, un électron suivi et sa trajectoire ; les cercles marquent ses chocs.',
     });
     const nomE = plan.étiquette('\\vec E', { couleur: COULEURS.vert });
-    const nomDéplacement = plan.étiquette('\\text{déplacement moyen}', { couleur: COULEURS.vermillon, taille: '0.85rem', ancre: 'gauche' });
 
     // L'électron suivi : ses positions récentes, coupées là où il passe d'un
     // bord à l'autre, et ses chocs.
@@ -165,31 +160,6 @@ function drude(section) {
 
     plan.dessine((c) => {
         const { x0, x1, y0, y1 } = plan.cadre();
-        // Le réseau d'ions.
-        const rIon = plan.long(0.17);
-        c.beginPath();
-        for (let x = Math.ceil(x0); x <= x1; x++) {
-            for (let y = Math.ceil(y0); y <= y1; y++) {
-                const [px, py] = plan.vers(x, y);
-                c.moveTo(px + rIon, py);
-                c.arc(px, py, rIon, 0, 2 * Math.PI);
-            }
-        }
-        c.fillStyle = '#dedede';
-        c.fill();
-
-        // Le déplacement moyen des électrons, depuis le départ : une droite
-        // qui avance avec eux, à la vitesse d'ensemble.
-        nomDéplacement.montre(état.déplacement);
-        if (état.déplacement) {
-            const xd = électrons.déplacement - VUE.largeur * Math.floor((électrons.déplacement + VUE.largeur / 2) / VUE.largeur);
-            chemin(c, [plan.vers(xd, y0), plan.vers(xd, y1)], { couleur: COULEURS.vermillon, épaisseur: 2, pointillés: [6, 4] });
-            // Le nom à droite de la droite, ou à gauche près du bord.
-            const àGauche = xd > x1 - 5;
-            nomDéplacement.place(xd, y1 - 0.45, [àGauche ? -6 : 6, 0]);
-            nomDéplacement.élément.style.translate = `${àGauche ? '-100%' : '0'} -50%`;
-        }
-
         // Les électrons, d'un seul chemin.
         const { x, y } = électrons;
         const r = 2.6;
@@ -216,25 +186,40 @@ function drude(section) {
         disque(c, plan.vers(x[état.suivi], y[état.suivi]), 5, { couleur: COULEURS.noir });
 
         // Le champ, dans un coin.
-        if (état.appliqué && état.E > 0) {
-            const pied = [x0 + 0.8, y1 - 1.1];
-            const fond = plan.vers(pied[0] - 0.4, pied[1] + 0.55);
+        // Le champ, dans un coin, vers la droite ou vers la gauche selon son
+        // signe, centré sur le même point.
+        if (état.appliqué && état.E !== 0) {
+            const sens = Math.sign(état.E);
+            const longueur = 1 + 1.5 * Math.abs(état.E);
+            const centre = [x0 + 1.9, y1 - 1.1];
+            const fond = plan.vers(centre[0] - 1.65, centre[1] + 0.55);
             c.save();
             c.fillStyle = 'rgba(255, 255, 255, 0.85)';
             c.fillRect(fond[0], fond[1], plan.long(3.3), plan.long(1.1));
             c.restore();
-            flèche(c, plan.vers(...pied), [1, 0], plan.long(1 + 1.5 * état.E), { couleur: COULEURS.vert, épaisseur: 3, tête: 10 });
-            nomE.place(pied[0] + (1 + 1.5 * état.E) / 2, pied[1], [0, -14]).montre(true);
+            flèche(c, plan.vers(centre[0] - (sens * longueur) / 2, centre[1]), [sens, 0], plan.long(longueur), {
+                couleur: COULEURS.vert,
+                épaisseur: 3,
+                tête: 10,
+            });
+            nomE.place(centre[0], centre[1], [0, -14]).montre(true);
         } else nomE.montre(false);
     });
 
     // -- Le graphique ---------------------------------------------------------
 
+    // La description du graphique, juste au-dessus de lui.
+    const explication = section.querySelector(':scope > p');
+    if (explication) {
+        explication.style.margin = '0.8rem 0.8rem 0';
+        vue.append(explication);
+    }
+
     const graphique = new Graphe({
         x: { min: 0, max: FENÊTRE, nom: 't', graduations: graduationsDuTemps(état.τ) },
-        y: { min: -0.55, max: 0.15, nom: '\\langle v_x\\rangle', graduations: [[0, '0']] },
+        y: { min: -0.6, max: 0.8, nom: '\\langle v_x\\rangle', graduations: [[0, '0']] },
         largeur: 640,
-        hauteur: 230,
+        hauteur: 300,
         marges: { gauche: 64, droite: 20, haut: 26, bas: 24 },
         grand: true,
         coupe: true,
@@ -243,10 +228,10 @@ function drude(section) {
     const mesurée = graphique.courbe({ couleur: COULEURS.noir, épaisseur: 1.5 });
     const modèle = graphique.courbe({ couleur: COULEURS.vermillon, épaisseur: 2.2, pointillés: true });
     const limite = graphique.courbe({ couleur: COULEURS.gris, épaisseur: 1, pointillés: true });
-    graphique.légende('\\text{moyenne sur les électrons}', { x: 0, y: 0.115, ancre: 'gauche', couleur: COULEURS.noir, décalage: [8, 0] });
-    graphique.légende('\\text{frottement fluide } -\\tfrac{m_e}{\\tau}\\vec v', {
+    graphique.légende('\\text{moyenne sur les électrons}', { x: 0, y: 0.74, ancre: 'gauche', couleur: COULEURS.noir, décalage: [8, 0] });
+    graphique.légende('\\text{vitesse limite d’un électron soumis à un frottement fluide } -\\tfrac{m_e}{\\tau}\\vec v', {
         x: 0,
-        y: 0.05,
+        y: 0.63,
         ancre: 'gauche',
         couleur: COULEURS.vermillon,
         décalage: [8, 0],
@@ -259,12 +244,12 @@ function drude(section) {
     const placeLesRepères = () => {
         const v = vLim() / V0;
         graphique.grilleX.place(graduationsDuTemps(état.τ));
-        graphique.grilleY.place(v < -0.04 ? [[0, '0'], [v, 'v_\\text{lim}']] : [[0, '0']]);
+        graphique.grilleY.place(Math.abs(v) > 0.04 ? [[0, '0'], [v, 'v_\\text{lim}']] : [[0, '0']]);
         limite.place([
             [0, v],
             [FENÊTRE, v],
         ]);
-        limite.montre(v < -0.001);
+        limite.montre(Math.abs(v) > 0.001);
     };
     placeLesRepères();
 
@@ -283,7 +268,7 @@ function drude(section) {
     });
     réglages.curseur({
         tex: 'E',
-        min: 0,
+        min: -1,
         max: 1,
         pas: 0.01,
         valeur: état.E,
@@ -317,34 +302,6 @@ function drude(section) {
     réglages.groupe('Vitesse d’ensemble');
     const théorie = réglages.formule();
     const mesure = réglages.formule();
-    const noteVitesse = réglages.texte(
-        'v₀ : vitesse d’agitation. Le champ est ici énormément exagéré : dans un fil de cuivre parcouru par un courant, la vitesse limite ne vaut qu’environ 10⁻¹⁰ v₀.',
-    );
-    noteVitesse.className = 'note';
-
-    réglages.groupe('Afficher');
-    réglages.case({
-        texte: 'Déplacement moyen des électrons',
-        valeur: état.déplacement,
-        couleur: COULEURS.vermillon,
-        auChangement: (oui) => {
-            état.déplacement = oui;
-            plan.redessine();
-        },
-    });
-    réglages.bouton('Suivre un autre électron', () => {
-        // Un électron au hasard dans la vue.
-        const { x, y } = électrons;
-        for (let essai = 0; essai < 1000; essai++) {
-            const i = Math.floor(électrons.hasard() * N);
-            if (Math.abs(x[i]) < VUE.largeur / 3 && Math.abs(y[i]) < VUE.hauteur / 3) {
-                état.suivi = i;
-                trace = [];
-                chocs = [];
-                return;
-            }
-        }
-    });
 
     // -- L'animation ----------------------------------------------------------
 

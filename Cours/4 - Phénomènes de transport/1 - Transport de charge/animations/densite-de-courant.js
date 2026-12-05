@@ -133,8 +133,9 @@ function coupe(px, py, qx, qy, ax, ay, bx, by) {
 
 const format = (chiffres) => new Intl.NumberFormat('fr-FR', { minimumFractionDigits: chiffres, maximumFractionDigits: chiffres });
 const entier = new Intl.NumberFormat('fr-FR');
-/** Un nombre à la française, lisible par KaTeX. */
-const tex = (texte) => texte.replace('−', '-').replace(/ | /g, '\\,').replace(',', '{,}');
+/** Un nombre à la française, lisible par KaTeX : la virgule décimale
+ *  avant les espaces des milliers, dont le \, contient une virgule. */
+const tex = (texte) => texte.replace('−', '-').replace(',', '{,}').replace(/[\u00a0\u202f ]/g, '\\,');
 
 function densitéDeCourant(section) {
     const { vue, réglages: panneau } = cadre(section);
@@ -177,6 +178,7 @@ function densitéDeCourant(section) {
         aide: 'Tirer la flèche de dS pour l’orienter.',
     });
     const nomDS = plan.étiquette('\\overrightarrow{\\mathrm{d}S}');
+    const nomα = plan.étiquette('\\alpha', { taille: '0.95rem' });
     const nomJ = plan.étiquette('\\vec{\\jmath}_\\text{élec}', { couleur: COULEURS.violet });
     const nomsV = [0, 1].map(() => plan.étiquette(''));
 
@@ -254,6 +256,22 @@ function densitéDeCourant(section) {
         flèche(c, plan.vers(0, 0), [N[0], -N[1]], plan.long(LONGUEUR_N), { couleur: COULEURS.noir, épaisseur: 2.2, tête: 10 });
         nomDS.place(N[0] * (LONGUEUR_N + 0.6), N[1] * (LONGUEUR_N + 0.6));
 
+        // L'angle α, de l'horizontale à la normale : dit sur la figure plutôt
+        // que dans le panneau.
+        nomα.montre(Math.abs(état.α) > 0.05);
+        if (Math.abs(état.α) > 0.05) {
+            const R = 0.75;
+            const [cx, cy] = plan.vers(0, 0);
+            chemin(c, [plan.vers(0, 0), plan.vers(R + 0.35, 0)], { couleur: COULEURS.gris, épaisseur: 1, pointillés: [4, 3] });
+            c.save();
+            c.beginPath();
+            c.arc(cx, cy, plan.long(R), 0, -état.α, état.α > 0);
+            Object.assign(c, { strokeStyle: COULEURS.gris, lineWidth: 1.3 });
+            c.stroke();
+            c.restore();
+            nomα.place(Math.cos(état.α / 2) * (R + 0.3), Math.sin(état.α / 2) * (R + 0.3));
+        }
+
         // Le vecteur densité de courant, sous dS pour ne pas recouvrir sa
         // normale, centré, et à l'échelle : 0,45 côté par e/s et par côté.
         const [jx, jy] = densité();
@@ -324,21 +342,8 @@ function densitéDeCourant(section) {
             remetÀZéro();
         },
     });
-    const note = réglages.texte('n en porteurs par carré du quadrillage, v en côtés par seconde.');
-    note.className = 'note';
 
     réglages.groupe('Surface');
-    réglages.curseur({
-        tex: '\\mathrm{d}S',
-        min: 0.5,
-        max: 4,
-        pas: 0.05,
-        valeur: état.dS,
-        auChangement: (v) => {
-            état.dS = v;
-            remetÀZéro();
-        },
-    });
     const curseurα = réglages.curseur({
         tex: '\\alpha',
         min: -180,
@@ -353,8 +358,6 @@ function densitéDeCourant(section) {
             remetÀZéro();
         },
     });
-    const noteα = réglages.texte('α : angle de la normale à dS avec l’horizontale.');
-    noteα.className = 'note';
     réglages.case({
         texte: 'Cylindre balayé pendant',
         tex: '\\Delta t = 1\\ \\mathrm{s}',
@@ -416,7 +419,7 @@ function densitéDeCourant(section) {
         compté.écrit(
             `\\frac{Q}{t} = \\frac{${tex(entier.format(bilan.charge))}\\ e}{${tex(format(1).format(bilan.durée))}\\ \\mathrm{s}} = ${tex(format(2).format(mesuré))}\\ e/\\mathrm{s}`,
         );
-        détail.textContent = `Q : charge comptée pendant t, porteur par porteur. Traversées dans le sens de dS : ${entier.format(bilan.avant)} ; en sens inverse : ${entier.format(bilan.arrière)}.`;
+        détail.textContent = `Traversées : ${entier.format(bilan.avant)} dans le sens de dS, ${entier.format(bilan.arrière)} en sens inverse.`;
         plan.redessine();
     });
 }

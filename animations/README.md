@@ -683,17 +683,26 @@ la charge.
 simulés pas à pas, chacune avec son générateur pseudo-aléatoire de graine
 fixe.
 
-`mesoscopique.js` : trente mille particules pesantes dans un récipient à
+`mesoscopique.js` : cent mille particules pesantes dans un récipient à
 parois réfléchissantes, tirées selon la loi de Boltzmann (positions en
-exp(−y/H), vitesses gaussiennes, H = σ²/g) : chacune décrit des paraboles, et
-la répartition reste stationnaire sans qu'il faille rien imposer. Le
-graphique trace δN/δV pour 160 côtés du carré à la fois, en progression
-géométrique (abscisse logarithmique), d'un seul passage sur le gaz : chaque
-particule va dans la case du plus petit carré qui la contient, puis des
-sommes cumulées. δV est l'aire du carré **qui est dans le récipient** : à
-grand côté, la courbe rejoint la densité moyenne au lieu de chuter. En
-pointillés, la densité exacte n(M). La répartition uniforme (sans pesanteur)
-montre un palier qui s'étend jusqu'aux grands côtés.
+exp(−y/H), vitesses gaussiennes, H = σ²/g = 30 cm ; le récipient a 1 m de haut,
+les densités se comptent par m², la simulation étant plane) : chacune décrit des
+paraboles, et la répartition reste stationnaire sans qu'il faille rien
+imposer. Le graphique trace δN/δV pour 160 côtés du carré à la fois, en
+progression géométrique (abscisse logarithmique), d'un seul passage sur le
+gaz : chaque particule va dans la case du plus petit carré qui la contient,
+puis des sommes cumulées. **Le carré ne sort jamais du récipient** (demande
+de l'utilisateur : au-delà, δN/δV n'a plus de sens) : M reste à a/2 des
+parois, le curseur s'arrête au plus grand côté qui tient autour de M,
+a_max(M), et la courbe s'arrête là (sans zone grisée ni repère,
+à sa demande). En pointillés, la
+densité exacte n(M). La vue se zoome (quarante fois), pour voir le carré
+quand il est petit ; la hauteur, 1 m, est cotée sur la figure. Une
+hauteur L servant aussi d'unité (« a = 0,10 L ») n'était pas claire. Les particules
+s'écrivent pixel par pixel dans une image (`Pixels`) tant qu'elles sont
+petites : cinquante mille chemins par image tombaient déjà à dix images
+par seconde ; zoomées, ce sont des disques. Le texte de la section est déplacé
+entre la vue et le graphique.
 
 `densite-de-courant.js` : des porteurs à vitesse d'ensemble horizontale,
 dans un domaine périodique un peu plus grand que la vue ; la charge qui
@@ -707,16 +716,21 @@ nombre d'or et sont brouillées de ±0,7 côté : ni réseau visible, ni amas, e
 Q/t reste à quelques pour cent de j·dS dès les premières secondes (une
 suite R₂ ou une grille tirée au hasard dessinaient l'une un cristal, l'autre
 des colonnes). L'agitation redonne à chaque porteur une vitesse au hasard
-avec la probabilité dt/τ.
+avec la probabilité dt/τ. dS a une longueur fixe (2,5 côtés), sans curseur ;
+l'angle α est dessiné sur la figure (arc depuis l'horizontale) plutôt
+qu'expliqué dans le panneau, et le texte de la page se réduit à une phrase,
+à la demande de l'utilisateur.
 
-`drude.js` : un électron par ion, dans un domaine périodique deux fois plus
-grand que la vue dans chaque direction ; choc avec la probabilité dt/τ
-(sous-pas de 0,04 τ au plus), vitesse redonnée au hasard sans mémoire,
-accélération −eE/m_e entre deux chocs. Le graphique balaie 20 s et repart de
-zéro ; il porte la moyenne des vitesses selon x et la solution exacte du
-modèle à frottement fluide, intégrée avec les mêmes réglages : couper le
-champ fait voir les deux régimes transitoires se superposer. Les ions ne sont
-qu'un décor (le modèle tire l'instant des chocs au hasard), la vue est
-ralentie et le champ énormément exagéré — le panneau le dit, avec le rapport
-réel, 10⁻¹⁰. L'électron suivi est remplacé par le plus proche du centre quand
-il sort de la vue.
+`drude.js` : des électrons dans un domaine périodique deux fois plus grand
+que la vue dans chaque direction ; choc avec la probabilité dt/τ (sous-pas
+de 0,04 τ au plus), vitesse redonnée au hasard sans mémoire, accélération
+−eE/m_e entre deux chocs. E se règle dans les deux sens. Le graphique balaie
+20 s et repart de zéro ; il porte la moyenne des vitesses selon x et la
+solution exacte du modèle à frottement fluide, intégrée avec les mêmes
+réglages : couper le champ fait voir les deux régimes transitoires se
+superposer. Pas d'ions dessinés (demande de l'utilisateur : le modèle tire
+l'instant des chocs au hasard, il n'y a pas d'obstacles). La vue est ralentie
+et le champ énormément exagéré, ce que le texte de la page dit en clair, avec
+le rapport réel, 10⁻¹⁰. L'électron suivi est remplacé par le plus proche du
+centre quand il sort de la vue. La description du graphique est déplacée
+juste au-dessus de lui.
