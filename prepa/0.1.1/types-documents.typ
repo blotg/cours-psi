@@ -466,3 +466,119 @@
     titre-document([Évaluation du compte-rendu], taille: 15pt)
     doc
 }
+
+// -- Colle (interrogation orale) ---------------------------------------------
+//
+// Un exercice de colle par fichier. L'énoncé tient sur la première page, avec
+// au besoin une annexe en page 2 (`#annexe[…]`, figures, documents, données) ;
+// le corrigé vient ensuite, sur des pages à part, pour le colleur.
+//
+// Les corrigés s'écrivent là où ils servent, comme dans un TD :
+// `#question[énoncé][corrigé]`. Ici ils ne s'impriment pas sous la question —
+// l'énoncé doit tenir sur une page — mais sont mis de côté (`_corrigés-colle`)
+// et rassemblés à la fin, chacun sous le numéro de sa question. `#corrigé[…]`
+// y ajoute un texte qui ne répond à aucune question en particulier
+// (commentaires, pistes de relance, barème).
+//
+// `--input sans-corrigé=1` tire l'énoncé seul, à donner à l'étudiant.
+//
+// Les métadonnées de l'exercice sont posées en `<colle>` : un outil les relit
+// par `typst query`, pour l'index des exercices et le décompte par chapitre.
+// Deux repères, `<colle-début-annexe>` et `<colle-fin-sujet>` (fin de l'énoncé
+// et de son annexe), permettent de
+// vérifier que l'énoncé tient bien sur sa page.
+#let _corrigés-colle = state("corrigés-colle", ())
+
+#let corrigé(contenu) = _corrigés-colle.update(c => c + ((none, contenu),))
+
+#let annexe(contenu) = {
+    pagebreak(weak: true)
+    context [#metadata(here().page()) <colle-début-annexe>]
+    titre-document(taille: 13pt)[Annexe]
+    contenu
+}
+
+#let colle(
+    titre: "",
+    // Le chapitre principal, tel que nommé dans le référentiel des colles.
+    chapitre: "",
+    // Les classes dont le programme couvre l'exercice : ("PCSI", "PC", "PSI").
+    classes: (),
+    difficulté: 0,
+    // D'où vient l'exercice : ouvrage, concours, collègue… `none` si original.
+    source: none,
+    // "existant" : converti d'un ancien sujet (cf. le dossier source/) ;
+    // "nouveau" : écrit pour la banque.
+    origine: "nouveau",
+    // `none`, ou une phrase qui dit ce qui sort des programmes actuels.
+    hors-programme: none,
+    // Durée de préparation conseillée, en minutes (indicatif).
+    durée: none,
+    doc,
+) = {
+    import "blocks.typ": numQuestion
+    let avec-corrigé = sys.inputs.at("sans-corrigé", default: "") == ""
+    show: init-document.with(titre: "Colle — " + titre, logotype: false)
+    [#metadata((
+        titre: titre,
+        chapitre: chapitre,
+        classes: classes,
+        difficulté: difficulté,
+        source: source,
+        origine: origine,
+        hors-programme: hors-programme,
+        durée: durée,
+    )) <colle>]
+    numQuestion.update(0)
+
+    // Bandeau discret : ce qu'il faut pour classer la feuille, sans manger
+    // la page de l'énoncé.
+    {
+        set text(size: 8.5pt, fill: luma(40%))
+        grid(
+            columns: (1fr, auto),
+            [Interrogation orale #sym.dot.c #markup(chapitre)],
+            [#classes.join(" · ")#if difficulté > 0 [ #h(0.6em) #for _ in range(difficulté) { sym.star.filled }]],
+        )
+        v(-0.4em)
+        line(length: 100%, stroke: 0.4pt + luma(70%))
+    }
+    titre-document(markup(titre), taille: 15pt)
+
+    // Le corrigé d'une question est mis de côté avec son numéro. On garde le
+    // corps (`it.body`) et non le bloc : le bloc porte encore l'étiquette
+    // <correction>, et cette règle le reprendrait à la réimpression.
+    show <correction>: it => context {
+        let n = numQuestion.get().first()
+        _corrigés-colle.update(c => c + ((n, it.body),))
+    }
+    doc
+    context [#metadata(here().page()) <colle-fin-sujet>]
+
+    if avec-corrigé {
+        pagebreak()
+        titre-document(taille: 15pt)[Corrigé #sym.dash.en #markup(titre)]
+        {
+            set text(size: 9pt, fill: luma(35%))
+            let infos = ()
+            if source != none { infos.push([Source : #markup(source)]) }
+            infos.push(if origine == "existant" [Sujet converti d'un ancien énoncé] else [Sujet écrit pour la banque])
+            if durée != none { infos.push([Préparation : #durée min]) }
+            align(center, infos.join([ #sym.dot.c ]))
+            if hors-programme != none {
+                align(center, text(fill: rgb("#a0322d"))[*Hors programme* : #markup(hors-programme)])
+            }
+        }
+        context for (n, c) in _corrigés-colle.final() {
+            block(
+                breakable: true,
+                width: 100%,
+                above: 0.9em,
+                below: 0.9em,
+                stroke: (left: 1.5pt + luma(65%)),
+                inset: (left: 0.9em, top: 0.15em, bottom: 0.15em),
+                if n == none { c } else [*#n#sym.slash* #c],
+            )
+        }
+    }
+}
