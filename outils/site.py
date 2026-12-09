@@ -6,9 +6,9 @@ pages de contenu sont les sources typst du cours compilées vers une autre
 cible, les pages de liens viennent du gabarit `gabarits/site-liens.typ`.
 
 Le seul post-traitement est l'insertion, dans le `<head>` que typst produit, du
-lien vers la feuille de style, de l'adresse canonique de la page — et, sur
-l'accueil, de la balise qui prouve à Google que le site est à nous : typst
-n'expose pas encore ce `<head>`.
+lien vers la feuille de style et le script des volets, de l'adresse canonique
+de la page — et, sur l'accueil, de la balise qui prouve à Google que le site
+est à nous : typst n'expose pas encore ce `<head>`.
 """
 
 import hashlib
@@ -38,7 +38,7 @@ MANIFESTE = ".site-manifeste.json"
 #: À changer dès que la fabrication d'une page change autrement que par ses
 #: sources — la retouche du <head> dans `_style`, par exemple. Tout le site se
 #: reconstruit alors, au lieu de garder des pages fabriquées à l'ancienne.
-FORMAT_MANIFESTE = 2
+FORMAT_MANIFESTE = 3
 
 #: Compilations menées de front. Une page ne tient pas douze cœurs occupés,
 #: mais le gain plafonne vers huit : au-delà on ne fait que se marcher dessus.
@@ -317,15 +317,17 @@ class Site:
     # -- Une page ---------------------------------------------------------
 
     def _style(self, cible: Path, profondeur: int, en_tête: str = "") -> None:
-        """Accroche au <head> que typst vient d'écrire la feuille de style,
-        l'adresse canonique de la page, et ce que la page demande d'y ajouter
-        en plus (`en_tête`)."""
+        """Accroche au <head> que typst vient d'écrire la feuille de style, le
+        script des volets, l'adresse canonique de la page, et ce que la page
+        demande d'y ajouter en plus (`en_tête`)."""
         lien = "../" * profondeur + "styles.css"
+        script = "../" * profondeur + "volets.js"
         canonique = adresse_canonique(cible.relative_to(self.sortie).as_posix())
         html = cible.read_text(encoding="utf-8")
         html = html.replace(
             "</head>",
             f'<link rel="stylesheet" href="{lien}">'
+            f'<script src="{script}" defer></script>'
             f'<link rel="canonical" href="{escape(canonique, {chr(34): "&quot;"})}">'
             f"{en_tête}</head>",
             1,
@@ -559,6 +561,7 @@ class Site:
         self.sortie.mkdir(parents=True, exist_ok=True)
         self._charge_manifeste()
         self._copie(GABARITS / "site.css", self.sortie / "styles.css")
+        self._copie(GABARITS / "volets.js", self.sortie / "volets.js")
         # Sans ce fichier, GitHub Pages fait passer le site par Jekyll, qui
         # ignore tout chemin commençant par un souligné et réécrit le reste.
         nojekyll = self.sortie / ".nojekyll"

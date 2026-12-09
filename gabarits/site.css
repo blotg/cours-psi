@@ -22,7 +22,8 @@
     --fond-encadré: #e6e6e6;
     --largeur: 44rem;
 
-    /* Combien de temps il faut tenir le survol (ou l'appui) pour lire. */
+    /* Combien de temps attendre pour lire : après l'appui sur le bouton, ou
+       en tenant le survol quand JavaScript manque (cf. gabarits/volets.js). */
     --délai-pouce: 5s;
     --délai-corrigé: 15s;
 }
@@ -145,9 +146,12 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
 .bloc > .bloc-corps > :last-child { margin-bottom: 0; }
 
 /* -- Volets à découvrir (coups de pouce, corrigés) ------------------------ */
-/* Révélation en CSS pure : il faut tenir le survol — ou l'appui, sur écran
-   tactile — le temps du délai. Le retour est immédiat : on ne garde pas un
-   texte lisible après avoir quitté. */
+/* Deux régimes. Avec JavaScript (gabarits/volets.js), le texte n'est pas dans
+   la page : un bouton l'y remet au bout du délai, et il y reste. Le volet
+   porte alors la classe `dynamique`.
+   Sans JavaScript, révélation en CSS pure : il faut tenir le survol — ou
+   l'appui, sur écran tactile — le temps du délai. Le retour est immédiat : on
+   ne garde pas un texte lisible après avoir quitté. */
 
 .volets { margin: 0.7rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
 /* Coups de pouce et corrigé sont deux .volets qui se suivent : ils forment un
@@ -159,12 +163,7 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
     padding: 0.55rem 0.85em 0.65rem;
     border: 1px dashed var(--filet-clair);
     border-radius: 3px;
-    cursor: help;
     overflow: hidden;
-    /* Sur écran tactile, l'appui prolongé ne doit pas déclencher la sélection
-       de texte ni le menu contextuel : ils annuleraient le maintien. */
-    -webkit-touch-callout: none;
-    -webkit-tap-highlight-color: transparent;
 }
 .volet.pouce { --délai: var(--délai-pouce); }
 .volet.corrige { --délai: var(--délai-corrigé); }
@@ -177,33 +176,8 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
     text-align: left;
     margin-bottom: 0.2rem;
 }
-.volet-texte {
-    filter: blur(5px);
-    opacity: 0.55;
-    user-select: none;
-    transition: filter 0.2s ease, opacity 0.2s ease;
-}
-/* Le délai est porté par l'état survolé : c'est lui qu'il faut tenir.
-   `:active` est la version tactile du même geste — le doigt reste posé. */
-.volet:hover .volet-texte,
-.volet:active .volet-texte {
-    filter: blur(0);
-    opacity: 1;
-    user-select: auto;
-    transition: filter 0.35s ease var(--délai), opacity 0.35s ease var(--délai);
-}
-/* Au clavier, pas de geste à tenir : le focus révèle tout de suite.
-   `:focus-visible` et non `:focus` — sur smartphone, un simple appui donne le
-   focus à l'élément (il porte un tabindex) et découvrait tout instantanément. */
-.volet:focus-visible .volet-texte,
-.volet:focus-within:not(:focus) .volet-texte {
-    filter: blur(0);
-    opacity: 1;
-    user-select: auto;
-    transition: none;
-}
 
-/* Jauge du délai, pour qu'on sache qu'il faut tenir. */
+/* Jauge du délai, au pied du volet. */
 .volet::after {
     content: "";
     position: absolute;
@@ -214,12 +188,89 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
     background: var(--texte);
     transition: width 0s;
 }
-.volet:hover::after, .volet:active::after { width: 100%; transition: width var(--délai) linear; }
-.volet:focus-visible::after { width: 0; transition: none; }
+
+/* - Avec JavaScript - */
+
+/* Fermé, le titre et son bouton tiennent sur une ligne. */
+.volet.dynamique:not(.ouvert) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+}
+.volet.dynamique:not(.ouvert) .volet-titre { margin-bottom: 0; }
+
+.volet-bouton {
+    font: inherit;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--texte);
+    background: var(--fond);
+    border: 1px solid var(--filet);
+    border-radius: 3px;
+    padding: 0.15rem 0.6em;
+    cursor: pointer;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+.volet-bouton:hover { background: var(--fond-bandeau); }
+.volet-bouton[aria-disabled="true"] { cursor: progress; color: var(--gris); border-color: var(--filet-clair); background: var(--fond); }
+
+@keyframes jauge-volet { from { width: 0; } to { width: 100%; } }
+.volet.dynamique.en-cours::after { animation: jauge-volet var(--délai) linear forwards; }
+
+.volet.dynamique .volet-texte:focus { outline: none; }
+
+/* - Sans JavaScript - */
+
+.volet:not(.dynamique) {
+    cursor: help;
+    /* Sur écran tactile, l'appui prolongé ne doit pas déclencher la sélection
+       de texte ni le menu contextuel : ils annuleraient le maintien. */
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.volet:not(.dynamique) .volet-texte {
+    filter: blur(5px);
+    opacity: 0.55;
+    user-select: none;
+    transition: filter 0.2s ease, opacity 0.2s ease;
+}
+/* Le délai est porté par l'état survolé : c'est lui qu'il faut tenir.
+   `:active` est la version tactile du même geste — le doigt reste posé. */
+.volet:not(.dynamique):hover .volet-texte,
+.volet:not(.dynamique):active .volet-texte {
+    filter: blur(0);
+    opacity: 1;
+    user-select: auto;
+    transition: filter 0.35s ease var(--délai), opacity 0.35s ease var(--délai);
+}
+/* Au clavier, pas de geste à tenir : le focus révèle tout de suite.
+   `:focus-visible` et non `:focus` — sur smartphone, un simple appui donne le
+   focus à l'élément (il porte un tabindex) et découvrait tout instantanément. */
+.volet:not(.dynamique):focus-visible .volet-texte,
+.volet:not(.dynamique):focus-within:not(:focus) .volet-texte {
+    filter: blur(0);
+    opacity: 1;
+    user-select: auto;
+    transition: none;
+}
+/* La jauge dit qu'il faut tenir. */
+.volet:not(.dynamique):hover::after,
+.volet:not(.dynamique):active::after { width: 100%; transition: width var(--délai) linear; }
+.volet:not(.dynamique):focus-visible::after { width: 0; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
-    .volet-texte, .volet:hover .volet-texte, .volet:active .volet-texte { transition-duration: 0s; }
-    .volet::after, .volet:hover::after, .volet:active::after { transition: none; }
+    /* Les sélecteurs reprennent ceux d'en haut : à spécificité égale, c'est
+       la règle la plus tardive qui l'emporte. */
+    .volet:not(.dynamique) .volet-texte,
+    .volet:not(.dynamique):hover .volet-texte,
+    .volet:not(.dynamique):active .volet-texte { transition-duration: 0s; }
+    .volet::after,
+    .volet:not(.dynamique):hover::after,
+    .volet:not(.dynamique):active::after { transition: none; }
+    /* Le décompte du bouton suffit à suivre l'attente. */
+    .volet.dynamique.en-cours::after { animation: none; }
 }
 
 /* -- Formules et figures -------------------------------------------------- */

@@ -133,17 +133,22 @@
 
 // Sur le papier, `#question` range ses coups de pouce dans une métadonnée et
 // ne les imprime jamais : c'est le professeur qui les distribue. Le site, lui,
-// les affiche — comme les corrigés — mais floutés : il faut tenir le survol,
-// ou l'appui sur écran tactile, le temps du délai. Le geste remplace la
-// demande d'aide, et on ne tombe pas sur la solution en faisant défiler.
+// les affiche — comme les corrigés — mais il faut les demander, et attendre.
+// L'attente remplace la demande d'aide, et on ne tombe pas sur la solution en
+// faisant défiler.
+//
+// Le balisage produit ici est celui du régime sans JavaScript : texte flouté,
+// survol ou appui à tenir le temps du délai (site.css). Quand JavaScript est
+// là, `volets.js` retire le texte du DOM et le remet au bout du délai, sur
+// appui d'un bouton ; il reste alors affiché.
 //
 // Chaque classe de volet porte son délai dans site.css (`--délai`) : c'est là
-// qu'il se change, en un seul endroit.
+// qu'il se change, en un seul endroit, pour les deux régimes.
 #let _volet(classe, titre, corps) = html.elem(
     "div",
     attrs: (
         class: "volet " + classe,
-        // Au clavier, le focus révèle sans attendre.
+        // Sans JavaScript, au clavier, le focus révèle sans attendre.
         tabindex: "0",
         // iOS n'applique `:active` à un élément quelconque que s'il porte un
         // gestionnaire tactile. Sans cet attribut vide, l'appui prolongé ne
