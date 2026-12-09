@@ -26,6 +26,9 @@
        en tenant le survol quand JavaScript manque (cf. gabarits/volets.js). */
     --délai-pouce: 5s;
     --délai-corrigé: 15s;
+    /* Après une révélation, combien de temps avant d'en lancer une autre
+       (avec JavaScript seulement : sans lui, le survol ne se compte pas). */
+    --attente-entre-volets: 60s;
 }
 
 * { box-sizing: border-box; }
@@ -214,7 +217,8 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
     font-variant-numeric: tabular-nums;
 }
 .volet-bouton:hover { background: var(--fond-bandeau); }
-.volet-bouton[aria-disabled="true"] { cursor: progress; color: var(--gris); border-color: var(--filet-clair); background: var(--fond); }
+.volet-bouton[aria-disabled="true"] { cursor: not-allowed; color: var(--gris); border-color: var(--filet-clair); background: var(--fond); }
+.volet.en-cours .volet-bouton { cursor: progress; }
 
 @keyframes jauge-volet { from { width: 0; } to { width: 100%; } }
 .volet.dynamique.en-cours::after { animation: jauge-volet var(--délai) linear forwards; }
