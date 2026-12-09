@@ -20,11 +20,14 @@ imports-from:
   machine:
     - ADC
     - DAC
+    - Pin
+    - PWM
 
 # Modules importés tels quels (import <module>) : la commande s'affiche sous
 # sa forme complète « module.fonction », suivie d'un appel de note.
 imports:
   - time
+  - random
 
 # Commandes. Clé = nom canonique complet (module.fonction).
 #   exemple     : une chaîne, ou une liste de chaînes (un ou plusieurs exemples).
@@ -169,3 +172,34 @@ commandes:
   time.sleep_us:
     exemple: "time.sleep_us(valeur: int)"
     commentaire: attend `valeur` microsecondes
+
+  time.sleep_ms:
+    exemple: "time.sleep_ms(valeur: int)"
+    commentaire: attend `valeur` millisecondes
+
+  time.sleep:
+    exemple: "time.sleep(valeur: float)"
+    commentaire: attend `valeur` secondes
+
+  machine.Pin:
+    exemple:
+      - "p = Pin(numéro: int, Pin.OUT)"
+      - p.on()
+      - p.off()
+    commentaire: "règle la broche `numéro` comme une sortie tout ou rien ; `p.on()` la met à l'état haut (3,3 V), `p.off()` à l'état bas (0 V)"
+
+  machine.PWM:
+    exemple:
+      - "pwm = PWM(Pin(numéro: int), freq=f: int, duty=d: int)"
+      - "pwm.duty(d: int)"
+      - "pwm.freq(f: int)"
+      - pwm.deinit()
+    commentaire: "MLI produite par la carte sur la broche `numéro`, de fréquence `f` (en Hz) et de rapport cyclique $alpha = d slash 1023$ ; `d` est un entier codé sur 10 bits, de 0 ($alpha = 0$) à $1023 = 2^10 - 1$ ($alpha = 1$) ; `pwm.duty(d)` et `pwm.freq(f)` changent le rapport cyclique et la fréquence pendant le fonctionnement ; la MLI continue après l'arrêt du programme, jusqu'à `pwm.deinit()`"
+
+  random.randint:
+    exemple: "n = random.randint(a: int, b: int) -> int"
+    commentaire: entier tiré au hasard entre `a` et `b` (bornes incluses)
+
+  random.uniform:
+    exemple: "x = random.uniform(a: float, b: float) -> float"
+    commentaire: réel tiré au hasard, uniformément entre `a` et `b`
