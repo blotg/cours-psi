@@ -30,7 +30,7 @@ L'étude s'intéresse au régime stationnaire.
 #question(
     coups-de-pouce: (
         "À quelle condition $va(j)$ est-il continu ?",
-        "À quelle condition $T$ est-il continu ?",
+        "À quelle condition la température est-elle continue ?",
     ),
 )[
     Quelles sont les conditions aux limites vérifiées à chaque interface (par $T$ ou par $va(j)$) ?
@@ -63,7 +63,7 @@ L'étude s'intéresse au régime stationnaire.
 
     Pour la laine de verre :
     $
-        R_"th,laine" = e_l/(lambda_l S) = #qty(Rl, "K/W", chiffres: 1)
+        R_"th,laine" = e_l/(lambda_l S) = #qty(Rl, "K/W", chiffres: 2)
     $
 ]
 
@@ -107,7 +107,7 @@ L'étude s'intéresse au régime stationnaire.
     )
     Les résistances thermiques sont en série. La résistance thermique équivalente est donc la somme des résistances thermiques :
     $
-        R_"th,eq" = R_"th,conv" + R_"th,pierre" + R_"th,laine" + R_"th,conv" = #qty(Req, "K/W", chiffres: 1)
+        R_"th,eq" = R_"th,conv" + R_"th,pierre" + R_"th,laine" + R_"th,conv" = #qty(Req, "K/W", chiffres: 2)
     $
 ]
 
@@ -124,8 +124,31 @@ L'étude s'intéresse au régime stationnaire.
     La puissance thermique perdue par le mur est donnée par la loi d'Ohm thermique : $Phi = (T_i - T_e)/R_"th,eq"$.
 
     On trouve : $
-        Phi = #qty((Ti - Te)/Req, "W", chiffres: 1)
+        Phi = #qty((Ti - Te)/Req, "W", chiffres: 2)
     $
 
     Pour maintenir la température intérieure constante, le radiateur doit fournir une puissance égale à cette puissance perdue. En effet, en régime stationnaire, le bilan d'énergie sur l'intérieur de la maison impose que la puissance fournie par le chauffage compense exactement la puissance perdue par les murs.
+]
+
+#let flux = (Ti - Te) / Req
+#let Req-sans = 2 * Rconv + Rp
+#question(
+    coups-de-pouce: (
+        "La différence de température aux bornes de chaque résistance thermique est le produit de cette résistance par le flux.",
+    ),
+)[
+    Calculer la température de chaque interface. Quelle puissance faudrait-il fournir sans la laine de verre ? Conclure.
+][
+    Les résistances sont en série : elles sont traversées par le même flux $Phi$. En partant de l'intérieur :
+    - surface intérieure de la laine de verre : $T_i - R_"th,conv" Phi = #qty(Ti - Rconv * flux, "dC", chiffres: 3)$ ;
+    - interface laine de verre/pierre : $T_i - (R_"th,conv" + R_"th,laine") Phi = #qty(Ti - (Rconv + Rl) * flux, "dC", chiffres: 2)$ ;
+    - surface extérieure de la pierre : $T_e + R_"th,conv" Phi = #qty(Te + Rconv * flux, "dC", chiffres: 2)$.
+
+    Presque toute la chute de température a lieu dans la laine de verre, la résistance la plus grande.
+
+    Sans laine de verre, $R_"th,eq" = 2 R_"th,conv" + R_"th,pierre" = #qty(Req-sans, "K/W", chiffres: 2)$ et
+    $
+        Phi = (T_i - T_e)/R_"th,eq" = #qty((Ti - Te) / Req-sans, "W", chiffres: 2)
+    $
+    soit environ 16 fois plus : la laine de verre divise par 16 la puissance de chauffage nécessaire.
 ]

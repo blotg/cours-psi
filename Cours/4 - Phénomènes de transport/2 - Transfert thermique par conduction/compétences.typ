@@ -1,7 +1,7 @@
 #import "@local/prepa:0.1.1": *
 
   - Énoncer et exploiter les principes de la thermodynamique pour une transformation élémentaire.
-  - Utiliser avec rigueur les notation $d$ et $delta$ en leur attachant une signification.
+  - Utiliser avec rigueur les notations $d$ et $delta$ en leur attachant une signification.
   - Décrire les trois modes de transfert thermique.
   - Exprimer le flux thermique comme le flux du vecteur $va(j_Q)$ à travers une surface orientée.
   - Énoncer l’hypothèse de l’équilibre thermodynamique local.

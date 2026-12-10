@@ -31,8 +31,8 @@ Pour faire un bilan d'une grandeur sur un système infinitésimal :
 On peut utiliser cette propriété pour déterminer les dépendances de $va(j)$ ou pour relier $va(j)$ en deux points de l'espace.
 
 + Trouver un tube de champ allant d'un point à l'autre.
-+ Déterminer la section des tubes de champ aux niveaux des deux points.
-+ Exprimer les flux de $va(j)$ aux niveaux des deux points.
++ Déterminer la section des tubes de champ au niveau des deux points.
++ Exprimer les flux de $va(j)$ au niveau des deux points.
 + Écrire l'égalité entre ces deux flux.
 
 #application[

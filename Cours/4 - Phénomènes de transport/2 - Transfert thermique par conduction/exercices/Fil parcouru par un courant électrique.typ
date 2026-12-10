@@ -8,24 +8,9 @@ Un fil de rayon $R$, de longueur infinie, de conductivité thermique $lambda$, d
 
 On note $va(j_"élec")$ le vecteur densité de courant électrique et $va(j_Q)$ le vecteur densité de courant thermique.
 
-On suppose que la température ne dépend que de $r$ et que le potentiel que de $z$.
+On suppose que la température ne dépend que de $r$ et que le potentiel ne dépend que de $z$.
 
 On se placera en coordonnées cylindriques et on supposera le régime stationnaire.
-
-// \begin{center}
-// \begin{tikzpicture}
-// \draw[fill=lightgray] (0,0) circle (1.5);
-// \draw[->,>=latex] (0,0) -- (0,1.5) node[midway,left] {$R$};
-// \draw[->,>=latex] (0,0) -- (45:0.75) node[midway,below right] {$r$};
-// \draw (0,-0.75) node {Métal};
-// \draw (0,-2) node {Air};
-// \draw[->] (2,0) -- (3,0) node[below] {$\vv{e_r}$};
-// \draw[->] (2,0) -- (2,1) node[left] {$\vv{e_\theta}$};
-// \draw[fill=white] (2,0) circle (0.1);
-// \draw[fill=black] (2,0) circle (0.05);
-// \draw (2,0) node[below] {$\vv{e_z}$};
-// \end{tikzpicture}
-// \end{center}
 
 #figure(
     canvas({
@@ -48,9 +33,9 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
 )[
     Dans quelle direction se déplacent les charges ? Même question pour la chaleur.
 ][
-    $j_"élec" = - gamma grad V$. Comme $V$ ne dépend que de $z$, $va(j_"élec")$ est dirigé selon $ez$.
+    $va(j_"élec") = - gamma grad V$. Comme $V$ ne dépend que de $z$, $va(j_"élec")$ est dirigé selon $ez$.
 
-    $j_Q = - lambda grad T$. Comme $T$ ne dépend que de $r$, $va(j_Q)$ est dirigé selon $er$.
+    $va(j_Q) = - lambda grad T$. Comme $T$ ne dépend que de $r$, $va(j_Q)$ est dirigé selon $er$.
 ]
 
 #question(
@@ -60,14 +45,15 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
 )[
     Établir l'équation de la diffusion thermique en prenant en compte la puissance produite par effet Joule.
 ][
-    En régime stationnaire, le premier principe de la thermodynamique sur un cylindre creux de rayon intérieur $r$ et extérieur $r + dd(r)$ de longueur $L$ donne :
+    Le premier principe de la thermodynamique appliqué à un cylindre creux de rayon intérieur $r$ et extérieur $r + dd(r)$ de longueur $L$ donne :
 
     $
-        dd(U, 2) + cancel(dd(E_c, 2)) = cancel(delta^2 W) + delta^2 Q
+        dd(U, 2) + cancel(dd(E_c, 2)) = delta^2 W + delta^2 Q
     $
+    où $delta^2 W = va(j_"élec") dot va(E) dd(V) dd(t)$ est le travail électrique reçu par le volume $dd(V)$ entre $t$ et $t + dd(t)$, entièrement converti en énergie interne (effet Joule).
 
     $
-        mu (u(t+dd(t)) - u(t))dd(V) = integral.double_(S_r) va(j_Q) dot va(dd(S_r))dd(t) + integral.double_(S_(r+dd(r))) va(j_Q) dot va(dd(S)_(r+dd(r)))dd(t) + va(j_"élec").va(E) dd(V)dd(t)
+        mu (u(t+dd(t)) - u(t))dd(V) = integral.double_(S_r) va(j_Q) dot va(dd(S_r))dd(t) + integral.double_(S_(r+dd(r))) va(j_Q) dot va(dd(S)_(r+dd(r)))dd(t) + va(j_"élec") dot va(E) dd(V)dd(t)
     $
 
     $
@@ -147,8 +133,8 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
                 y-ticks: ((T0, $T_0$), (T(0), $T_0 + j_"élec"^2/(4 lambda gamma) R^2$)),
                 y-min: T0 - .2,
                 axis-style: "school-book",
-                x-label: "r",
-                y-label: "T(r)",
+                x-label: $r$,
+                y-label: $T(r)$,
                 {
                     add(T, domain: (0, R))
                 },
@@ -160,7 +146,9 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
 #question(
     coups-de-pouce: (),
 )[
-    Intégrer l'équation de diffusion en régime stationnaire et avec comme condition aux limites la loi de Newton : $va(j_Q) = h (T(R)-T_"air") va(e)$ où $va(e)$ est un vecteur unitaire dirigé vers l'extérieur du fil. Calculer la température de surface du fil et la température maximale atteinte en son sein.
+    Intégrer l'équation de diffusion en régime stationnaire et avec comme condition aux limites la loi de Newton : $va(j_Q) = h (T(R)-T_"air") va(e)$ où $va(e)$ est un vecteur unitaire dirigé vers l'extérieur du fil. Exprimer la température de surface du fil et la température maximale atteinte en son sein.
+
+    Le fil est en cuivre ($lambda = #quan[400 W/m/K]$, $gamma = #quan[6e7 S/m]$), de rayon $R = #quan[1 mm]$, parcouru par $I = #quan[10 A]$, et $h = #quan[10 W/m^2/K]$. Calculer $T(R) - T_"air"$ et $T(0) - T(R)$. Commenter.
 ][
     La solution est là encore de la forme $T(r) = -r^2/4 j_"élec"^2/(lambda gamma) + C_2$.
 
@@ -185,6 +173,20 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
 
     La température de surface est :
     $
-        T(R) = T_"air" + lambda R/(2 h) j_"élec"^2/(lambda gamma)
+        T(R) = T_"air" + lambda R/(2 h) j_"élec"^2/(lambda gamma) = T_"air" + (R j_"élec"^2)/(2 gamma h)
     $
+
+    #let lam = 400
+    #let gam = 6e7
+    #let R = 1e-3
+    #let I = 10
+    #let h = 10
+    #let j = I / (calc.pi * R * R)
+    Numériquement, $j_"élec" = I/(pi R^2) = #qty(j, "A/m^2", chiffres: 2)$, d'où
+    $
+        T(R) - T_"air" = (R j_"élec"^2)/(2 gamma h) = #qty(R * j * j / (2 * gam * h), "K", chiffres: 2)
+        quad "et" quad
+        T(0) - T(R) = (R^2 j_"élec"^2)/(4 lambda gamma) = #qty(R * R * j * j / (4 * lam * gam), "K", chiffres: 1)
+    $
+    La température est quasiment uniforme dans le fil : le cuivre conduit très bien la chaleur, et presque toute la différence de température entre le cœur du fil et l'air se trouve dans l'air, à l'interface régie par la loi de Newton.
 ]

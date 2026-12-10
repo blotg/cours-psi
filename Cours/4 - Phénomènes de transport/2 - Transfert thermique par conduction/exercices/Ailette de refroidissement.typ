@@ -82,7 +82,8 @@ On émet les hypothèses suivantes :
         pdv(T, x, 2) - (T(x)-T_a) (2 (e + a) h) / (lambda e a) = 0
     $
     qu'on peut écrire sous la forme demandée en posant
-    $ L = sqrt((lambda e a) / (2 (e + a) h)) approx sqrt((lambda e a) / (2 a h)) = sqrt((lambda e)/(2h)) $
+    $ L = sqrt((lambda e a) / (2 (e + a) h)) approx sqrt((lambda e a) / (2 a h)) = sqrt((lambda e)/(2h)) = #qty(calc.sqrt(205 * 1e-3 / (2 * 10)), "m", chiffres: 3) $
+    (#qty(calc.sqrt(205 * 1e-3 * 5e-2 / (2 * (1e-3 + 5e-2) * 10)), "m", chiffres: 3) sans l'approximation $a >> e$).
 ]
 
 #question(
@@ -231,7 +232,7 @@ On peut maintenant résoudre le problème aux limites en utilisant la fonction `
 )[
     On aurait pu aussi calculer la puissance dissipée par l'ailette en calculant
     $ P = -lambda a e dv(T,x)(x=0) $
-    Expliquer pourquoi, puis compléter le code Python ci-dessous pour calculer cette puissance et vérifier qu'on retrouve le même résultat.
+    Expliquer pourquoi, puis compléter le code Python ci-dessous pour calculer cette puissance et la comparer à la précédente.
     ```python
     dT = ... # On récupère la dérivée de T en x=0 à partir de la solution numérique
     P2 = ... # calcul de la puissance dissipée
@@ -244,4 +245,18 @@ On peut maintenant résoudre le problème aux limites en utilisant la fonction `
     dT = res.y[1] # On récupère la dérivée de T en x=0 à partir de la solution numérique
     P2 = -lam * a * e * dT[0] # calcul de la puissance dissipée
     ```
+
+    On trouve $P = #quan[3.82 W]$ et $P_2 = #quan[3.84 W]$ : on retrouve le même résultat à #quan[0.4 %] près. L'écart de #quan[0.016 W] est la puissance cédée par la face d'extrémité, $h a e (T(l) - T_a)$ avec $T(l) = #quan[52.6 °C]$ : elle est comptée dans $P_2$ mais pas dans l'intégrale de $P$.
+]
+
+#question(
+    coups-de-pouce: (),
+)[
+    Calculer la puissance que céderait à l'air, par conducto-convection, la surface $a e$ du composant sur laquelle est fixée l'ailette, en l'absence d'ailette. Conclure.
+][
+    Sans ailette, la surface $a e$ du composant, à $T_0$, céderait à l'air
+    $
+        P_0 = h a e (T_0 - T_a) = #qty(10 * 5e-2 * 1e-3 * 50, "W", chiffres: 2)
+    $
+    L'ailette multiplie la puissance évacuée par un facteur 150 environ : elle augmente fortement la surface d'échange avec l'air, et l'aluminium, très bon conducteur, la maintient à une température proche de $T_0$.
 ]

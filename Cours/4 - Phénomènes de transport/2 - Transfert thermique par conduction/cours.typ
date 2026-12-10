@@ -4,7 +4,7 @@
 
 #let grandeurs = (
     "dd(E)": (signification: "$=dd(E_c) + dd(U)$ la variation d'énergie totale", unité: unit("J")),
-    "dd(E_c)": (signification: "la variation d'énergie mécanique macroscopique", unité: unit("J")),
+    "dd(E_c)": (signification: "la variation d'énergie cinétique macroscopique", unité: unit("J")),
     "dd(U)": (signification: "la variation d'énergie interne", unité: unit("J")),
     "delta W": (signification: "le travail reçu", unité: unit("J")),
     "delta Q": (signification: "la chaleur reçue", unité: unit("J")),
@@ -131,7 +131,7 @@ En physique, les grandeurs notées $delta f$ représentent des *quantités* infi
 Exception : pour les variables d'intégration, cette règle est enfreinte. On note $dd(x)$, $dd(y)$, $dd(z)$ des dimensions, $dd(S)$ une surface, $dd(V)$ un volume, $dd(t)$ une durée alors que ce ne sont pas des variations.
 
 #question-de-colle(
-    [Définir mathématiquement la différentielle d'une fonction et une forme différentielle. En quoi le calcul de leur intégrale diffère-t-il ? Donne une interprétation physique d'une différentielle et d'une forme différentielle en donnant au moins deux exemples de chaque.]
+    [Définir mathématiquement la différentielle d'une fonction et une forme différentielle. En quoi le calcul de leur intégrale diffère-t-il ? Donner une interprétation physique d'une différentielle et d'une forme différentielle en donnant au moins deux exemples de chaque.]
 )
 
 == Premier principe
@@ -141,7 +141,7 @@ Exception : pour les variables d'intégration, cette règle est enfreinte. On no
     connaitre: true,
     hypothèses: (
         "Le système est fermé.",
-        "La transformation est infinitésimale",
+        "La transformation est infinitésimale.",
     ),
     grandeurs: sub-dictionary(grandeurs, ("dd(E)", "dd(E_c)", "dd(U)", "delta W", "delta Q")),
 )[
@@ -162,7 +162,7 @@ La variation d'énergie $dd(E)$ est une petite variation et s'écrit bien avec u
     connaitre: true,
     hypothèses: (
         "Le système est fermé.",
-        "La transformation est infinitésimale",
+        "La transformation est infinitésimale.",
     ),
     grandeurs: sub-dictionary(grandeurs, ("cal(S)", "delta cal(S)_e", "delta cal(S)_c", "delta Q", "T_\"ext\"")),
 )[
@@ -178,11 +178,11 @@ La variation d'entropie $dd(cal(S))$ est une petite variation et s'écrit bien a
 
 == Équilibre thermodynamique local
 === Les 3 échelles
-/ Échelle microscopique ($tilde #quan[e-10 m]$): C'est l'échelle des molécules du système. Ces molécules sont animées d'un mouvement erratique. Les grandeurs thermodynamiques n'ont pas de sens pour une molécule.
+/ Échelle microscopique ($tilde #quan[1e-10 m]$): C'est l'échelle des molécules du système. Ces molécules sont animées d'un mouvement erratique. Les grandeurs thermodynamiques n'ont pas de sens pour une molécule.
 
-/ Échelle macroscopique ($tilde #quan[e-2 m]$): C'est l'échelle des systèmes étudiés dans leur ensemble.\ Si le système est à l'équilibre thermodynamique, on peut définir ses grandeurs thermodynamiques (température, pression, ...) et les étudier comme vu en première année. \ Lorsqu'il y a des transferts thermiques à l'intérieur d'un système, ce système n'est pas à l'équilibre thermodynamique. Certaines des grandeurs thermodynamiques de ce système (température, pression, ...) ne sont donc pas définies.
+/ Échelle macroscopique ($tilde #quan[1e-2 m]$): C'est l'échelle des systèmes étudiés dans leur ensemble.\ Si le système est à l'équilibre thermodynamique, on peut définir ses grandeurs thermodynamiques (température, pression, ...) et les étudier comme vu en première année. \ Lorsqu'il y a des transferts thermiques à l'intérieur d'un système, ce système n'est pas à l'équilibre thermodynamique. Certaines des grandeurs thermodynamiques de ce système (température, pression, ...) ne sont donc pas définies.
 
-/ Échelle mésoscopique ($>> #quan[e-10 m]$ et $<< #quan[e-2 m]$): L'échelle mésoscopique est une échelle intermédiaire entre l'échelle microscopique et l'échelle macroscopique.\ Comme l'échelle mésoscopique est très grande devant l'échelle microscopique, les fluctuations dues à l'agitation des molécules sont faibles.\ Comme l'échelle mésoscopique est très petite devant l'échelle macroscopique, les grandeurs y sont uniformes (ce sont les mêmes en un point ou un autre du système mésoscopique).
+/ Échelle mésoscopique ($>> #quan[1e-10 m]$ et $<< #quan[1e-2 m]$): L'échelle mésoscopique est une échelle intermédiaire entre l'échelle microscopique et l'échelle macroscopique.\ Comme l'échelle mésoscopique est très grande devant l'échelle microscopique, les fluctuations dues à l'agitation des molécules sont faibles.\ Comme l'échelle mésoscopique est très petite devant l'échelle macroscopique, les grandeurs y sont uniformes (ce sont les mêmes en un point ou un autre du système mésoscopique).
 
 L'échelle mésoscopique sert
 - pour décrire les systèmes qui ne sont pas à l'équilibre thermodynamique
@@ -208,7 +208,7 @@ Ces champs n'ont un sens que pour les grandeurs intensives : pour une grandeur e
         [énergie interne volumique $u_V$ (#unit("J/m^3"))],
 
         [masse $m$ (#unit("kg"))], [], [masse volumique $mu$ (#unit("kg/m^3"))],
-        [entropie $S$ (#unit("J/K"))],
+        [entropie $cal(S)$ (#unit("J/K"))],
         [entropie massique $s$ (#unit("J/K/kg"))],
         [entropie volumique $s_V$ (#unit("J/K/m^3"))],
     ),
@@ -291,7 +291,7 @@ La puissance (aussi appelée flux thermique#footnote[En physique, les intégrale
 ]
 
 #application[
-    Déterminer le flux thermique du vecteur densité de courant $va(j_Q)= h (T-T_"ext") er$ sur un cylindre de rayon $R$, de longueur $L$ centré sur l'axe $(O,ex)$ du repère.
+    Déterminer le flux thermique du vecteur densité de courant $va(j_Q)= h (T-T_"ext") er$ sur un cylindre de rayon $R$, de longueur $L$ centré sur l'axe $(O,ez)$ du repère.
 ]
 
 == Loi de Fourier
@@ -321,10 +321,10 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
     connaitre: true,
     grandeurs: sub-dictionary(grandeurs, ("lambda",)),
 )[
-    $ lambda_"air" tilde #quan[e-2 J/s/m/K] $
-    $ lambda_"eau" tilde #quan[e-1 J/s/m/K] $
-    $ lambda_"béton" tilde #quan[e0 J/s/m/K] $
-    $ lambda_"acier" tilde #quan[e1 J/s/m/K] $
+    $ lambda_"air" tilde #quan[1e-2 J/s/m/K] $
+    $ lambda_"eau" tilde #quan[1e-1 J/s/m/K] $
+    $ lambda_"béton" tilde #quan[1 J/s/m/K] $
+    $ lambda_"acier" tilde #quan[1e1 J/s/m/K] $
 ]
 
 #question-de-colle(
@@ -333,10 +333,10 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
 
 #flashcard(
     recto: [Conductivité thermique de l'acier, de l'air, du béton et de l'eau (ordres de grandeur)],
-    verso: [$ lambda_"air" tilde #quan[e-2 J/s/m/K] $
-    $ lambda_"eau" tilde #quan[e-1 J/s/m/K] $
-    $ lambda_"béton" tilde #quan[e0 J/s/m/K] $
-    $ lambda_"acier" tilde #quan[e1 J/s/m/K] $],
+    verso: [$ lambda_"air" tilde #quan[1e-2 J/s/m/K] $
+    $ lambda_"eau" tilde #quan[1e-1 J/s/m/K] $
+    $ lambda_"béton" tilde #quan[1 J/s/m/K] $
+    $ lambda_"acier" tilde #quan[1e1 J/s/m/K] $],
 )
 
 #question-de-début-de-cours(
@@ -367,7 +367,7 @@ Quand une grandeur se conserve, on peut en faire le bilan.
 
 Faire le bilan d'une grandeur dans un système veut dire compter combien de cette grandeur rentre dans ce système et combien y est créée. On ne s'intéresse qu'au flux rentrant car un flux sortant est un flux entrant de sens opposé.
 
-En faisant un bilan sur un volume infinitésimal entre $t$ et $t+d t$, on aboutit à l'équation locale de conservation de l'énergie.
+En faisant un bilan sur un volume infinitésimal entre $t$ et $t+dd(t)$, on aboutit à l'équation locale de conservation de l'énergie.
 
 #encadré(
     titre: "Équation locale de conservation de l'énergie",
@@ -398,6 +398,7 @@ Lorsqu'on remplace le vecteur densité de courant thermique $va(j_Q)$ grâce à 
         "Le système est à l'équilibre thermodynamique local.",
         "Le système est incompressible et macroscopiquement immobile.",
         "La capacité thermique massique à volume constant $c_V$ est constante.",
+        "La conductivité thermique $lambda$ est uniforme.",
     ),
     grandeurs: sub-dictionary(grandeurs, ("T", "D_\"th\"", "cal(P)_V", "mu", "c_V", "lambda")),
 )[
@@ -469,6 +470,7 @@ Si on analyse en ordres de grandeurs l'équation de diffusion thermique, on peut
         "Le système est à l'équilibre thermodynamique local.",
         "Le système est incompressible et macroscopiquement immobile.",
         "La capacité thermique massique à volume constant $c_V$ est constante.",
+        "La conductivité thermique $lambda$ est uniforme.",
         "Il n'y a pas de terme source.",
     ),
     grandeurs: sub-dictionary(grandeurs, ("tau", "l", "D_\"th\"")),
@@ -476,20 +478,20 @@ Si on analyse en ordres de grandeurs l'équation de diffusion thermique, on peut
     $ tau = (l^2)/(D_"th") $
 ]
 
-Comme la durée caractéristique dépend de $l^2$, l'onde de température ralentit en se propageant : elle met 4 fois plus de temps pour parcourir une distance 2 fois plus grande.
+Comme la durée caractéristique dépend de $l^2$, le front de température progresse de moins en moins vite : il met 4 fois plus de temps pour parcourir une distance 2 fois plus grande.
 
 #application[
-    Si je plonge une cuillère de #quan[20 cm] en acier ($mu=#quan[8e3 kg/m^3]$, $c_V=#quan[4e2 J/K/kg]$) dans une casserole d'eau bouillante, quel est l'ordre de grandeur de la durée au bout de laquelle la queue de la cuillère devient chaude ?
+    Si je plonge une cuillère de #quan[20 cm] en acier ($lambda=#quan[50 W/m/K]$, $mu=#quan[8e3 kg/m^3]$, $c_V=#quan[4e2 J/K/kg]$) dans une casserole d'eau bouillante, quel est l'ordre de grandeur de la durée au bout de laquelle la queue de la cuillère devient chaude ?
 ]
 
 
 #question-de-début-de-cours(
-    "Le régime stationnaire correspond au cas où",
+    "L'ARQS est valable lorsque",
     (
-        "$L^2 << D_\"th\" tau$",
-        "$tau >> D_\"th\" L^2$",
-        "$tau^2 >> D_\"th\" L$",
-        "$L << D_\"th\" tau^2$",
+        "$L^2 << D_\"th\" cal(T)$",
+        "$cal(T) >> D_\"th\" L^2$",
+        "$cal(T)^2 >> D_\"th\" L$",
+        "$L << D_\"th\" cal(T)^2$",
     ),
 )
 == Irréversibilité
@@ -504,7 +506,7 @@ Si une vidéo d'un phénomène irréversible est passée à l'envers, on s'en re
 ]
 
 #application[
-    L'équation de D'Alembert $pdv(f, x, 2)-1/c^2 pdv(f, t, 2) =0$ est-elle irréversible ?
+    L'équation de d'Alembert $pdv(f, x, 2)-1/c^2 pdv(f, t, 2) =0$ est-elle irréversible ?
 ]
 
 L'équation de la diffusion thermique est irréversible.
@@ -514,7 +516,7 @@ L'équation de la diffusion thermique est irréversible.
     "Quelle affirmation est FAUSSE ?",
     (
         "L'équation de diffusion thermique sans terme source est réversible.",
-        "Le vecteur densité de courant thermique est à flux conservatif en régime stationnaire.",
+        "Le vecteur densité de courant thermique est à flux conservatif en régime stationnaire sans terme source.",
         "$R_\"th\" = L/(lambda S)$ pour un barreau cylindrique.",
         "$R_\"th\"$ se mesure en $unit(\"K/W\")$.",
     ),
@@ -570,7 +572,7 @@ Dans l'ARQS, les grandeurs ne varient pas très vite avec le temps. Dans l'ARQS,
     $ div va(j_Q) = 0 $
 ]
 
-En régime stationnaire, le flux de chaleur est conservatif.
+En régime stationnaire et sans terme source, le flux de chaleur est conservatif.
 
 == Résistance thermique
 Dans l'ARQS, la différence de température entre les extrémités d'un système est proportionnelle au flux thermique. Le facteur de proportionnalité s'appelle la *résistance thermique*.
@@ -586,6 +588,7 @@ Dans l'ARQS, la différence de température entre les extrémités d'un système
         [Le système est incompressible et macroscopiquement immobile.],
         [En l'absence de terme source.],
         [Dans l'ARQS.],
+        [Le cylindre est calorifugé latéralement.],
     ),
     grandeurs: sub-dictionary(grandeurs, ("T", "R_\"th\"", "Phi", "lambda", "L", "S")),
 )[
@@ -660,7 +663,7 @@ Si deux résistances thermiques sont en parallèle, elles sont soumises à la m�
 ]
 
 #application[
-    Déterminer la résistance thermique équivalente d'une gigoteuse de surface #quan[0.5 m^2] et de #quan[2 tog]#footnote[Le #unit("tog") est une unité inverse de la résistance thermique surfacique. Un tog correspond à #quan[0.1 m^2 K/W].] et d'un bonnet de surface #quan[400 cm^2] et de #quan[1 tog].
+    Déterminer la résistance thermique équivalente d'une gigoteuse de surface #quan[0.5 m^2] et de #quan[2 tog]#footnote[Le #unit("tog") est une unité de résistance thermique surfacique. Un tog correspond à #quan[0.1 m^2 K/W].] et d'un bonnet de surface #quan[400 cm^2] et de #quan[1 tog].
 ]
 
 
@@ -684,11 +687,11 @@ Le circuit RC thermique correspond à une capacité thermique en contact avec un
     titre: "Évolution de la température dans un circuit RC thermique",
     savoir-faire: true,
     hypothèses: (
-        "En l'absence de terme source",
-        "Dans l'ARQS",
-        "Le système est à l'équilibre thermodynamique local",
-        "Le système est incompressible et macroscopiquement immobile",
-        "La température est uniforme dans le système",
+        "En l'absence de terme source.",
+        "Dans l'ARQS.",
+        "Le système est à l'équilibre thermodynamique local.",
+        "Le système est incompressible et macroscopiquement immobile.",
+        "La température est uniforme dans le système.",
         [La capacité thermique à volume constant $C_V$ est constante.],
     ),
     grandeurs: sub-dictionary(grandeurs, ("T", "T_0", "T_\"ext\"", "R_\"th\"", "C_V")),
