@@ -734,3 +734,41 @@ et le champ énormément exagéré, ce que le texte de la page dit en clair, ave
 le rapport réel, 10⁻¹⁰. L'électron suivi est remplacé par le plus proche du
 centre quand il sort de la vue. La description du graphique est déplacée
 juste au-dessus de lui.
+
+**Phénomènes de transport 2** — `diffusion.js`, deux animations planes,
+dont la physique est dans `barreau.js` : l'équation de la diffusion résolue
+par volumes finis à schéma explicite. Le temps affiché est le **temps réel**
+(la diffusion se compte en minutes ou en heures) : la vitesse de l'animation
+se choisit (×1 à ×1 000) et reste affichée. Les températures sont peintes dans
+la palette RdYlBu renversée (0 °C bleu, 100 °C rouge), d'un seul dégradé
+(linéaire pour le barreau, radial pour l'œuf) : peintes maille par maille,
+elles laissaient de fines rayures.
+
+- **Barreau** : 20 cm, calorifugé latéralement, uniforme à 20 °C au départ
+  (demande de l'utilisateur : pas de profil de départ à choisir). Il est
+  dessiné au-dessus du graphique T(x), à l'aplomb de ses abscisses (marges de
+  10 % de part et d'autre du graphique, vue large de 25 cm). Chaque extrémité
+  est un thermostat (T₁ = 100 °C et T₂ = 20 °C au départ) ou calorifugée ;
+  deux extrémités calorifugées conservent exactement l'énergie. La
+  diffusivité se règle sur une échelle logarithmique, de 10⁻⁷ à 2·10⁻⁴ m²/s
+  (l'acier de l'application du cours au départ), et le panneau donne
+  τ = L²/D. Le profil du régime stationnaire, en pointillés, est affine entre
+  deux thermostats, uniforme sinon. Schéma stable pour D dt/dx² ≤ 1/3 (la
+  maille du bord échange avec un thermostat à une demi-maille d'elle) : on
+  prend 0,3, et cent mailles, pour que D = 2·10⁻⁴ à ×1 000 reste fluide.
+- **Œuf** : une boule plongée dans l'eau à 100 °C, à 20 °C au départ, cuite
+  dur quand son centre atteint 70 °C ; avec D = 1,5·10⁻⁷ m²/s, l'œuf de poule
+  (boule de 4,7 cm, 60 g) cuit en 10 min, celui de caille (2,6 cm) en 3 min,
+  celui d'autruche (13,5 cm) en 1 h 26 — les données de la situation
+  déclenchante. Le curseur du diamètre a ses aimants sur ces trois œufs,
+  marqués sous lui (`repères` de `Réglages.curseur`, une `datalist`), dont le
+  nom s'affiche alors ; l'axe d du graphique est gradué aux mêmes valeurs. Le schéma en couches sphériques est stable pour
+  D dt/dr² ≤ 1/6 (la maille du centre, de volume dr³/3) ; il redonne la
+  solution exacte à 0,3 % près. À droite, la température au centre en
+  fonction du temps (fenêtre d'une fois et demie la cuisson, en minutes
+  rondes, abscisses comptées en fraction de la fenêtre) et la durée de
+  cuisson en fonction du diamètre, calculée par la série exacte
+  2 Σ (−1)^(k+1) exp(−k²π²Dt/R²) (`duréeAuCentre`) : une parabole, avec le
+  point du diamètre choisi. La vue et les graphiques sont dans une grille en
+  `minmax(0, 1fr)` : en `1fr` seul, le canevas imposait sa largeur à sa
+  colonne.

@@ -84,7 +84,7 @@ The problem is spherically symmetric: all quantities depend only on $r$ (and $t$
         "Express the power per unit volume produced by the animal and show that it increases as the animal gets smaller.",
     ),
 )[
-    Explain why there are no small marine mammals. With $lambda = #quan[0.6 W/m/K]$ for water, $T_0 = #quan[37 °C]$, $T_infinity = #quan[10 °C]$ and a power per unit volume that cannot exceed about $a_"max" = #quan[1e3 W/m^3]$ (the order of magnitude of human metabolism), estimate the radius of the smallest marine mammal.
+    Explain why there are no small marine mammals. With $lambda = #quan[0.6 W/m/K]$ for water, $T_0 = #quan[37 °C]$, $T_infinity = #quan[10 °C]$ and a power per unit volume that cannot exceed about $a_"max" = #qty(1e3, "W/m^3", chiffres: 1, omit-unity-mantissa: true)$ (the order of magnitude of human metabolism), estimate the radius of the smallest marine mammal.
 ][
     The power per unit volume produced by the animal is given by:
     $

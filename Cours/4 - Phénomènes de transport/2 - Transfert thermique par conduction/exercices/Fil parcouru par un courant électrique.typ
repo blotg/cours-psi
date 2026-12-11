@@ -186,7 +186,7 @@ On se placera en coordonnées cylindriques et on supposera le régime stationnai
     $
         T(R) - T_"air" = (R j_"élec"^2)/(2 gamma h) = #qty(R * j * j / (2 * gam * h), "K", chiffres: 2)
         quad "et" quad
-        T(0) - T(R) = (R^2 j_"élec"^2)/(4 lambda gamma) = #qty(R * R * j * j / (4 * lam * gam), "K", chiffres: 1)
+        T(0) - T(R) = (R^2 j_"élec"^2)/(4 lambda gamma) tilde #qty(R * R * j * j / (4 * lam * gam), "K", chiffres: 1, omit-unity-mantissa: true)
     $
     La température est quasiment uniforme dans le fil : le cuivre conduit très bien la chaleur, et presque toute la différence de température entre le cœur du fil et l'air se trouve dans l'air, à l'interface régie par la loi de Newton.
 ]

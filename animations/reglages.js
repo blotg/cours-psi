@@ -13,6 +13,9 @@ const créé = (balise, classe = '', texte = '') =>
 const décimales = (pas) => (String(pas).split('.')[1] ?? '').length;
 
 export class Réglages {
+    /** Le compte des listes de repères, pour des identifiants uniques. */
+    static listes = 0;
+
     /**
      * `rétractables` : chaque groupe à intitulé se replie d'un clic sur
      * celui-ci — pour un panneau plus haut que l'écran, dont on veut voir
@@ -63,8 +66,12 @@ export class Réglages {
      *
      * `formate` écrit la valeur affichée, à la place du format par défaut :
      * un curseur logarithmique, qui règle un exposant, affiche la puissance.
+     *
+     * `repères` marque des valeurs d'une graduation sous le curseur (une
+     * `datalist`, que le navigateur dessine) : ses aimants, pour qu'on les
+     * voie.
      */
-    curseur({ tex, min, max, pas = 1, valeur, unité = '', couleur, aimants = [], attraction = 3 * pas, formate, auChangement }) {
+    curseur({ tex, min, max, pas = 1, valeur, unité = '', couleur, aimants = [], attraction = 3 * pas, repères = [], formate, auChangement }) {
         const ligne = créé('label', 'curseur');
         const nom = écritTex(créé('span', 'nom'), tex);
         if (couleur) nom.style.color = couleur;
@@ -88,6 +95,13 @@ export class Réglages {
         });
         affiche();
         ligne.append(nom, entrée, sortie);
+        if (repères.length) {
+            const liste = créé('datalist');
+            liste.id = `repères-${++Réglages.listes}`;
+            for (const v of repères) liste.append(Object.assign(créé('option'), { value: v }));
+            entrée.setAttribute('list', liste.id);
+            ligne.append(liste);
+        }
         this.courant.append(ligne);
         return {
             ligne,

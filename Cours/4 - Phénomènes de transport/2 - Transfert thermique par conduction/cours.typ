@@ -178,11 +178,11 @@ La variation d'entropie $dd(cal(S))$ est une petite variation et s'écrit bien a
 
 == Équilibre thermodynamique local
 === Les 3 échelles
-/ Échelle microscopique ($tilde #quan[1e-10 m]$): C'est l'échelle des molécules du système. Ces molécules sont animées d'un mouvement erratique. Les grandeurs thermodynamiques n'ont pas de sens pour une molécule.
+/ Échelle microscopique ($tilde #qty(1e-10, "m", chiffres: 1, omit-unity-mantissa: true)$): C'est l'échelle des molécules du système. Ces molécules sont animées d'un mouvement erratique. Les grandeurs thermodynamiques n'ont pas de sens pour une molécule.
 
-/ Échelle macroscopique ($tilde #quan[1e-2 m]$): C'est l'échelle des systèmes étudiés dans leur ensemble.\ Si le système est à l'équilibre thermodynamique, on peut définir ses grandeurs thermodynamiques (température, pression, ...) et les étudier comme vu en première année. \ Lorsqu'il y a des transferts thermiques à l'intérieur d'un système, ce système n'est pas à l'équilibre thermodynamique. Certaines des grandeurs thermodynamiques de ce système (température, pression, ...) ne sont donc pas définies.
+/ Échelle macroscopique ($tilde #qty(1e-2, "m", chiffres: 1, omit-unity-mantissa: true)$): C'est l'échelle des systèmes étudiés dans leur ensemble.\ Si le système est à l'équilibre thermodynamique, on peut définir ses grandeurs thermodynamiques (température, pression, ...) et les étudier comme vu en première année. \ Lorsqu'il y a des transferts thermiques à l'intérieur d'un système, ce système n'est pas à l'équilibre thermodynamique. Certaines des grandeurs thermodynamiques de ce système (température, pression, ...) ne sont donc pas définies.
 
-/ Échelle mésoscopique ($>> #quan[1e-10 m]$ et $<< #quan[1e-2 m]$): L'échelle mésoscopique est une échelle intermédiaire entre l'échelle microscopique et l'échelle macroscopique.\ Comme l'échelle mésoscopique est très grande devant l'échelle microscopique, les fluctuations dues à l'agitation des molécules sont faibles.\ Comme l'échelle mésoscopique est très petite devant l'échelle macroscopique, les grandeurs y sont uniformes (ce sont les mêmes en un point ou un autre du système mésoscopique).
+/ Échelle mésoscopique ($>> #qty(1e-10, "m", chiffres: 1, omit-unity-mantissa: true)$ et $<< #qty(1e-2, "m", chiffres: 1, omit-unity-mantissa: true)$): L'échelle mésoscopique est une échelle intermédiaire entre l'échelle microscopique et l'échelle macroscopique.\ Comme l'échelle mésoscopique est très grande devant l'échelle microscopique, les fluctuations dues à l'agitation des molécules sont faibles.\ Comme l'échelle mésoscopique est très petite devant l'échelle macroscopique, les grandeurs y sont uniformes (ce sont les mêmes en un point ou un autre du système mésoscopique).
 
 L'échelle mésoscopique sert
 - pour décrire les systèmes qui ne sont pas à l'équilibre thermodynamique
@@ -321,10 +321,10 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
     connaitre: true,
     grandeurs: sub-dictionary(grandeurs, ("lambda",)),
 )[
-    $ lambda_"air" tilde #quan[1e-2 J/s/m/K] $
-    $ lambda_"eau" tilde #quan[1e-1 J/s/m/K] $
-    $ lambda_"béton" tilde #quan[1 J/s/m/K] $
-    $ lambda_"acier" tilde #quan[1e1 J/s/m/K] $
+    $ lambda_"air" tilde #qty(1e-2, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"eau" tilde #qty(1e-1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"béton" tilde #qty(1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"acier" tilde #qty(1e1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
 ]
 
 #question-de-colle(
@@ -333,10 +333,10 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
 
 #flashcard(
     recto: [Conductivité thermique de l'acier, de l'air, du béton et de l'eau (ordres de grandeur)],
-    verso: [$ lambda_"air" tilde #quan[1e-2 J/s/m/K] $
-    $ lambda_"eau" tilde #quan[1e-1 J/s/m/K] $
-    $ lambda_"béton" tilde #quan[1 J/s/m/K] $
-    $ lambda_"acier" tilde #quan[1e1 J/s/m/K] $],
+    verso: [$ lambda_"air" tilde #qty(1e-2, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"eau" tilde #qty(1e-1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"béton" tilde #qty(1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"acier" tilde #qty(1e1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $],
 )
 
 #question-de-début-de-cours(
@@ -406,6 +406,10 @@ Lorsqu'on remplace le vecteur densité de courant thermique $va(j_Q)$ grâce à 
 ]
 
 Le coefficient $D_"th"$ est appelé diffusivité thermique ou coefficient de diffusion thermique.
+
+L'animation ci-dessous résout l'équation de la diffusion thermique dans un barreau dont on règle la diffusivité et la température des extrémités : le profil de température tend vers celui du régime stationnaire.
+
+#lien("https://blotg.github.io/cours-psi/transport-2/animations/diffusion.html")
 
 #flashcard(
     recto: [Équation de diffusion thermique.],
@@ -483,6 +487,10 @@ Comme la durée caractéristique dépend de $l^2$, le front de température prog
 #application[
     Si je plonge une cuillère de #quan[20 cm] en acier ($lambda=#quan[50 W/m/K]$, $mu=#quan[8e3 kg/m^3]$, $c_V=#quan[4e2 J/K/kg]$) dans une casserole d'eau bouillante, quel est l'ordre de grandeur de la durée au bout de laquelle la queue de la cuillère devient chaude ?
 ]
+
+L'animation ci-dessous plonge un œuf dans l'eau bouillante : la durée de cuisson est proportionnelle au carré de son diamètre.
+
+#lien("https://blotg.github.io/cours-psi/transport-2/animations/diffusion.html#oeufs")
 
 
 #question-de-début-de-cours(

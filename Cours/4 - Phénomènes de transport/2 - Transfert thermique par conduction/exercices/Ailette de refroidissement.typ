@@ -102,11 +102,11 @@ On émet les hypothèses suivantes :
     $
 ]
 
-Pour résoudre l'équation différentielle numériquement, on cherche à la mettre sous la forme d'un problème d'Euler $dv(va(Y), x) = va(F)(x,va(Y))$ où $va(Y) = vec(T, dv(T, x))$.
+Pour résoudre l'équation différentielle numériquement, on cherche à la mettre sous la forme d'un système différentiel du premier ordre $dv(va(Y), x) = va(F)(x,va(Y))$ où $va(Y) = vec(T, dv(T, x))$.
 
 #question(
     coups-de-pouce: (
-        "Résoudre l'équation différentielle et utiliser les conditions aux limites pour trouver les constantes.",
+        "La première composante de $dv(va(Y), x)$ est la seconde composante de $va(Y)$.",
     ),
 )[
     Expliciter la fonction $va(F)$.
