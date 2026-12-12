@@ -35,8 +35,20 @@
     "C_V": (signification: "la capacité thermique à volume constant", unité: unit("J/K")),
 )
 
+
+L'objectif de ce chapitre est de comprendre le transport de chaleur dans la matière.
+
+#application[
+    Un œuf de poule de #quan[60 g] et de #quan[4.4 cm] de diamètre, plongé dans l'eau bouillante, est dur au bout de #quan[10 min]. Un œuf d'autruche pèse environ #quan[1.4 kg] et mesure #quan[13 cm] de diamètre.
+
+    Combien de temps faut-il cuire un œuf d'autruche pour qu'il soit dur ?
+
+    #lien("https://lemontdesautruches.fr/nos-recettes/")
+]
+
 = Formulation infinitésimale des principes de la thermodynamique
 == La différentielle mathématique
+La différentielle d'une fonction est définie en fonction des dérivées de la fonction.
 
 #encadré(
     titre: "Différentielle d'une fonction d'une variable",
@@ -51,6 +63,8 @@
 #application[
     Déterminer la différentielle de la fonction $sin$.
 ]
+
+Lorsque la fonction dépend de plusieurs variables, la variation de chacune d'elles contribue à la variation de la fonction.
 
 #encadré(
     titre: "Différentielle d'une fonction de deux variables",
@@ -131,10 +145,11 @@ En physique, les grandeurs notées $delta f$ représentent des *quantités* infi
 Exception : pour les variables d'intégration, cette règle est enfreinte. On note $dd(x)$, $dd(y)$, $dd(z)$ des dimensions, $dd(S)$ une surface, $dd(V)$ un volume, $dd(t)$ une durée alors que ce ne sont pas des variations.
 
 #question-de-colle(
-    [Définir mathématiquement la différentielle d'une fonction et une forme différentielle. En quoi le calcul de leur intégrale diffère-t-il ? Donner une interprétation physique d'une différentielle et d'une forme différentielle en donnant au moins deux exemples de chaque.]
+    [Définir mathématiquement la différentielle d'une fonction et une forme différentielle. En quoi le calcul de leur intégrale diffère-t-il ? Donner une interprétation physique d'une différentielle et d'une forme différentielle en donnant au moins deux exemples de chaque.],
 )
 
 == Premier principe
+Pour suivre des transferts thermiques qui évoluent au cours du temps, on écrit les principes de la thermodynamique vus en première année entre les instants $t$ et $t+dd(t)$.
 
 #encadré(
     titre: "Formulation infinitésimale du premier principe de la thermodynamique",
@@ -150,12 +165,13 @@ Exception : pour les variables d'intégration, cette règle est enfreinte. On no
 
 #flashcard(
     recto: [Premier principe de la thermodynamique pour une transformation infinitésimale.],
-    verso: [$dd(U)+dd(E_c)= delta W +  delta Q$],
+    verso: [$dd(U)+dd(E_c)= delta W + delta Q$],
 )
 
 La variation d'énergie $dd(E)$ est une petite variation et s'écrit bien avec un d. La chaleur $delta Q$ et le travail $delta W$ sont des petites quantités et s'écrivent bien avec un $delta$.
 
 == Second principe
+Le second principe s'écrit de la même façon pour une transformation infinitésimale.
 
 #encadré(
     titre: "Formulation infinitésimale du second principe de la thermodynamique",
@@ -256,6 +272,8 @@ Le vecteur densité de courant thermique $va(j_Q)$ est la chaleur transitant par
 
 ]
 
+En divisant la chaleur par la durée $dd(t)$, on obtient la puissance qui traverse la surface.
+
 #encadré(
     titre: "Puissance traversant une surface infinitésimale",
     connaitre: true,
@@ -334,9 +352,9 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
 #flashcard(
     recto: [Conductivité thermique de l'acier, de l'air, du béton et de l'eau (ordres de grandeur)],
     verso: [$ lambda_"air" tilde #qty(1e-2, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"eau" tilde #qty(1e-1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"béton" tilde #qty(1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"acier" tilde #qty(1e1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $],
+        $ lambda_"eau" tilde #qty(1e-1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+        $ lambda_"béton" tilde #qty(1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+        $ lambda_"acier" tilde #qty(1e1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $],
 )
 
 #question-de-début-de-cours(
@@ -384,7 +402,7 @@ En faisant un bilan sur un volume infinitésimal entre $t$ et $t+dd(t)$, on abou
 
 #flashcard(
     recto: [Équation locale de conservation de l'énergie.],
-    verso: [$ mu pdv(u,t)=-div va(j_Q) + cal(P)_V $],
+    verso: [$ mu pdv(u, t)=-div va(j_Q) + cal(P)_V $],
 )
 
 == Équation de la diffusion thermique
@@ -457,6 +475,8 @@ L'animation ci-dessous résout l'équation de la diffusion thermique dans un bar
 )
 
 == Analyse en ordres de grandeurs
+Résoudre l'équation de la diffusion thermique est souvent difficile. Pour estimer une durée sans la résoudre, on remplace chaque dérivée par l'ordre de grandeur de ses variations.
+
 #encadré(
     titre: "Approximation d'une dérivée par le taux d'accroissement",
     connaitre: true,
@@ -486,6 +506,14 @@ Comme la durée caractéristique dépend de $l^2$, le front de température prog
 
 #application[
     Si je plonge une cuillère de #quan[20 cm] en acier ($lambda=#quan[50 W/m/K]$, $mu=#quan[8e3 kg/m^3]$, $c_V=#quan[4e2 J/K/kg]$) dans une casserole d'eau bouillante, quel est l'ordre de grandeur de la durée au bout de laquelle la queue de la cuillère devient chaude ?
+]
+
+On peut maintenant répondre à la question posée en introduction.
+
+#application[
+    Un œuf de poule de #quan[60 g] et de #quan[4.4 cm] de diamètre est dur après #quan[10 min] dans l'eau bouillante. L'œuf d'autruche pèse #quan[1.4 kg] et mesure #quan[13 cm] de diamètre. On suppose que les deux œufs ont la même composition. Combien de temps faut-il le cuire pour qu'il soit dur ?
+
+    #lien("https://lemontdesautruches.fr/nos-recettes/")
 ]
 
 L'animation ci-dessous plonge un œuf dans l'eau bouillante : la durée de cuisson est proportionnelle au carré de son diamètre.
@@ -544,11 +572,11 @@ Lorsque la température est continue à une interface, on dit qu'il y a *contact
 
 
 #question-de-colle(
-    [Établir l'équation de la diffusion thermique en coordonnées cartésiennes dans le cas unidimensionnel puis en généralisant au cas tridimensionnel.]
+    [Établir l'équation de la diffusion thermique en coordonnées cartésiennes dans le cas unidimensionnel puis en généralisant au cas tridimensionnel.],
 )
 
 #question-de-colle(
-    [Donner l'équation de la diffusion thermique puis montrer son irréversibilité. En raisonnant en ordres de grandeur, relier le temps caractéristique de diffusion thermique à la longueur caractéristique du système.]
+    [Donner l'équation de la diffusion thermique puis montrer son irréversibilité. En raisonnant en ordres de grandeur, relier le temps caractéristique de diffusion thermique à la longueur caractéristique du système.],
 )
 
 = ARQS et résistance thermique
@@ -565,6 +593,7 @@ Dans l'ARQS, les grandeurs ne varient pas très vite avec le temps. Dans l'ARQS,
 ]
 
 == Conservation du flux de $va(j_Q)$
+Dans l'ARQS, le terme $mu pdv(u, t)$ de l'équation locale de conservation de l'énergie est négligeable.
 
 #encadré(
     titre: "Équation locale de conservation de l'énergie en régime stationnaire",
@@ -620,7 +649,7 @@ Dans l'ARQS, la différence de température entre les extrémités d'un système
 )
 
 #question-de-colle(
-    [Donner la condition de validité de l'ARQS thermique puis établir l'expression de la résistance thermique d'un barreau cylindrique.]
+    [Donner la condition de validité de l'ARQS thermique puis établir l'expression de la résistance thermique d'un barreau cylindrique.],
 )
 
 == Association de résistances thermiques
@@ -691,6 +720,8 @@ Le circuit RC thermique correspond à une capacité thermique en contact avec un
     Le circuit RC thermique peut modéliser le refroidissement du contenu d'une tasse ou le réchauffement d'un petit pois dans une casserole d'eau.
 ]
 
+Le bilan d'énergie du système conduit à une équation différentielle du premier ordre, comme pour la charge d'un condensateur.
+
 #encadré(
     titre: "Évolution de la température dans un circuit RC thermique",
     savoir-faire: true,
@@ -704,7 +735,7 @@ Le circuit RC thermique correspond à une capacité thermique en contact avec un
     ),
     grandeurs: sub-dictionary(grandeurs, ("T", "T_0", "T_\"ext\"", "R_\"th\"", "C_V")),
 )[
-    $ T(t) = (T_0 -T_"ext") exp(-t/(R_"th" C_V))  + T_"ext" $
+    $ T(t) = (T_0 -T_"ext") exp(-t/(R_"th" C_V)) + T_"ext" $
 ]
 
 == Analogie avec l'électrocinétique
@@ -767,5 +798,5 @@ On peut faire une analogie entre l'électrocinétique et la thermique.
 )
 
 #question-de-colle(
-    [Dans un tableau, présenter l'analogie entre les grandeurs thermiques et électrocinétiques en précisant les unités. En déduire l'expression des résistances thermiques équivalentes en série et en parallèle en donnant un exemple d'application pour chaque cas.]
+    [Dans un tableau, présenter l'analogie entre les grandeurs thermiques et électrocinétiques en précisant les unités. En déduire l'expression des résistances thermiques équivalentes en série et en parallèle en donnant un exemple d'application pour chaque cas.],
 )
