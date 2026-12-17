@@ -469,32 +469,32 @@
 
 // -- Colle (interrogation orale) ---------------------------------------------
 //
-// Un exercice de colle par fichier. L'énoncé tient sur la première page, avec
-// au besoin une annexe en page 2 (`#annexe[…]`, figures, documents, données) ;
-// le corrigé vient ensuite, sur des pages à part, pour le colleur.
+// Un exercice de colle par fichier, tiré en deux documents comme un TD :
+// `--input sans-corrigé=1` donne l'énoncé seul, pour l'étudiant ; sans lui,
+// chaque corrigé s'imprime juste sous sa question. Les deux documents vont aux
+// élèves : rien ne s'y adresse au colleur.
 //
-// Les corrigés s'écrivent là où ils servent, comme dans un TD :
-// `#question[énoncé][corrigé]`. Ici ils ne s'impriment pas sous la question —
-// l'énoncé doit tenir sur une page — mais sont mis de côté (`_corrigés-colle`)
-// et rassemblés à la fin, chacun sous le numéro de sa question. `#corrigé[…]`
-// y ajoute un texte qui ne répond à aucune question en particulier
-// (commentaires, pistes de relance, barème).
+// L'énoncé seul tient sur une page, avec au besoin une annexe en page 2
+// (`#annexe[…]` : figures, documents, données).
 //
-// `--input sans-corrigé=1` tire l'énoncé seul, à donner à l'étudiant.
+// `ouvert: true` : un problème ouvert, présenté comme dans un TD (cf.
+// `exercice`) — la consigne en gris, une seule question, en gras et sans
+// numéro. Comme dans le PDF d'un TD, ses coups de pouce ne s'impriment pas.
 //
 // Les métadonnées de l'exercice sont posées en `<colle>` : un outil les relit
 // par `typst query`, pour l'index des exercices et le décompte par chapitre.
 // Deux repères, `<colle-début-annexe>` et `<colle-fin-sujet>` (fin de l'énoncé
-// et de son annexe), permettent de
-// vérifier que l'énoncé tient bien sur sa page.
-#let _corrigés-colle = state("corrigés-colle", ())
+// et de son annexe), permettent de vérifier que l'énoncé tient bien sur sa
+// page. Ils n'ont de sens que pour l'énoncé seul : les lire avec
+// `--input sans-corrigé=1`.
+#let _colle-avec-corrigé() = sys.inputs.at("sans-corrigé", default: "") == ""
 
-#let corrigé(contenu) = _corrigés-colle.update(c => c + ((none, contenu),))
-
+// Page 2 de l'énoncé distribué ; dans le corrigé, elle suit le reste sans
+// saut de page.
 #let annexe(contenu) = {
-    pagebreak(weak: true)
+    if not _colle-avec-corrigé() { pagebreak(weak: true) }
     context [#metadata(here().page()) <colle-début-annexe>]
-    titre-document(taille: 13pt)[Annexe]
+    block(width: 100%, sticky: true, titre-document(taille: 13pt)[Annexe])
     contenu
 }
 
@@ -505,7 +505,10 @@
     // Les classes dont le programme couvre l'exercice : ("PCSI", "PC", "PSI").
     classes: (),
     difficulté: 0,
+    // Problème ouvert : une seule question, à réponse chiffrée.
+    ouvert: false,
     // D'où vient l'exercice : ouvrage, concours, collègue… `none` si original.
+    // Pour la banque seulement, comme l'origine et la durée : ne s'imprime pas.
     source: none,
     // "existant" : converti d'un ancien sujet (cf. le dossier source/) ;
     // "nouveau" : écrit pour la banque.
@@ -517,13 +520,14 @@
     doc,
 ) = {
     import "blocks.typ": numQuestion
-    let avec-corrigé = sys.inputs.at("sans-corrigé", default: "") == ""
+    let avec-corrigé = _colle-avec-corrigé()
     show: init-document.with(titre: "Colle — " + titre, logotype: false)
     [#metadata((
         titre: titre,
         chapitre: chapitre,
         classes: classes,
         difficulté: difficulté,
+        ouvert: ouvert,
         source: source,
         origine: origine,
         hors-programme: hors-programme,
@@ -543,42 +547,24 @@
         v(-0.4em)
         line(length: 100%, stroke: 0.4pt + luma(70%))
     }
-    titre-document(markup(titre), taille: 15pt)
+    titre-document(taille: 15pt)[#if ouvert {
+            text(font: "Noto Emoji", emoji.face.think)
+            h(0.4em)
+        }#markup(titre)#if avec-corrigé [ #sym.dash.en corrigé]]
 
-    // Le corrigé d'une question est mis de côté avec son numéro. On garde le
-    // corps (`it.body`) et non le bloc : le bloc porte encore l'étiquette
-    // <correction>, et cette règle le reprendrait à la réimpression.
-    show <correction>: it => context {
-        let n = numQuestion.get().first()
-        _corrigés-colle.update(c => c + ((n, it.body),))
+    if avec-corrigé and hors-programme != none {
+        align(center, text(size: 9pt, fill: rgb("#a0322d"))[*Hors programme* : #markup(hors-programme)])
     }
+
+    if ouvert {
+        text(
+            fill: luma(35%),
+        )[_Cet exercice est un problème ouvert. Il nécessite de prendre des initiatives et de faire des choix dans la modélisation. Des approximations et des estimations sont souvent nécessaires pour arriver à une solution._]
+        parbreak()
+    }
+    show <question>: it => if ouvert { strong(it) } else { it }
+    show <numéro-question>: it => if ouvert {} else { it }
+    show <correction>: it => if avec-corrigé { it } else {}
     doc
     context [#metadata(here().page()) <colle-fin-sujet>]
-
-    if avec-corrigé {
-        pagebreak()
-        titre-document(taille: 15pt)[Corrigé #sym.dash.en #markup(titre)]
-        {
-            set text(size: 9pt, fill: luma(35%))
-            let infos = ()
-            if source != none { infos.push([Source : #markup(source)]) }
-            infos.push(if origine == "existant" [Sujet converti d'un ancien énoncé] else [Sujet écrit pour la banque])
-            if durée != none { infos.push([Préparation : #durée min]) }
-            align(center, infos.join([ #sym.dot.c ]))
-            if hors-programme != none {
-                align(center, text(fill: rgb("#a0322d"))[*Hors programme* : #markup(hors-programme)])
-            }
-        }
-        context for (n, c) in _corrigés-colle.final() {
-            block(
-                breakable: true,
-                width: 100%,
-                above: 0.9em,
-                below: 0.9em,
-                stroke: (left: 1.5pt + luma(65%)),
-                inset: (left: 0.9em, top: 0.15em, bottom: 0.15em),
-                if n == none { c } else [*#n#sym.slash* #c],
-            )
-        }
-    }
 }
