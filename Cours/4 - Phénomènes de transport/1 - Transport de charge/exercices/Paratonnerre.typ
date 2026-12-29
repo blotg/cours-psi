@@ -5,7 +5,7 @@
     difficulté: 1,
 )
 
-Un paratonnerre est relié à une demi-boule métallique supposée parfaitement conductrice qui sert de contact entre le paratonnerre et le sol. Le sol a une conductivité $gamma=#quan[1e-2 S/m]$. On se place en régime stationnaire.
+Un paratonnerre est relié à une demi-boule métallique supposée parfaitement conductrice qui sert de contact entre le paratonnerre et le sol. Le sol a une conductivité $gamma=#quan[1e-2 S/m]$. On se place en régime stationnaire. On suppose que $va(j)=j(r) er$.
 
 #grid(
     columns: (50%, 50%),

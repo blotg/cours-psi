@@ -204,7 +204,7 @@ L'échelle mésoscopique sert
 - pour décrire les systèmes qui ne sont pas à l'équilibre thermodynamique
 - pour passer des propriétés microscopiques aux propriétés macroscopiques
 
-Les grandeurs extensives associées à un système mésoscopique sont notées avec un $delta$ car ce sont des quantités infinitésimales : $delta U$, $delta V$, ...
+Les grandeurs extensives associées à un système mésoscopique sont notées avec un $delta$ car ce sont des quantités infinitésimales : $delta U$, $delta S$, $delta m$ ...
 
 === Équilibre thermodynamique local
 Si un système macroscopique peut être découpé en systèmes mésoscopiques qui sont tous à l'équilibre thermodynamique, on dit qu'il y a équilibre thermodynamique local. À l'équilibre thermodynamique local, les grandeurs thermodynamiques sont définies pour les systèmes mésoscopiques.
@@ -339,10 +339,10 @@ La conductivité thermique $lambda$ permet de mesurer la facilité avec laquelle
     connaitre: true,
     grandeurs: sub-dictionary(grandeurs, ("lambda",)),
 )[
-    $ lambda_"air" tilde #qty(1e-2, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"eau" tilde #qty(1e-1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"béton" tilde #qty(1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
-    $ lambda_"acier" tilde #qty(1e1, "J/s/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"air" tilde #qty(1e-2, "W/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"eau" tilde #qty(1e-1, "W/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"béton" tilde #qty(1, "W/m/K", chiffres: 1, omit-unity-mantissa: true) $
+    $ lambda_"acier" tilde #qty(1e1, "W/m/K", chiffres: 1, omit-unity-mantissa: true) $
 ]
 
 #question-de-colle(
