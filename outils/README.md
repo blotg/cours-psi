@@ -159,6 +159,21 @@ attendre une compilation par élève. Le sujet n'a alors pas besoin d'exister :
 seuls le CSV et le numéro comptent, ce dernier venant toujours du nom du
 dossier à défaut de `--numéro`.
 
+Les binômes **tournent** à partir du TP `PREMIER_TP_TOURNANT` (`tp.py`) : le
+tirage évite les paires déjà vues aux TP précédents et, quand il n'en reste pas
+assez, reprend les moins fréquentes et les plus anciennes. Le passé est
+recalculé à chaque fois, d'après les numéros de TP : modifier la liste des
+élèves en cours d'année rebat donc aussi les tirages déjà faits.
+
+Pour un **échange** décidé à la main, une ligne dans `échanges TP.csv`, à côté
+de la liste des élèves (facultatif, hors du dépôt lui aussi) : les copies, la
+fiche de notation et les tirages suivants en tiennent compte.
+
+```csv
+TP,Élève,Avec
+13,Prénom Nom,Prénom Nom
+```
+
 `tp` produit aussi la **fiche de notation** de la séance, à remplir à la main :
 `build/fiche de notation - <titre court>.pdf`. Une ligne par binôme — un élève
 seul a la sienne —, dans l'ordre des copies, avec un rappel de la consigne,

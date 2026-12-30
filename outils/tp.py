@@ -5,8 +5,8 @@
 « Prénom, Nom, Groupe »), ce module :
 
 - forme des binômes **aléatoires mais déterministes** (la graine est le numéro
-  du TP) au sein de chaque groupe ; un élève peut rester seul si son groupe est
-  en effectif impair ;
+  du TP) au sein de chaque groupe, qui tournent d'un TP à l'autre ; un élève
+  peut rester seul si son groupe est en effectif impair ;
 - compile le sujet pour chaque élève en lui passant les entrées Typst
   ``élève``, ``numéro-copie`` et, si l'élève n'est pas seul, ``binôme`` ;
 - impose chaque sujet A4 en fascicule (« booklet ») sur des feuilles A3 —
@@ -75,6 +75,45 @@ class Binôme:
         return " & ".join(m.nom_complet for m in self.membres)
 
 
+# Les TP d'avant celui-ci ont été tirés sans égard aux précédents, et leurs
+# copies distribuées : leur tirage ne doit plus bouger. À ramener à 1 à la
+# rentrée 2027, pour que les binômes tournent dès le premier TP.
+PREMIER_TP_TOURNANT = 14
+
+# À côté du CSV des élèves, donc hors du dépôt : les échanges décidés à la main.
+FICHIER_ÉCHANGES = "échanges TP.csv"
+
+
+def _appariement(membres: list, coût) -> list[tuple]:
+    """Les paires qui recouvrent ``membres`` (en nombre pair) au moindre coût total.
+
+    Recherche exacte : on apparie toujours le premier élève encore libre, et on
+    mémorise le meilleur appariement de chaque ensemble de libres. À coût égal,
+    c'est l'ordre de ``membres`` qui départage. ``coût`` renvoie un couple,
+    comparé dans l'ordre.
+    """
+    from functools import cache
+
+    n = len(membres)
+    coûts = [[coût(a, b) if a is not b else None for b in membres] for a in membres]
+
+    @cache
+    def meilleur(libres: int):
+        if not libres:
+            return (0, 0), ()
+        i = (libres & -libres).bit_length() - 1
+        choix = None
+        for j in range(i + 1, n):
+            if libres >> j & 1:
+                (x, y), paires = meilleur(libres & ~(1 << i) & ~(1 << j))
+                total = (x + coûts[i][j][0], y + coûts[i][j][1])
+                if choix is None or total < choix[0]:
+                    choix = total, ((i, j), *paires)
+        return choix
+
+    return [(membres[i], membres[j]) for i, j in meilleur((1 << n) - 1)[1]]
+
+
 def _clé_groupe(groupe: str):
     """Tri « naturel » des groupes : numérique si possible, alphabétique sinon."""
     return (0, int(groupe)) if groupe.strip().isdigit() else (1, groupe)
@@ -121,21 +160,93 @@ class TP:
         Les groupes sont traités dans l'ordre naturel de leur nom. Le
         ``numéro_copie`` est attribué séquentiellement (0, 1, 2, …) sur
         l'ensemble des binômes ainsi formés, élève seul compris.
+
+        À partir de ``PREMIER_TP_TOURNANT``, le tirage tient compte de tous les
+        TP précédents, qu'il recalcule : rien n'est enregistré, si bien que
+        changer la liste des élèves en cours d'année change aussi ce passé.
         """
         if not hasattr(self, "_binômes"):
-            from random import Random
-
-            tirage = Random(self.numéro)
-            équipes: list[list[Élève]] = []
-            for groupe in sorted(self.groupes(), key=_clé_groupe):
-                membres = list(self.groupes()[groupe])
-                tirage.shuffle(membres)
-                for i in range(0, len(membres) - 1, 2):
-                    équipes.append([membres[i], membres[i + 1]])
-                if len(membres) % 2:
-                    équipes.append([membres[-1]])
+            passé: list[list[list[Élève]]] = []
+            for numéro in range(1, self.numéro):
+                passé.append(self._équipes(numéro, passé))
+            équipes = self._équipes(self.numéro, passé)
             self._binômes = [Binôme(m, i) for i, m in enumerate(équipes)]
         return self._binômes
+
+    def _équipes(self, numéro: int, passé: list[list[list[Élève]]]) -> list[list[Élève]]:
+        """Les équipes du TP ``numéro``, échanges compris ; ``passé[k]`` sont
+        celles du TP k + 1."""
+        from random import Random
+
+        tirage = Random(numéro)
+        équipes: list[list[Élève]] = []
+        for groupe in sorted(self.groupes(), key=_clé_groupe):
+            membres = list(self.groupes()[groupe])
+            tirage.shuffle(membres)
+            if numéro >= PREMIER_TP_TOURNANT:
+                équipes += self._équipes_tournantes(membres, numéro, passé)
+            else:
+                équipes += [membres[i : i + 2] for i in range(0, len(membres), 2)]
+        self._échange(équipes, numéro)
+        return équipes
+
+    @staticmethod
+    def _équipes_tournantes(
+        membres: list[Élève], numéro: int, passé: list[list[list[Élève]]]
+    ) -> list[list[Élève]]:
+        """Les équipes d'un groupe qui répètent le moins possible les précédentes.
+
+        D'abord le moins de paires déjà vues ; à égalité, celles qui l'ont été
+        le moins souvent et il y a le plus longtemps : chaque rencontre passée
+        coute 1, plus un supplément d'autant plus lourd qu'elle est récente.
+        ``membres`` est déjà mélangé, ce qui départage au hasard. Dans un groupe
+        impair, être seul compte comme une paire avec ``None`` : cela tourne aussi.
+        """
+        dates: dict[frozenset, list[int]] = {}
+        for k, équipes in enumerate(passé, start=1):
+            for équipe in équipes:
+                noms = [m.nom_complet for m in équipe]
+                if len(noms) == 1:
+                    noms.append(None)
+                dates.setdefault(frozenset(noms), []).append(k)
+
+        def coût(a: Élève | None, b: Élève | None) -> tuple[int, float]:
+            vues = dates.get(frozenset(m and m.nom_complet for m in (a, b)), [])
+            # Entiers, pour que l'ordre des sommes ne change rien au tirage.
+            return bool(vues), sum(1000 + 10000 // (numéro - k) for k in vues)
+
+        places = [*membres, None] if len(membres) % 2 else membres
+        paires = _appariement(places, coût)
+        # L'élève seul ferme la marche, comme dans les premiers TP.
+        paires.sort(key=lambda paire: None in paire)
+        return [[m for m in paire if m is not None] for paire in paires]
+
+    def _échange(self, équipes: list[list[Élève]], numéro: int) -> None:
+        """Applique les échanges décidés à la main pour ce TP.
+
+        Ils se lisent dans ``FICHIER_ÉCHANGES``, à côté de la liste des élèves
+        (colonnes « TP, Élève, Avec », en « Prénom Nom ») : les deux élèves
+        prennent la place l'un de l'autre, et les TP suivants en tiennent compte.
+        """
+        from csv import DictReader
+
+        chemin = Path(self.chemin_élèves).parent / FICHIER_ÉCHANGES
+        if not chemin.is_file():
+            return
+        with open(chemin, newline="", encoding="utf-8") as f:
+            échanges = [l for l in DictReader(f, skipinitialspace=True) if l["TP"].strip()]
+        for ligne in échanges:
+            if int(ligne["TP"]) != numéro:
+                continue
+            places = {m.nom_complet: (é, i) for é in équipes for i, m in enumerate(é)}
+            noms = [ligne["Élève"].strip(), ligne["Avec"].strip()]
+            for nom in noms:
+                if nom not in places:
+                    raise ValueError(f"{chemin.name}, TP {numéro} : élève inconnu, « {nom} »")
+            (é1, i1), (é2, i2) = (places[nom] for nom in noms)
+            if é1[i1].groupe != é2[i2].groupe:
+                raise ValueError(f"{chemin.name}, TP {numéro} : {' et '.join(noms)} ne sont pas du même groupe")
+            é1[i1], é2[i2] = é2[i2], é1[i1]
 
     # -- Compilation et impression ----------------------------------------
 
