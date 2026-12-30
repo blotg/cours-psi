@@ -1,7 +1,7 @@
 #import "@local/prepa:0.1.1": *
 
 #show: exercice.with(
-    titre: "Désintégration de l'uranium 235 : résolution numérique",
+    titre: "Réaction en chaîne dans l'uranium 235 : résolution numérique",
     difficulté: 1,
     numérique: true,
     capytale: "2c37-11678460",
@@ -9,13 +9,13 @@
 
 On étudie une boule de rayon $R$ constituée d'uranium 235.
 
-L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en "captant" un neutron selon la réaction nucléaire
+L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en « captant » un neutron selon la réaction nucléaire
 
 #ce[$""^235_92$U] + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
 
 où #ce("X") et #ce("Y") sont deux noyaux plus légers. La valeur moyenne de $nu$ est #num("2.5"). Le nombre de réactions par unité de temps et de volume vaut $n/tau$.
 
-On se place en coordonnées sphériques, note $n(t,r)$ le nombre de neutrons par unité de volume et $va(j)(t,r)$ le vecteur densité de courant de neutrons.
+On se place en coordonnées sphériques, on note $n(t,r)$ le nombre de neutrons par unité de volume et $va(j)(t,r)$ le vecteur densité de courant de neutrons.
 
 On prend pour condition aux limites $forall t, n(t,r=R)=0$.
 
@@ -30,7 +30,7 @@ On prend pour condition aux limites $forall t, n(t,r=R)=0$.
     $
 ][
     On fait un bilan de neutrons sur une coquille sphérique de rayon intérieur $r$ et d'épaisseur $dd(r)$.
-    $dd(N, 2) = delta^2 N$
+    La variation $dd(N, 2)$ du nombre de neutrons dans la coquille est égale au nombre $delta^2 N$ de neutrons entrants et créés : $dd(N, 2) = delta^2 N$. Or
     $
         dd(N, 2) = pdv(n, t) dd(V) dd(t)
     $
@@ -82,7 +82,7 @@ On prend pour condition aux limites $forall t, n(t,r=R)=0$.
     En $r=R$, on a la condition aux limites $n(t,R) = 0$, donc $y(t,R) = R n(t,R) = 0$.
 ]
 
-Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace avec un pas $dd(r)$ et le temps avec un pas $dd(t)$. On note $y_(i,j) = y(i dd(t), j dd(r))$.
+Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace avec un pas $Delta r$ et le temps avec un pas $Delta t$. On note $y_(i,j) = y(i Delta t, j Delta r)$.
 
 #question(
     coups-de-pouce: (
@@ -91,25 +91,25 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
 )[
     Établir le schéma d'Euler explicite pour résoudre numériquement l'équation de diffusion vérifiée par $y$ :
     $
-        y_(i+1, j) = y_(i, j) + D dd(t)/dd(r)^2 (y_(i, j+1) - 2 y_(i, j) + y_(i, j-1)) + (nu-1)/tau dd(t) y_(i, j)
+        y_(i+1, j) = y_(i, j) + D (Delta t)/(Delta r)^2 (y_(i, j+1) - 2 y_(i, j) + y_(i, j-1)) + (nu-1)/tau Delta t y_(i, j)
     $
 ][
-    $y_(i,j+1) = y(i dd(t),j dd(r) + dd(r)) approx y(i dd(t), j dd(r)) + pdv(y, r) dd(r) + 1/2 pdv(y, r, 2) dd(r)^2$
+    $y_(i,j+1) = y(i Delta t,j Delta r + Delta r) approx y(i Delta t, j Delta r) + pdv(y, r) Delta r + 1/2 pdv(y, r, 2) (Delta r)^2$
 
-    $y_(i,j-1) = y(i dd(t),j dd(r) - dd(r)) approx y(i dd(t), j dd(r)) - pdv(y, r) dd(r) + 1/2 pdv(y, r, 2) dd(r)^2$
+    $y_(i,j-1) = y(i Delta t,j Delta r - Delta r) approx y(i Delta t, j Delta r) - pdv(y, r) Delta r + 1/2 pdv(y, r, 2) (Delta r)^2$
 
     En additionnant, on trouve
-    $y_(i,j+1) - 2y_(i,j) + y_(i,j-1) approx pdv(y, r, 2) dd(r)^2$
+    $y_(i,j+1) - 2y_(i,j) + y_(i,j-1) approx pdv(y, r, 2) (Delta r)^2$
 
-    De plus, $y_(i+1,j) = y(i dd(t) + dd(t), j dd(r)) approx y(i dd(t), j dd(r)) + pdv(y, t) dd(t) = y_(i,j) + pdv(y, t) dd(t)$, d'où $pdv(y, t) approx (y_(i+1,j) - y_(i,j))/dd(t)$.
+    De plus, $y_(i+1,j) = y(i Delta t + Delta t, j Delta r) approx y(i Delta t, j Delta r) + pdv(y, t) Delta t = y_(i,j) + pdv(y, t) Delta t$, d'où $pdv(y, t) approx (y_(i+1,j) - y_(i,j))/(Delta t)$.
 
     L'équation de diffusion s'écrit donc
     $
-        (y_(i+1,j) - y_(i,j))/dd(t) & = D (y_(i,j+1) - 2 y_(i,j) + y_(i,j-1))/dd(r)^2 + (nu-1)/tau y_(i,j)
+        (y_(i+1,j) - y_(i,j))/(Delta t) & = D (y_(i,j+1) - 2 y_(i,j) + y_(i,j-1))/(Delta r)^2 + (nu-1)/tau y_(i,j)
     $
     On peut isoler $y_(i+1,j)$ :
     $
-        y_(i+1, j) & = y_(i, j) + D dd(t)/dd(r)^2 (y_(i, j+1) - 2 y_(i, j) + y_(i, j-1)) + (nu-1)/tau dd(t) y_(i, j) \
+        y_(i+1, j) & = y_(i, j) + D (Delta t)/(Delta r)^2 (y_(i, j+1) - 2 y_(i, j) + y_(i, j-1)) + (nu-1)/tau Delta t y_(i, j) \
     $
 ]
 
@@ -118,8 +118,7 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
         "On peut utiliser les fonctions np.linspace et np.zeros de la bibliothèque numpy.",
     ),
 )[
-    Compléter le code Python ci-dessous pour simuler la désintégration de l'uranium 235 dans la boule. On prendra comme condition initiale une densité de neutrons uniforme dans la boule égale à #quan[1e12 /m^3] (sauf aux conditions aux limites où elle est nulle).
-    #show raw.where(block: true): numérote-code
+    Compléter le code Python ci-dessous pour simuler la réaction en chaîne dans la boule. On prendra comme condition initiale une densité de neutrons uniforme dans la boule égale à #quan[1e12 /m^3] (sauf aux conditions aux limites où elle est nulle).
     ```python
     import numpy as np
 
@@ -131,8 +130,8 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
     Nx = 50 # nombre d'échantillons spatiaux
     Nt = 1000 # nombre d'échantillons temporels
 
-    dx = ... # pas spatial
-    dt = 0.5 * dx**2 / (2*D) # pas temporel (condition de stabilité)
+    dr = ... # pas spatial
+    dt = 0.5 * dr**2 / (2*D) # pas temporel (condition de stabilité)
 
     t = ... # array contenant tous les instants
     r = ... # array contenant toutes les positions
@@ -148,9 +147,8 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
             y[i+1,j] = ...
     ```
 ][
-    #show raw.where(block: true): numérote-code
     ```python
-    dx = R / (Nx - 1) # pas spatial
+    dr = R / (Nx - 1) # pas spatial
 
     t = np.arange(Nt) * dt # array contenant tous les instants
     r = np.linspace(0, R, Nx) # array contenant toutes les positions
@@ -163,7 +161,7 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
         y[i+1, -1] = 0 # condition aux limites en r=R
         for j in range(1, Nx-1):
             # schéma d'Euler explicite
-            y[i+1,j] = y[i,j] + D*dt/dx**2 * (y[i,j+1] - 2*y[i,j] + y[i,j-1]) + (nu-1)/tau * y[i,j] * dt
+            y[i+1,j] = y[i,j] + D*dt/dr**2 * (y[i,j+1] - 2*y[i,j] + y[i,j-1]) + (nu-1)/tau * y[i,j] * dt
     ```
 ]
 
@@ -176,7 +174,6 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
     Tracer la densité de neutrons en fonction du rayon aux instants $t=0$, $t=t_"max"/4$, $t=t_"max"/2$, $t=3 t_"max"/4$ et $t=t_"max"$ où $t_"max"$ est le temps final de la simulation.
 ][
     On peut utiliser le code suivant pour tracer la densité de neutrons en fonction du rayon à différents instants :
-    #show raw.where(block: true): numérote-code
     ```python
     n = np.zeros_like(y)
     n[:, 1:] = y[:, 1:] / r[1:] # calcul de la densité de neutrons (r[0] = 0)
@@ -202,7 +199,6 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
 )[
     Tracer l'évolution temporelle de la densité de neutrons en $r=R/2$.
 ][
-    #show raw.where(block: true): numérote-code
     ```python
     plt.figure()
     plt.plot(t, n[:, Nx//2])
@@ -222,9 +218,9 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
 ][
     Avec $N_t = #num("1000")$, la simulation ne dure que quelques nanosecondes : le profil initial $y = n_0 r$ n'est pas le mode fondamental $sin(pi r\/R)$, il se déforme d'abord, et cette relaxation masque complètement la tendance exponentielle près du rayon critique. Il faut allonger la simulation, par exemple `Nt = 20000`.
 
-    Pour $R = #quan[0.08 m]$, la densité de neutrons tend vers $0$ avec le temps.
+    Pour $R = #quan[0.080 m]$, la densité de neutrons tend vers $0$ avec le temps.
 
-    Pour $R = #quan[0.09 m]$, la densité de neutrons croît exponentiellement avec le temps.
+    Pour $R = #quan[0.085 m]$, la densité de neutrons croît exponentiellement avec le temps.
 
-    Le rayon critique est situé entre ces deux valeurs : $R_c = #quan[8.5+-0.5 cm]$, en accord avec la valeur analytique $pi sqrt(D tau\/(nu-1)) = #quan[8.4 cm]$.
+    Le rayon critique est donc compris entre #quan[8.0 cm] et #quan[8.5 cm], en accord avec la valeur analytique $pi sqrt(D tau\/(nu-1)) = #quan[8.4 cm]$.
 ]

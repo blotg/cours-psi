@@ -1,19 +1,19 @@
 #import "@local/prepa:0.1.1": *
 
 #show: exercice.with(
-    titre: "Désintégration de l'uranium 235",
+    titre: "Réaction en chaîne dans l'uranium 235",
     difficulté: 2,
 )
 
 On étudie une boule de rayon $R$ constituée d'uranium 235.
 
-L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en "captant" un neutron selon la réaction nucléaire
+L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en « captant » un neutron selon la réaction nucléaire
 
 #ce[$""^235_92$U] + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
 
 où #ce("X") et #ce("Y") sont deux noyaux plus légers. La valeur moyenne de $nu$ est #num("2.5"). Le nombre de réactions par unité de temps et de volume vaut $n/tau$.
 
-On se place en coordonnées sphériques, note $n(r,t)$ le nombre de neutrons par unité de volume et $va(j)(r,t)$ le vecteur densité de courant de neutrons.
+On se place en coordonnées sphériques, on note $n(r,t)$ le nombre de neutrons par unité de volume et $va(j)(r,t)$ le vecteur densité de courant de neutrons.
 
 On donne, en sphériques, pour des grandeurs ne dépendant que de $r$ et de $t$ :
 - $grad n=pdv(n, r) er$
@@ -31,7 +31,7 @@ On prend pour condition aux limites $n(r=R)=0$.
     $ pdv(n, t) = -div va(j) + (nu-1)/tau n $
 ][
     On fait un bilan de neutrons sur une coquille sphérique de rayon intérieur $r$ et d'épaisseur $dd(r)$.
-    $dd(N, 2) = delta^2 N$
+    La variation $dd(N, 2)$ du nombre de neutrons dans la coquille est égale au nombre $delta^2 N$ de neutrons entrants et créés : $dd(N, 2) = delta^2 N$. Or
     $
         dd(N, 2) = pdv(n, t) dd(V) dd(t)
     $
@@ -60,7 +60,7 @@ On prend pour condition aux limites $n(r=R)=0$.
     $
     où $K$ est une constante qu'on ne cherchera pas à déterminer pour l'instant.
 ][
-    La loi de Fick donne $va(j) = -D grad n = -D pdv(n, r) er = -D f(t) pdv(, r)(g(r)/r)$, avec $D$ la diffusivité des neutrons dans l'uranium 235. En remplaçant dans l'équation, on trouve
+    La loi de Fick donne $va(j) = -D grad n = -D pdv(n, r) er = -D f(t) pdv(, r)(g(r)/r) er$, avec $D$ la diffusivité des neutrons dans l'uranium 235. En remplaçant dans l'équation, on trouve
     $
         g(r)/r dv(f, t) & = D f(t) 1/r^2 dv(, r) (r^2 dv(g(r)/r, r)) + (nu-1)/tau f(t)g(r)/r \
         g(r)/r dv(f, t) & = D f(t) 1/r^2 dv(, r) (r^cancel(2) 1/cancel(r) dv(g, r) - cancel(r^2)/cancel(r^2)g(r)) + (nu-1)/tau f(t)g(r)/r \
@@ -140,7 +140,7 @@ On prend pour condition aux limites $n(r=R)=0$.
 #question(
     coups-de-pouce: (),
 )[
-    En déduire la masse critique d'uranium 235 nécessaire pour qu'une réaction en chaîne puisse se produire. La masse volumique de l'uranium 235 est #quan[19.1 g/cm^3], le coefficient de diffusion des neutrons dans l'uranium 235 est #quan[2e5 m^2/s] et le temps moyen avant capture d'un neutron est #quan[5.4e-9 s].
+    En déduire la masse critique d'uranium 235 nécessaire pour qu'une réaction en chaîne puisse se produire. La masse volumique de l'uranium 235 est #quan[19.1 g/cm^3], le coefficient de diffusion des neutrons dans l'uranium 235 est #quan[2e5 m^2/s] et le temps moyen avant capture d'un neutron est $tau=#quan[5.4e-9 s]$.
 ][
     #let D = 2e5
     #let ta = 5.4e-9
@@ -153,4 +153,5 @@ On prend pour condition aux limites $n(r=R)=0$.
             & = mu 4/3 pi (pi sqrt(D tau/(nu-1)))^3 \
             & = #qty(mc, "kg", chiffres: 2)
     $
+    Ce résultat est du même ordre que la masse critique réelle d'une boule nue d'uranium 235, environ #quan[52 kg].
 ]

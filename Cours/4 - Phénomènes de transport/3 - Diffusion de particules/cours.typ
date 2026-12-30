@@ -3,7 +3,7 @@
 #show: cours.with(infos: yaml("infos.yml"))
 
 #let grandeurs = (
-    "va(j_N)": (signification: "le vecteur densité de courant de particule", unité: unit("/m^2/s")),
+    "va(j_N)": (signification: "le vecteur densité de courant de particules", unité: unit("/m^2/s")),
     "delta^2 N": (signification: "le nombre de particules traversant $dd(S)$", unité: "sans unité"),
     "dd(S)": (signification: "la surface élémentaire", unité: unit("m^2")),
     "Phi": (signification: "le débit de particules", unité: unit("/s")),
@@ -11,6 +11,8 @@
     "D": (signification: "le coefficient de diffusion", unité: unit("m^2/s")),
     "a": (signification: "le nombre de particules créées par unité de temps et de volume", unité: unit("/m^3/s")),
     "va(v)": (signification: "la vitesse moyenne des particules", unité: unit("m/s")),
+    "tau": (signification: "la durée caractéristique de diffusion", unité: unit("s")),
+    "l": (signification: "un ordre de grandeur de la distance", unité: unit("m")),
 )
 
 = Transfert de masse
@@ -21,7 +23,7 @@ Une particule est un petit élément d'un système. Toutes les particules ont un
     Neutron, électron, atome, molécule, ion, grain de pollen, grain de sable
 ]
 
-Dans ce chapitre, on s'intéresse aux particules neutres. Les particules chargées sont traitées dans le chapitre "Transport de charge".
+Dans ce chapitre, on s'intéresse aux particules neutres. Les particules chargées sont traitées dans le chapitre « Transport de charge ».
 
 #application[
     Dans l'exemple ci-dessus, quelles particules sont neutres ?
@@ -30,7 +32,7 @@ Dans ce chapitre, on s'intéresse aux particules neutres. Les particules chargé
 == Transfert de masse
 Transférer de la masse implique transporter des particules massives#footnote[Une particule massive est une particule qui a une masse non nulle, c'est-à-dire une particule qui n'est pas un photon.].
 
-Deux phénomènes contribuent à transférer de la masse
+Deux phénomènes contribuent à transférer de la masse :
 
 / Transfert par convection:
     Le transfert par convection a lieu lorsqu'un mouvement macroscopique existe dans un fluide. Les particules présentes dans le fluide sont transportées avec lui.
@@ -39,19 +41,21 @@ Deux phénomènes contribuent à transférer de la masse
         Plancton transporté par les courants marins, particules fines transportées par les courants atmosphériques.]
 
 / Transfert par diffusion:
-    #lien("https://www.youtube.com/watch?v=cD3dOlcxVmE")
-
     Même en l'absence de mouvement macroscopique, les particules ont un mouvement d'agitation. L'agitation des particules fait migrer les particules des zones de plus forte concentration vers les zones de plus faible concentration.
 
+    L'animation ci-dessous simule cette agitation : chaque particule se déplace au hasard, et pourtant plus de particules traversent une surface dans un sens que dans l'autre.
+
+    #lien("https://blotg.github.io/cours-psi/transport-3/animations/loi-de-fick.html")
+
     #exemple[
-        Parfum dans une pièce sans courant d'air, encre dans de l'eau au repos.
+        Encre dans de l'eau au repos, colorant dans un gel, dioxygène à travers la paroi des alvéoles pulmonaires.
     ]
 
-= Vecteur densité de courant de particule $va(j_N)$ et densité particulaire
+= Vecteur densité de courant de particules $va(j_N)$ et densité particulaire
 == Définition
-La norme du vecteur densité de courant de particule $va(j_N)$ est le nombre de particules transportées par unité d'aire et de temps.
+La norme du vecteur densité de courant de particules $va(j_N)$ est le nombre de particules transportées par unité d'aire et de temps.
 
-Le sens et la direction du vecteur densité de courant de particule $va(j_N)$ sont le sens et la direction de transport des particules.
+Le sens et la direction du vecteur densité de courant de particules $va(j_N)$ sont le sens et la direction de transport des particules.
 
 #encadré(
     titre: "Nombre de particules traversant une surface élémentaire",
@@ -70,14 +74,14 @@ Le sens et la direction du vecteur densité de courant de particule $va(j_N)$ so
     titre: "Lien avec la vitesse moyenne",
     savoir-faire: true,
     connaitre: true,
-    grandeurs: sub-dictionary(grandeurs, ("va(j_N)", "va(v)"))
+    grandeurs: sub-dictionary(grandeurs, ("va(j_N)", "n", "va(v)")),
 )[
     $ va(j_N) = n va(v) $
 ]
 
 == Débit de particules
 
-Le débit de particules est l'intégrale du vecteur densité de courant de particule sur une surface orientée.
+Le débit de particules est l'intégrale du vecteur densité de courant de particules sur une surface orientée.
 
 #encadré(
     titre: "Débit de particules",
@@ -148,7 +152,8 @@ Si on remplace le vecteur densité de courant de particules $va(j_N)$ grâce à 
 #encadré(
     titre: "Équation de diffusion",
     hypothèses: (
-        [Les particules sont transportées par diffusion],
+        [Les particules sont transportées par diffusion.],
+        [Le coefficient de diffusion $D$ est uniforme.],
     ),
     connaitre: true,
     savoir-faire: true,
@@ -162,15 +167,19 @@ Si on remplace le vecteur densité de courant de particules $va(j_N)$ grâce à 
     verso: [$pdv(n,t) - D Delta n=a$],
 )
 
+L'animation ci-dessous montre une solution de l'équation de diffusion : une tache qui s'étale dans un gaz, dans l'eau ou dans un gel. Pour que la tache s'étale deux fois plus, il faut attendre quatre fois plus longtemps.
+
+#lien("https://blotg.github.io/cours-psi/transport-3/animations/etalement.html")
+
 == Irréversibilité
-L'équation de diffusion n'est pas invariante par renversement du temps. L'équation de diffusion est donc irréversible.
+Si on remplace $t$ par $-t$ dans l'équation de diffusion sans terme source, le terme $pdv(n, t)$ change de signe mais pas le terme $D Delta n$ : on obtient une équation différente. L'équation de diffusion est donc irréversible.
 
 #question-de-colle(
     [Établir l'équation de diffusion particulaire en coordonnées cartésiennes dans le cas unidimensionnel sans terme source. Montrer que l'équation obtenue est irréversible.]
 )
 
 #question-de-colle(
-    [Établir l'équation de diffusion particulaire en coordonnées cartésiennes dans le cas unidimensionnel avec terme source. Donnes des exemples de phénomènes pouvant être modélisés par un terme source.]
+    [Établir l'équation de diffusion particulaire en coordonnées cartésiennes dans le cas unidimensionnel avec terme source. Donner des exemples de phénomènes pouvant être modélisés par un terme source.]
 )
 
 #question-de-colle(

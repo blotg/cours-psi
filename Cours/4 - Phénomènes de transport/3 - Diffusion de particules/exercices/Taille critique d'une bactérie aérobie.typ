@@ -11,14 +11,14 @@ La bactérie est modélisée par une boule de centre $O$ fixe, de rayon $R$, de 
 
 On se place en régime stationnaire et on note $n(r)$ la densité particulaire, exprimée en #unit("/m^3"), de #ce("O2") dissous à la distance $r$ de $O$ ($r>R$). La diffusion de #ce("O2") obéit à la loi de Fick avec un coefficient de diffusion de $D=#quan[2E-9 USI]$. Loin de la bactérie, la concentration molaire volumique de #ce("O2") dissous dans le lac vaut $c_0=#quan[2.6e-4 mol/L]$ (c'est la solubilité du dioxygène dans l'eau douce à cette température).
 
-La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On introduit le taux horaire de consommation de #ce("O2") par unité de masse, noté $a$ et mesuré en #unit("mol/kg/s").
+La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On introduit le taux de consommation massique de #ce("O2"), noté $a$ et mesuré en #unit("mol/kg/s").
 
 #question(
     coups-de-pouce: (),
 )[
     Rappeler la loi de Fick reliant le vecteur densité de courant particulaire $va(j)=j(r) er$ à la densité particulaire $n(r)$.
 ][
-    La loi de Fick s'écrit $va(j) = -D grad n$.
+    La loi de Fick s'écrit $va(j) = -D grad n$, soit $j(r) = -D dv(n, r)$ en projection sur $er$.
 ]
 
 #question()[
@@ -94,7 +94,7 @@ La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On
 )[
     En étudiant la consommation en #ce("O2") de la bactérie pendant une durée $dd(t)$, exprimer $Phi$ en fonction de $a$, $Na$, de la masse volumique $mu$ de la bactérie et de son rayon $R$.
 ][
-    La masse de la bactérie est $m = 4/3 pi R^3 mu$. Le nombre de molécules de #ce("O2") consommées pendant une durée $dd(t)$ est donc $a m dd(t) Na = a 4/3 pi R^3 mu dd(t) Na$. En régime stationnaire, le dioxygène consommé par la bactérie est égal au dioxygène arrivant à elle. Donc le flux particulaire est
+    La masse de la bactérie est $m = 4/3 pi R^3 mu$. Le nombre de molécules de #ce("O2") consommées pendant une durée $dd(t)$ est donc $a m dd(t) Na = a 4/3 pi R^3 mu dd(t) Na$. En régime stationnaire, le dioxygène consommé par la bactérie est égal au dioxygène arrivant à elle. Comme $Phi$ est compté positivement vers l'extérieur et que le dioxygène se dirige vers la bactérie, le flux particulaire est négatif :
     $
         Phi = -4/3 a pi R^3 mu Na
     $
@@ -115,7 +115,7 @@ La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On
         "La densité particulaire ne peut pas être négative.",
     ),
 )[
-    Quelle inégalité doit vérifier $n_R$ pour que la bactérie ne suffoque pas ? En déduire l'expression du rayon critique $R_c$ d'une bactérie aérobie. Effectuer l'application pour $a=#quan[1e-3 mol/kg/s]$ et sachant que la bactérie a une masse volumique comparable à celle de l'eau. Comparer ce résultat à la dimension caractéristique $R=1$ à $#quan[10 um]$ d'une bactérie réelle.
+    Quelle inégalité doit vérifier $n_R$ pour que la bactérie ne suffoque pas ? En déduire l'expression du rayon critique $R_c$ d'une bactérie aérobie. Effectuer l'application numérique pour $a=#quan[1e-3 mol/kg/s]$ et sachant que la bactérie a une masse volumique comparable à celle de l'eau. Comparer ce résultat à la dimension caractéristique $R=1$ à $#quan[10 um]$ d'une bactérie réelle.
 ][
     Pour que la bactérie ne suffoque pas, il faut que $n_R > 0$. Donc
     $
@@ -132,7 +132,7 @@ La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On
     #let mv = 1e3
     #let Rc = calc.sqrt(3 * D * c0 / (a * mv))
     $
-        R_c = sqrt(3 D c_0 / (a mu)) = #qty(Rc, "m", chiffres: 2)
+        R_c = sqrt(3 D c_0 / (a mu)) = #qty(Rc, "m", chiffres: 2) approx #quan[40 um]
     $
     Les bactéries réelles, de rayon $1$ à #quan[10 um], sont bien en dessous de ce rayon critique, mais d'un facteur $4$ à $40$ seulement : c'est l'approvisionnement en dioxygène qui limite la taille des bactéries aérobies.
 ]

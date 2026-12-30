@@ -3,10 +3,10 @@
     L'équation de la diffusion de particules s'écrit
     \begin{multicols}{2}
       \begin{reponses}
-        \bonne{$\frac{\partial n}{\partial t}-D_{th}\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}+D_{th}\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D_{th}\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D_{th}\Delta^2 n=0$}
+        \bonne{$\frac{\partial n}{\partial t}-D\Delta n=0$}
+        \mauvaise{$\frac{\partial^2 n}{\partial t^2}+D\Delta n=0$}
+        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D\Delta n=0$}
+        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D\Delta^2 n=0$}
       \end{reponses}
     \end{multicols}
   \end{question}
@@ -28,9 +28,39 @@
   \begin{questionmult}{loiFick}\bareme{haut=2,p=0}
     Dans la loi de Fick,
       \begin{reponses}
-        \bonne{Le signe "-" indique que les particules vont de là où il y en a le plus vers là où il y en a le moins.}
-        \bonne{Le terme $D$ se mesure en \SI{}{m^{2}s^{-1}}}
-        \bonne{Le vecteur densité de courant particulaire se mesure en \SI{}{m^{-2}s^{-1}}}
+        \bonne{Le signe « $-$ » indique que les particules vont de là où il y en a le plus vers là où il y en a le moins.}
+        \bonne{Le terme $D$ se mesure en \unit{m^{2}.s^{-1}}.}
+        \bonne{Le vecteur densité de courant particulaire se mesure en \unit{m^{-2}.s^{-1}}.}
+        \mauvaise{Le terme $D$ se mesure en \unit{m.s^{-1}}.}
+        \mauvaise{Les particules vont des zones les moins concentrées vers les zones les plus concentrées.}
       \end{reponses}
   \end{questionmult}
+}
+
+\element{diffusionPartSource}{
+  \begin{question}{equationDiffusionPartSource}\bareme{1}
+    On note $a$ le nombre de particules créées par unité de temps et de volume. L'équation de la diffusion de particules s'écrit
+    \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{$\frac{\partial n}{\partial t}=D\Delta n+a$}
+        \mauvaise{$\frac{\partial n}{\partial t}=D\Delta n-a$}
+        \mauvaise{$\frac{\partial n}{\partial t}=-D\Delta n+a$}
+        \mauvaise{$\frac{\partial n}{\partial t}=-D\Delta n-a$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+
+\element{debitParticules}{
+  \begin{question}{debitDeParticules}\bareme{1}
+    Le débit de particules à travers une surface $S$ s'écrit
+    \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{$\Phi=\iint_S \vec{j_N}\cdot\overrightarrow{dS}$}
+        \mauvaise{$\Phi=\iint_S n\,dS$}
+        \mauvaise{$\Phi=\iiint_V \vec{j_N}\,dV$}
+        \mauvaise{$\Phi=\mathrm{div}\,\vec{j_N}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
 }
