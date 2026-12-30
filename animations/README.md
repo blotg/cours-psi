@@ -772,3 +772,27 @@ elles laissaient de fines rayures.
   point du diamètre choisi. La vue et les graphiques sont dans une grille en
   `minmax(0, 1fr)` : en `1fr` seul, le canevas imposait sa largeur à sa
   colonne.
+
+**Phénomènes de transport 3** — deux pages planes ; `commun.js` porte les
+boutons de lecture, le hasard et l'écriture des nombres.
+
+- `loi-de-fick.js` : cent mille particules (ou cent, mille, dix mille) en marche au
+  hasard, d'abord dans la moitié gauche d'un récipient de 5 cm. Chacune va
+  en ligne droite à la vitesse v et tire une nouvelle direction après un
+  parcours moyen ℓ : D = vℓ/2 dans le plan. ℓ = 2,5 mm est fixe, et énorme
+  devant celui d'un gaz : le bilan des passages est de l'ordre de ℓ/L fois
+  leur nombre, et ne se verrait pas sinon. On compte les passages à travers
+  une surface déplaçable pendant 1 s ; leur bilan se compare à −D ∂n/∂x,
+  tiré de la solution exacte (images tant que Dt est petit, série de Fourier
+  ensuite), à moins de 4 % près au total. L'animation est en **temps réel** :
+  accélérée cinq fois, elle comptait « pendant 5 s » ce qu'on voyait en une.
+  Déplacer la surface efface les
+  mesures. Le premier point est sous la courbe : pendant les premiers
+  instants, les particules n'ont pas encore changé de direction.
+- `etalement.js` : une tache gaussienne, σ² = σ₀² + 2Dt, dans un gaz, l'eau
+  ou un gel. Le dessin est le même pour les trois, seule la durée change
+  (5 s, 14 h, 28 h pour atteindre 1 cm). Le temps ne s'arrête pas : quand il
+  dépasse la fenêtre du graphique, celle-ci s'élargit (durée × 4, largeur
+  × 2), la vue de la tache restant à la même échelle ; la couleur suit la loi de
+  Beer-Lambert. **Temps réel par défaut**, avec une accélération au choix
+  (×10 à ×10 000).
