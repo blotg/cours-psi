@@ -9,7 +9,7 @@ On étudie une boule de rayon $R$ constituée d'uranium 235.
 
 L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en « captant » un neutron selon la réaction nucléaire
 
-#ce[$""^235_92$U] + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
+$isotope("U", a: 235, z: 92)$ + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
 
 où #ce("X") et #ce("Y") sont deux noyaux plus légers. La valeur moyenne de $nu$ est #num("2.5"). Le nombre de réactions par unité de temps et de volume vaut $n/tau$.
 
@@ -135,12 +135,13 @@ On prend pour condition aux limites $n(r=R)=0$.
         <=> R^2 > D tau (pi^2)/(nu-1) \
         <=> R > pi sqrt(D tau/(nu-1)) \
     $
+    Le rayon critique est donc $R_c = pi sqrt(D tau\/(nu-1))$.
 ]
 
 #question(
     coups-de-pouce: (),
 )[
-    En déduire la masse critique d'uranium 235 nécessaire pour qu'une réaction en chaîne puisse se produire. La masse volumique de l'uranium 235 est #quan[19.1 g/cm^3], le coefficient de diffusion des neutrons dans l'uranium 235 est #quan[2e5 m^2/s] et le temps moyen avant capture d'un neutron est $tau=#quan[5.4e-9 s]$.
+    En déduire la masse critique d'uranium 235 nécessaire pour qu'une réaction en chaîne puisse se produire. La masse volumique de l'uranium 235 est $mu = #quan[19.1 g/cm^3]$, le coefficient de diffusion des neutrons dans l'uranium 235 est $D = #quan[2e5 m^2/s]$ et le temps moyen avant capture d'un neutron est $tau=#quan[5.4e-9 s]$.
 ][
     #let D = 2e5
     #let ta = 5.4e-9
@@ -151,7 +152,7 @@ On prend pour condition aux limites $n(r=R)=0$.
     $
         m_c & = mu 4/3 pi R_c^3 \
             & = mu 4/3 pi (pi sqrt(D tau/(nu-1)))^3 \
-            & = #qty(mc, "kg", chiffres: 2)
+            & = #qty(mc, "kg", chiffres: 2, exponent: auto)
     $
     Ce résultat est du même ordre que la masse critique réelle d'une boule nue d'uranium 235, environ #quan[52 kg].
 ]

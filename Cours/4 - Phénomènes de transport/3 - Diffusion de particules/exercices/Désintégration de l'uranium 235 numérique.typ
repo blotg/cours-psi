@@ -11,7 +11,7 @@ On étudie une boule de rayon $R$ constituée d'uranium 235.
 
 L'uranium 235 n'a pas un noyau stable, celui-ci peut se fissionner en « captant » un neutron selon la réaction nucléaire
 
-#ce[$""^235_92$U] + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
+$isotope("U", a: 235, z: 92)$ + 1 neutron $->$ #ce("X") + #ce("Y") + $nu$ neutrons
 
 où #ce("X") et #ce("Y") sont deux noyaux plus légers. La valeur moyenne de $nu$ est #num("2.5"). Le nombre de réactions par unité de temps et de volume vaut $n/tau$.
 
@@ -216,7 +216,7 @@ Pour résoudre numériquement l'équation de diffusion, on discrétise l'espace 
 )[
     Pour de petites valeurs de $R$, la densité de neutrons tend vers $0$ avec le temps. Pour de grandes valeurs de $R$, la densité de neutrons croît exponentiellement avec le temps. Déterminer la valeur critique de $R$ séparant ces deux comportements. On pourra procéder par essais successifs et on la déterminera à #quan[0.5 cm] près.
 ][
-    Avec $N_t = #num("1000")$, la simulation ne dure que quelques nanosecondes : le profil initial $y = n_0 r$ n'est pas le mode fondamental $sin(pi r\/R)$, il se déforme d'abord, et cette relaxation masque complètement la tendance exponentielle près du rayon critique. Il faut allonger la simulation, par exemple `Nt = 20000`.
+    Avec $N_t = #num("1000")$, la simulation ne dure que quelques nanosecondes : le profil initial $y = n_0 r$ n'est pas le mode fondamental $sin(pi r\/R)$, il se déforme d'abord, et cette relaxation masque en partie la tendance exponentielle près du rayon critique : pour $R = #quan[0.080 m]$, la densité en $r=R/2$ finit au-dessus de sa valeur initiale alors qu'elle tend vers $0$. Il faut allonger la simulation, par exemple `Nt = 20000`.
 
     Pour $R = #quan[0.080 m]$, la densité de neutrons tend vers $0$ avec le temps.
 

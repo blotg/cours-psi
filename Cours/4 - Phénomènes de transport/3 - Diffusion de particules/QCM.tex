@@ -1,24 +1,14 @@
-\element{diffusionPart}{
-  \begin{question}{equationDiffusionPart}\bareme{1}
-    L'équation de la diffusion de particules s'écrit
-    \begin{multicols}{2}
-      \begin{reponses}
-        \bonne{$\frac{\partial n}{\partial t}-D\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}+D\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D\Delta n=0$}
-        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D\Delta^2 n=0$}
-      \end{reponses}
-    \end{multicols}
-  \end{question}
-}
+% Dans l'ordre du cours : debitParticules, fick, diffusionPart, reversibiliteDiffusion
 
-\element{reversibiliteDiffusion}{
-  \begin{question}{reversibiliteEquationDiffusion}\bareme{1}
-    L'équation de diffusion est réversible.
+\element{debitParticules}{
+  \begin{question}{debitDeParticules}\bareme{1}
+    Le débit de particules à travers une surface $S$ s'écrit
     \begin{multicols}{2}
       \begin{reponses}
-        \mauvaise{Vrai}
-        \bonne{Faux}
+        \bonne{$\Phi=\iint_S \vec{j_N}\cdot\overrightarrow{dS}$}
+        \mauvaise{$\Phi=\iint_S n\,dS$}
+        \mauvaise{$\Phi=\iiint_V \vec{j_N}\,dV$}
+        \mauvaise{$\Phi=\mathrm{div}\,\vec{j_N}$}
       \end{reponses}
     \end{multicols}
   \end{question}
@@ -28,7 +18,7 @@
   \begin{questionmult}{loiFick}\bareme{haut=2,p=0}
     Dans la loi de Fick,
       \begin{reponses}
-        \bonne{Le signe « $-$ » indique que les particules vont de là où il y en a le plus vers là où il y en a le moins.}
+        \bonne{Le signe « $-$ » indique que les particules vont des zones où la densité particulaire est la plus grande vers les zones où elle est la plus petite.}
         \bonne{Le terme $D$ se mesure en \unit{m^{2}.s^{-1}}.}
         \bonne{Le vecteur densité de courant particulaire se mesure en \unit{m^{-2}.s^{-1}}.}
         \mauvaise{Le terme $D$ se mesure en \unit{m.s^{-1}}.}
@@ -37,7 +27,21 @@
   \end{questionmult}
 }
 
-\element{diffusionPartSource}{
+% L'équation de diffusion, sans puis avec terme source : une seule des deux par copie.
+\element{diffusionPart}{
+  \begin{question}{equationDiffusionPart}\bareme{1}
+    En l'absence de terme source, l'équation de la diffusion de particules s'écrit
+    \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{$\frac{\partial n}{\partial t}-D\Delta n=0$}
+        \mauvaise{$\frac{\partial n}{\partial t}+D\Delta n=0$}
+        \mauvaise{$\frac{\partial^2 n}{\partial t^2}-D\Delta n=0$}
+        \mauvaise{$\frac{\partial^2 n}{\partial t^2}+D\Delta n=0$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{diffusionPart}{
   \begin{question}{equationDiffusionPartSource}\bareme{1}
     On note $a$ le nombre de particules créées par unité de temps et de volume. L'équation de la diffusion de particules s'écrit
     \begin{multicols}{2}
@@ -50,16 +54,15 @@
     \end{multicols}
   \end{question}
 }
+\setgroupmode{diffusionPart}{cyclic}
 
-\element{debitParticules}{
-  \begin{question}{debitDeParticules}\bareme{1}
-    Le débit de particules à travers une surface $S$ s'écrit
+\element{reversibiliteDiffusion}{
+  \begin{question}{reversibiliteEquationDiffusion}\bareme{1}
+    L'équation de diffusion est réversible.
     \begin{multicols}{2}
       \begin{reponses}
-        \bonne{$\Phi=\iint_S \vec{j_N}\cdot\overrightarrow{dS}$}
-        \mauvaise{$\Phi=\iint_S n\,dS$}
-        \mauvaise{$\Phi=\iiint_V \vec{j_N}\,dV$}
-        \mauvaise{$\Phi=\mathrm{div}\,\vec{j_N}$}
+        \mauvaise{Vrai}
+        \bonne{Faux}
       \end{reponses}
     \end{multicols}
   \end{question}

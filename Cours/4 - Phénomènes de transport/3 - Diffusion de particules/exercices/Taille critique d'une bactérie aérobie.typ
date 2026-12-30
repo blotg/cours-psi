@@ -60,10 +60,10 @@ La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On
 #question(
     coups-de-pouce: (
         "Insérer la loi de Fick dans l'équation obtenue à la question précédente.",
-        "Déterminer les constantes en utilisant la densité particulaire à l'infini et le flux particulaire.",
+        "Déterminer la constante d'intégration en utilisant la densité particulaire à l'infini.",
     ),
 )[
-    Déterminer l'expression de la densité particulaire $n(r)$ en #ce("O2") dissous dans l'eau. On exprimera les deux constantes d'intégration en fonction de $D$, $Phi$, $Na$ et $c_0$. En déduire la densité particulaire $n_R$ en surface de la bactérie, en $r=R$.
+    Déterminer l'expression de la densité particulaire $n(r)$ en #ce("O2") dissous dans l'eau. On l'exprimera en fonction de $r$, $D$, $Phi$, $Na$ et $c_0$. En déduire la densité particulaire $n_R$ en surface de la bactérie, en $r=R$.
 ][
     $
         Phi = 4 pi r^2 j(r) = -4 pi r^2 D dv(n, r)
@@ -134,5 +134,5 @@ La consommation en #ce("O2") de la bactérie est proportionnelle à sa masse. On
     $
         R_c = sqrt(3 D c_0 / (a mu)) = #qty(Rc, "m", chiffres: 2) approx #quan[40 um]
     $
-    Les bactéries réelles, de rayon $1$ à #quan[10 um], sont bien en dessous de ce rayon critique, mais d'un facteur $4$ à $40$ seulement : c'est l'approvisionnement en dioxygène qui limite la taille des bactéries aérobies.
+    Les bactéries réelles, de rayon $1$ à #quan[10 um], sont bien en dessous de ce rayon critique, mais d'un facteur $4$ à $40$ seulement : l'approvisionnement en dioxygène peut donc limiter la taille des bactéries aérobies.
 ]

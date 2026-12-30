@@ -37,7 +37,7 @@ Données :
     #let durée = 1e3 * prof * 8.31 * 293 * ep / (18e-3 * D-vap * 2.3e3 * (1 - hum))
     *Modélisation.* On estime la longueur de la flaque à $L = #quan[1 m]$, sa profondeur à $e = #quan[2 mm]$, la vitesse du vent au ras du sol à $U = #quan[1 m/s]$ et l'humidité relative de l'air à $h = #num("0.5")$. On suppose que :
     - l'air est saturé en vapeur au contact de l'eau et a l'humidité de l'air ambiant en haut de la couche limite ;
-    - la température est uniforme ;
+    - la température est uniforme et vaut $T = #quan[293 K]$ ;
     - le régime est stationnaire dans la couche limite.
 
     L'épaisseur de la couche limite est $delta tilde sqrt((nu L)/U) = #qty(ep * 1e3, "mm", chiffres: 1)$.
@@ -55,11 +55,11 @@ Données :
     $
     La surface se simplifie :
     $
-        t_f = (mu e R T delta)/(M D P_"sat" (1-h)) = #qty(durée, "s", chiffres: 1)
+        t_f = (mu e R T delta)/(M D P_"sat" (1-h)) = #qty(durée, "s", chiffres: 2)
     $
     soit environ #calc.round(durée / 3600) heures.
 
-    *Vérification.* La durée de diffusion à travers la couche limite est $delta^2/D = #qty(ep * ep / D-vap, "s", chiffres: 1)$, très inférieure à $t_f$ : l'hypothèse du régime stationnaire est justifiée.
+    *Vérification.* Comme pour la diffusion thermique (chapitre « Transfert thermique par conduction »), la durée caractéristique de diffusion à travers la couche limite est $delta^2/D = #qty(ep * ep / D-vap, "s", chiffres: 1)$, très inférieure à $t_f$ : l'hypothèse du régime stationnaire est justifiée.
 
     *Commentaire.* Plus le vent est fort, plus la couche limite est fine et plus la flaque sèche vite. Elle sèche aussi plus vite si l'air est sec. En réalité, l'évaporation refroidit l'eau, ce qui diminue $P_"sat"$ et ralentit le séchage. Au soleil, au contraire, l'eau se réchauffe et le séchage est plus rapide.
 ]

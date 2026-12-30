@@ -43,7 +43,7 @@ where $m$ is the mass of a gas molecule, the $(O z)$ axis points vertically upwa
     - the weight $m va(g)$
     - the drag force $va(f)=- m/tau va(v)$
     In the steady state, these forces balance each other:
-    $ m va(g) - m/tau va(v) = 0 $
+    $ m va(g) - m/tau va(v) = va(0) $
     Thus, the terminal velocity is
     $ va(v) = tau va(g) $
 
@@ -58,18 +58,22 @@ where $m$ is the mass of a gas molecule, the $(O z)$ axis points vertically upwa
 )[
     By writing a particle balance for a thin slice of atmosphere in the steady state, find a relation between $D$, $tau$, $k_B$, $T$ and $m$. This relation is known as the Einstein relation.
 ][
-    We study a slice of atmosphere between $z$ and $z + dd(z)$ and of area $S$. In the steady state, the number of particles that enter this slice is equal to the number of particles that leave it:
+    We study a slice of atmosphere between $z$ and $z + dd(z)$ and of area $S$. The surface vectors are oriented towards the inside of the slice, so that incoming particles are counted positively. In the steady state, the number of particles in the slice does not change, so the net number of particles that enter it during $dd(t)$ is zero:
     $
         0 = delta^2 N = integral.double_S_z va(j)_"diff" (z) dot va(dd(S_z)) dd(t) + integral.double_S_(z+dd(z)) va(j)_"diff" (z+dd(z)) dot va(dd(S_(z+dd(z)))) dd(t) \ + integral.double_S_z va(j)_"mig" (z) dot va(dd(S_z)) dd(t) + integral.double_S_(z+dd(z)) va(j)_"mig" (z+dd(z)) dot va(dd(S_(z+dd(z)))) dd(t)\
         = S j_"diff" (z ) dd(t) - S j_"diff" (z + dd(z)) dd(t) + S j_"mig" (z ) dd(t) - S j_"mig" (z + dd(z)) dd(t)\
         = - S dd(t) (pdv(j_"diff", z) + pdv(j_"mig", z)) dd(z)
     $
+    Thus
     $ pdv(j_"diff", z) + pdv(j_"mig", z) = 0 $
+    Using the expressions of $va(j)_"diff"$ and $va(j)_"mig"$, we get
     $
         D (P_0 m g)/(k_B T)^2 (-m g)/(k_B T) exp (-(m g z)/(k_B T) ) - (P_0 tau g)/(k_B T) (-m g)/(k_B T) exp (-(m g z)/(k_B T) ) = 0
     $
+    which simplifies to
     $
         (D m) / (k_B T) -tau = 0
     $
-    $ tau = (D m)/(k_B T) $
+    The Einstein relation is therefore
+    $ D = (k_B T tau)/m $
 ]
