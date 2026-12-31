@@ -1,6 +1,6 @@
 #!/bin/sh
 #
-# Recompile les documents (cours / TD / poly / TP / evaluation) des chapitres
+# Recompile les documents (cours / TD / entrainements / poly / TP / evaluation) des chapitres
 # dont une source apparait dans le commit en cours.
 #
 # - Tout est produit dans <chapitre>/build/, sous le nom « <type> - <titre
@@ -10,6 +10,8 @@
 #   jour sur le disque et a verifier que les sources compilent encore.
 # - TD.typ donne deux documents : « TD », l'enonce seul a distribuer
 #   (`--input sans-corrigé=1`), et « TD corrigé ».
+# - entrainements.typ donne « entrainements corrigés » : les enonces seuls sont
+#   deja dans le poly.
 # - Un document est (re)genere qu'il existe deja ou non.
 # - Ce qui se tire du cours plutot que d'une source propre (DM recopies,
 #   flashcards Anki et planche a decouper, liste des manipulations) est
@@ -45,6 +47,7 @@ OUT=build
 # (une par ligne : IFS vaut newline au moment de la boucle)
 docs='cours
 TD
+entrainements
 poly
 TP
 évaluation'
@@ -74,7 +77,7 @@ ext_rx='\.(typ|ya?ml|csv|json|txt|dat|png|jpe?g|svg|gif|webp|bmp|tiff?)$'
 
 # --- Dossiers-chapitres a recompiler --------------------------------------
 if printf '%s\n' "$changed" | grep -qE '^prepa/'; then
-    dirs=$(git ls-files '*/cours.typ' '*/poly.typ' '*/TP.typ' '*/évaluation.typ' \
+    dirs=$(git ls-files '*/cours.typ' '*/poly.typ' '*/TP.typ' '*/évaluation.typ' '*/entrainements.typ' \
         | sed 's#/[^/]*$##' | sort -u)
 else
     dirs=$(
@@ -82,7 +85,7 @@ else
             d=${f%/*}
             while [ "$d" != "$f" ] && [ -n "$d" ]; do
                 if [ -e "$d/cours.typ" ] || [ -e "$d/poly.typ" ] || [ -e "$d/TP.typ" ] \
-                    || [ -e "$d/évaluation.typ" ]; then
+                    || [ -e "$d/évaluation.typ" ] || [ -e "$d/entrainements.typ" ]; then
                     printf '%s\n' "$d"
                     break
                 fi
@@ -125,6 +128,8 @@ for d in $dirs; do
         if [ "$base" = TD ]; then
             printf '%s\0%s\0%s\0%s\0%s\0' "$d" TD "TD" "$tc" "sans-corrigé=1" >> "$travaux"
             printf '%s\0%s\0%s\0%s\0%s\0' "$d" TD "TD corrigé" "$tc" "" >> "$travaux"
+        elif [ "$base" = entrainements ]; then
+            printf '%s\0%s\0%s\0%s\0%s\0' "$d" "$base" "entrainements corrigés" "$tc" "" >> "$travaux"
         else
             printf '%s\0%s\0%s\0%s\0%s\0' "$d" "$base" "$base" "$tc" "" >> "$travaux"
         fi

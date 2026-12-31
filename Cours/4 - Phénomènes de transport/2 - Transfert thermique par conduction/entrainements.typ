@@ -1,0 +1,35 @@
+#import "@local/prepa:0.1.1": *
+
+#show: entrainements.with(infos: yaml("infos.yml"))
+
+Dans tous ces entrainements, les caractéristiques du matériau homogène et isotrope étudié sont notées $D$ pour la diffusivité thermique, $mu$ pour la masse volumique, $c$ pour la capacité thermique massique et $lambda$ pour la conductivité thermique.
+
+#include "entrainements/11.1 - Bilan thermique en géométrie cartésienne.typ"
+#include "entrainements/11.2 - Équation de la chaleur.typ"
+#include "entrainements/11.3 - Étude qualitative.typ"
+#include "entrainements/11.4 - Nombre de Fourier - transformation adiabatique.typ"
+#include "entrainements/11.5 - Champ de température en géométrie cartésienne.typ"
+#include "entrainements/11.6 - Analogie thermique-électrique.typ"
+#include "entrainements/11.7 - Conducto-convectif en une dimension (I).typ"
+#include "entrainements/11.8 - Conducto-convectif en une dimension (II).typ"
+#include "entrainements/11.9 - Isolation thermique d'un mur.typ"
+#include "entrainements/11.10 - Igloo de survie.typ"
+#include "entrainements/11.11 - Analogie électrique d'une habitation (I).typ"
+#include "entrainements/11.12 - Analogie électrique d'une habitation (II).typ"
+#include "entrainements/11.13 - Une résistance thermique en géométrie cylindrique.typ"
+#include "entrainements/11.14 - Choix d'un isolant.typ"
+#include "entrainements/11.15 - En présence de source.typ"
+#include "entrainements/11.16 - Transfert conducto-convectif latéral.typ"
+#include "entrainements/11.17 - Conducto-convectif en une dimension (III).typ"
+#include "entrainements/12.1 - Dans un calorimètre.typ"
+#include "entrainements/12.2 - Une dalle en béton.typ"
+#include "entrainements/12.3 - Tuyau en cuivre.typ"
+#include "entrainements/12.4 - Unité.typ"
+#include "entrainements/12.5 - Puissance échangée par conducto-convection.typ"
+#include "entrainements/12.6 - Ailette de refroidissement.typ"
+#include "entrainements/12.9 - Dimension du coefficient de diffusivité thermique.typ"
+#include "entrainements/12.10 - Échelles de longueur et de temps associées.typ"
+#include "entrainements/12.11 - Prise en masse d'un mur de béton.typ"
+#include "entrainements/12.12 - Fusible en régime stationnaire.typ"
+#include "entrainements/12.13 - Mur de béton.typ"
+#include "entrainements/12.14 - Ouverture dans un mur.typ"

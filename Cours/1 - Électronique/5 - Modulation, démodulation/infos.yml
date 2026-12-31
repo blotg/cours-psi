@@ -2,7 +2,9 @@ titre: |
   Électronique 5
   Modulation, démodulation
 titre-court: Électronique 5
-cahier-entrainement: []
+cahier-entrainement:
+  - "15.15"
+  - "15.16"
 DM:
   - énoncé: DM/DM 1.pdf
     corrigé: DM/DM 1 - corrigé.pdf

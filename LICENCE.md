@@ -51,4 +51,7 @@ licence CC BY-NC des documents où ils figurent, ni l'EUPL du paquet qui les
 héberge.
 
 De même, les énoncés d'origine externe (concours, ouvrages) cités dans les
-exercices restent la propriété de leurs auteurs.
+exercices restent la propriété de leurs auteurs. C'est aussi le cas des
+entrainements (dossiers `entrainements/` des chapitres), extraits du
+[Cahier d'entrainement en physique-chimie](https://colasbd.github.io/cde-2/),
+ouvrage collectif coordonné par Colas Bardavid et Catherine Lavainne.

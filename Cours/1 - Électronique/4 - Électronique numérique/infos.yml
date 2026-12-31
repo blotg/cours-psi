@@ -2,7 +2,9 @@ titre: |
   Électronique 4
   Électronique numérique
 titre-court: Électronique 4
-cahier-entrainement: []
+cahier-entrainement:
+  - "15.13"
+  - "15.14"
 DM:
   - énoncé: DM 1.pdf
     corrigé: DM 1 - corrigé.pdf

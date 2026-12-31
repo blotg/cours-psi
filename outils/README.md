@@ -14,6 +14,15 @@ plutôt que ceux d'un même chapitre.
 `TD corrigé`. C'est `--input sans-corrigé=1` qui retire les corrigés ; sans
 lui — dans l'aperçu de l'éditeur, par exemple — ils restent.
 
+`entrainements.typ` ne donne que `entrainements corrigés` : leurs énoncés sont
+dans le poly, juste avant le TD. Un entrainement s'écrit comme un exercice,
+dans son propre fichier (`<chapitre>/entrainements/<numéro> - <titre>.typ`),
+ouvert par `#show: entrainement.with(numéro: "10.4", titre: "…", durée: 2)` ;
+`#choix[…][…]` pose les propositions d'une question à choix. La mise en page
+compacte se règle à un seul endroit, dans `entrainement()`
+(`prepa/0.1.1/blocks.typ`). Quand un poly a des entrainements, sa page de garde
+les liste d'après eux ; sinon, d'après `cahier-entrainement` (infos.yml).
+
 ## Installation
 
 ```sh

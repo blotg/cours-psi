@@ -29,6 +29,7 @@ Un chapitre de `Cours/` contient :
 - `cours.typ` : le cours, avec ses flashcards, questions de colle, questions de début de cours et manipulations ;
 - `compétences.typ` et `méthodes.typ` ;
 - `TD.typ`, qui rassemble les exercices du dossier `exercices/` ;
+- `entrainements.typ`, qui rassemble ceux du dossier `entrainements/`, extraits du [Cahier d'entrainement en physique-chimie](https://colasbd.github.io/cde-2/) ;
 - `poly.typ`, qui assemble le tout en un seul document ;
 - éventuellement `DM/` (sujets et corrigés en PDF), `Simulations/` (scripts Python, et parfois les figures qu'ils produisent) et `animations/` (pages animées en 3D, liées depuis le sommaire du chapitre sur le site).
 
@@ -73,6 +74,8 @@ Toutes les commandes, les hooks et leurs réglages sont décrits dans [`outils/R
 ## Usage de l'IA
 
 **Cours et exercices :** La rédaction est entièrement manuelle. Une IA (Claude Opus) a ensuite relu le texte pour y chercher des erreurs, et les corrections sont faites à la main.
+
+**Entrainements :** Les énoncés et les corrigés viennent du Cahier d'entrainement en physique-chimie. Leur conversion en typst et la vérification des corrigés sont faites par une IA (Claude Opus).
 
 **Simulations et animations :** Les scripts des dossiers `Simulations/` ont été conçus par une IA (Claude Opus). La cohérence physique des résultats est vérifiée à la main, et le code est relu manuellement.
 

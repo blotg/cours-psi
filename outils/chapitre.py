@@ -14,7 +14,7 @@ from . import typst
 SORTIE = "build"
 
 #: Documents compilés directement depuis une source du même nom.
-DOCUMENTS = ("cours", "TD", "poly", "TP", "évaluation")
+DOCUMENTS = ("cours", "TD", "entrainements", "poly", "TP", "évaluation")
 
 #: Gabarits typst des documents construits à partir de données extraites
 #: du cours (et non d'une source propre au chapitre).

@@ -226,7 +226,22 @@
                 ]
             }
         }
-        if cahier-entrainement != none and cahier-entrainement.len() > 0 {
+        // Les entrainements que porte le poly, s'il en a (cf. `entrainements`) ;
+        // à défaut, la liste d'infos.yml, qui renvoie au PDF du cahier.
+        let entrainements = query(<titre-entrainement>)
+        if entrainements.len() > 0 {
+            [= Entrainements]
+            grid(
+                columns: 10,
+                row-gutter: 1em,
+                column-gutter: 1fr,
+                ..entrainements.map(
+                    e => [
+                        #checkbox #link(e.location(), e.value)
+                    ],
+                )
+            )
+        } else if cahier-entrainement != none and cahier-entrainement.len() > 0 {
             [= Entrainements]
             grid(
                 columns: 10,
@@ -335,6 +350,14 @@
             pagebreak()
         }
     }
+    // Pas de saut de page après les entrainements : le TD s'enchaine.
+    show <entrainements>: it => {
+        [= Entrainements]
+        counter(heading).update(0)
+        set heading(offset: 1)
+        show <correction>: it => {}
+        it
+    }
     show <TD>: it => {
         [= Exercices]
         counter(heading).update(0)
@@ -365,6 +388,34 @@
         set heading(numbering: "1.")
         show <correction>: it => if avec-corrigé { it } else {}
         titre-document[#markup(titre) TD#if avec-corrigé [ corrigé]]
+        doc
+    }
+}
+
+// D'où viennent les entrainements, et ce que disent leurs horloges : posé en
+// tête de la section dans le poly, et du document compilé seul.
+#let _source-entrainements = {
+    import "blocks.typ": _gris, _horloge
+    text(size: 9pt, fill: _gris)[Extraits du _#link("https://colasbd.github.io/cde-2/")[Cahier d'entrainement en physique-chimie]_ (coordination : Colas Bardavid et Catherine Lavainne), dont ils gardent la numérotation. Le nombre d'horloges (#_horloge) indique la durée estimée.]
+}
+
+// Les entrainements du chapitre : `entrainements.typ` inclut les fichiers du
+// dossier `entrainements/` comme `TD.typ` ceux d'`exercices/`. Dans le poly,
+// ils précèdent le TD, sans leurs corrigés ; compilé seul, le document les
+// porte — ou non, avec `--input sans-corrigé=1`, comme pour le TD.
+#let entrainements(infos: (:), doc) = {
+    let titre = infos.at("titre", default: "")
+    let avec-corrigé = sys.inputs.at("sans-corrigé", default: "") == ""
+    context if inclus-dans-le-poly() {
+        _source-entrainements
+        set text(size: 10pt)
+        doc
+    } else {
+        show: init-document.with(titre: titre)
+        show <correction>: it => if avec-corrigé { it } else {}
+        titre-document[#markup(titre.trim()) \ Entrainements#if avec-corrigé [ corrigés]]
+        _source-entrainements
+        set text(size: 10pt)
         doc
     }
 }

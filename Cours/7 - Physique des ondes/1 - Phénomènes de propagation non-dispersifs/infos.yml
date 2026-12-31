@@ -2,7 +2,31 @@ titre: |
   Physique des ondes 1
   Phénomènes de propagation non dispersifs : équation de d'Alembert
 titre-court: Ondes 1
-cahier-entrainement: []
+cahier-entrainement:
+  - "7.1"
+  - "7.2"
+  - "7.3"
+  - "7.4"
+  - "7.5"
+  - "7.6"
+  - "7.7"
+  - "7.8"
+  - "7.9"
+  - "7.10"
+  - "7.11"
+  - "7.15"
+  - "7.17"
+  - "7.18"
+  - "23.1"
+  - "23.2"
+  - "23.3"
+  - "23.4"
+  - "23.5"
+  - "23.6"
+  - "23.7"
+  - "23.8"
+  - "23.9"
+  - "23.10"
 DM:
   - énoncé: DM 1.pdf
     corrigé: DM 1 - corrigé.pdf

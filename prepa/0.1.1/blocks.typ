@@ -199,7 +199,9 @@
     let corrigé = if autres.pos().len() > 0 { autres.pos().first() }
     numQuestion.step()
     parbreak()
-    [*#context numQuestion.display()#sym.slash* <numéro-question> #body <question>]
+    // <énoncé-question> couvre le numéro et l'énoncé : un entrainement en fait
+    // un bloc insécable.
+    [#[*#context numQuestion.display()#sym.slash* <numéro-question> #body <question>] <énoncé-question>]
     import "helper-functions.typ": scope-des-chaines
     for c in coups-de-pouce {
         let _ = eval(c, mode: "markup", scope: scope-des-chaines)
@@ -303,6 +305,95 @@
     #show <numéro-question>: it => if ouvert or explique {} else { it }
     #body
 ]
+
+// -- Entrainements -----------------------------------------------------------
+//
+// Un exercice court tiré du Cahier d'entrainement en physique-chimie. Il
+// s'écrit comme un exercice, un par fichier dans `<chapitre>/entrainements/` :
+//
+//     #show: entrainement.with(numéro: "10.4", titre: "…", durée: 2)
+//     #question[énoncé][corrigé]
+//
+// Mêmes questions, mêmes corrigés masqués par <correction>, mais en compact :
+// corps réduit, blancs resserrés, titre à la taille du texte, questions
+// repérées par une lettre. C'est ICI que se règle cette mise en page.
+//
+// `numéro` : celui du cahier, que l'élève peut retrouver — il ne suit donc pas
+// la numérotation des titres. `durée` : le nombre d'horloges du cahier, de 1
+// à 4. `sans-calculatrice` : son pictogramme « calcul à la main ».
+// `lettres: false` : pas de « a) » devant une question seule.
+#let _lettre-choix(i) = str.from-unicode(0x24D0 + i)
+
+#let _horloge = text(font: "Noto Emoji", emoji.clock.three)
+
+// Une proposition s'écrit « ⓑ » dans la source. New Computer Modern a bien le
+// caractère, mais son cercle déborde de sa chasse et n'est pas à la même
+// hauteur d'une lettre à l'autre : on le redessine.
+#let _lettre-cerclée(it) = context if target() == "html" { it } else {
+    let lettre = str.from-unicode(it.text.to-unicode() - 0x24D0 + 0x61)
+    box(
+        width: 1.15em,
+        height: 1.15em,
+        radius: 50%,
+        stroke: 0.4pt,
+        align(center + bottom, block(inset: (bottom: 0.32em), text(size: 0.9em, bottom-edge: "baseline", lettre))),
+    )
+}
+
+#let entrainement(
+    body,
+    numéro: "",
+    titre: "",
+    durée: 0,
+    sans-calculatrice: false,
+    lettres: true,
+) = {
+    import "helper-functions.typ": markup
+    set text(size: 10pt)
+    set par(spacing: 0.75em, leading: 0.55em)
+    set list(spacing: 0.55em)
+    show math.equation.where(block: true): set block(above: 0.75em, below: 0.75em)
+    show heading: set text(size: 10.5pt)
+    show heading: set block(above: 1.3em, below: 0.6em)
+    show regex("[ⓐ-ⓩ]"): _lettre-cerclée
+    // Un petit tableau ou un schéma en marge du texte ne se coupe pas.
+    show table: it => context if target() == "html" { it } else { block(breakable: false, it) }
+    numQuestion.update(0)
+    [#heading(depth: 1, numbering: none, {
+        numéro
+        text(fill: _gris)[ #sym.dash.en ]
+        markup(titre)
+        if durée > 0 or sans-calculatrice {
+            context if target() == "html" { sym.space } else { h(1fr) }
+            set text(size: 0.85em, weight: "regular", fill: _gris)
+            if sans-calculatrice { [_sans calculatrice_ ] }
+            for _ in range(durée) { _horloge }
+        }
+    }) #metadata(numéro) <titre-entrainement>]
+    show <numéro-question>: it => if lettres { strong(context numQuestion.display("a)")) }
+    show <énoncé-question>: it => block(breakable: false, width: 100%, above: 0.75em, below: 0.75em, it)
+    show <correction>: set text(size: 0.95em)
+    body
+}
+
+// Les propositions d'une question à choix, repérées ⓐ, ⓑ, ⓒ… Le corrigé les
+// cite par le même caractère : « Réponse ⓑ. »
+//
+//     #choix(colonnes: 2)[$L = D tau^2$][$L = sqrt(D tau)$]
+//
+// `colonnes` : par défaut, tout sur une ligne. Les colonnes prennent la largeur
+// de leur contenu : une proposition longue ne passe pas à la ligne tant que
+// les autres lui laissent de la place.
+#let choix(colonnes: auto, ..propositions) = {
+    let propositions = propositions.pos()
+    block(width: 100%, inset: (left: 0.6em, right: 1.5em), above: 0.6em, below: 0.6em, grid(
+        columns: (auto,) * if colonnes == auto { propositions.len() } else { colonnes },
+        column-gutter: 1fr,
+        row-gutter: 0.55em,
+        align: left + horizon,
+        ..propositions.enumerate().map(((i, p)) => [#_lettre-choix(i) #p]),
+    ))
+}
 
 // -- Marqueur « savoir-faire » (bout de bandeau des encadrés) --------------
 // Un simple pictogramme, sans numéro : le numéro du bloc est désormais dans
