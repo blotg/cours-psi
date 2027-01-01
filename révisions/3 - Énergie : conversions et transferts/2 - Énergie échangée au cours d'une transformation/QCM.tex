@@ -1,0 +1,168 @@
+\element{EN2.vocabulaire}{
+  \begin{question}{defMonobare}\bareme{1}
+    Au cours d'une transformation monobare,
+    \begin{reponses}
+      \bonne{la pression du milieu extérieur est constante.}
+      \mauvaise{la température du système est uniforme et constante.}
+      \mauvaise{la température du milieu extérieur est constante.}
+      \mauvaise{le système n'échange pas de transfert thermique avec l'extérieur.}
+    \end{reponses}
+  \end{question}
+}
+\element{EN2.vocabulaire}{
+  \begin{question}{defIsotherme}\bareme{1}
+    Au cours d'une transformation isotherme,
+    \begin{reponses}
+      \bonne{la température du système est uniforme et constante.}
+      \mauvaise{la pression du milieu extérieur est constante.}
+      \mauvaise{la température du milieu extérieur est constante.}
+      \mauvaise{le système n'échange pas de transfert thermique avec l'extérieur.}
+    \end{reponses}
+  \end{question}
+}
+\element{EN2.vocabulaire}{
+  \begin{question}{defMonotherme}\bareme{1}
+    Au cours d'une transformation monotherme,
+    \begin{reponses}
+      \bonne{la température du milieu extérieur est constante.}
+      \mauvaise{la pression du milieu extérieur est constante.}
+      \mauvaise{la température du système est uniforme et constante.}
+      \mauvaise{le système n'échange pas de transfert thermique avec l'extérieur.}
+    \end{reponses}
+  \end{question}
+}
+\element{EN2.vocabulaire}{
+  \begin{question}{defAdiabatique}\bareme{1}
+    Au cours d'une transformation adiabatique,
+    \begin{reponses}
+      \bonne{le système n'échange pas de transfert thermique avec l'extérieur.}
+      \mauvaise{la pression du milieu extérieur est constante.}
+      \mauvaise{la température du système est uniforme et constante.}
+      \mauvaise{la température du milieu extérieur est constante.}
+    \end{reponses}
+  \end{question}
+}
+\setgroupmode{EN2.vocabulaire}{cyclic}
+
+\element{EN2.travail}{
+  \begin{question}{travailElementaire}\bareme{1}
+    Le travail élémentaire des forces de pression reçu par un système s'écrit
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\delta W=-P_\text{ext}dV$}
+        \mauvaise{$\delta W=P_\text{ext}dV$}
+        \mauvaise{$\delta W=-VdP_\text{ext}$}
+        \mauvaise{$\delta W=VdP_\text{ext}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN2.travail}{
+  \begin{question}{travailIsochore}\bareme{1}
+    Le travail des forces de pression reçu par un système au cours d'une transformation isochore, de la pression $P_i$ à la pression $P_f$, vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$0$}
+        \mauvaise{$-V(P_f-P_i)$}
+        \mauvaise{$V(P_f-P_i)$}
+        \mauvaise{$nRT\ln\frac{P_f}{P_i}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN2.travail}{
+  \begin{question}{travailMonobare}\bareme{1}
+    Le travail des forces de pression reçu par un système au cours d'une transformation monobare à la pression $P_\text{ext}$, du volume $V_i$ au volume $V_f$, vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$-P_\text{ext}(V_f-V_i)$}
+        \mauvaise{$P_\text{ext}(V_f-V_i)$}
+        \mauvaise{$nRT\ln\frac{V_i}{V_f}$}
+        \mauvaise{$0$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN2.travail}{
+  \begin{question}{travailIsotherme}\bareme{1}
+    Le travail des forces de pression reçu par un gaz parfait au cours d'une transformation isotherme quasi-statique à la température $T$, du volume $V_i$ au volume $V_f$, vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$nRT\ln\frac{V_i}{V_f}$}
+        \mauvaise{$nRT\ln\frac{V_f}{V_i}$}
+        \mauvaise{$0$}
+        \mauvaise{$-nR(V_f-V_i)$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN2.travail}{cyclic}
+
+% Cycle en coordonnées de Clapeyron : #1 vaut > (sens horaire) ou < (sens trigonométrique).
+\newcommand{\cycleClapeyron}[1]{%
+  \begin{tikzpicture}[>=latex, font=\small, scale=0.8]
+    \draw[->] (0,0) -- (4.2,0) node[below left] {$V$};
+    \draw[->] (0,0) -- (0,3.2) node[below left] {$P$};
+    \draw[thick, line join=round, decoration={markings, mark=between positions 0.13 and 0.9 step 0.25 with {\arrow{#1}}}, postaction=decorate]
+      (1,2.5) .. controls (2,2.6) .. (3.3,1.9) .. controls (3.4,1.2) .. (3.3,0.7) .. controls (2,0.7) .. (1,1.2) .. controls (0.9,1.8) .. cycle;
+  \end{tikzpicture}%
+}
+% Deux chemins entre les mêmes états A et B.
+\newcommand{\deuxCheminsClapeyron}{%
+  \begin{tikzpicture}[>=latex, font=\small, scale=0.8]
+    \draw[->] (0,0) -- (4.2,0) node[below left] {$V$};
+    \draw[->] (0,0) -- (0,3.2) node[below left] {$P$};
+    \begin{scope}[thick, decoration={markings, mark=at position 0.5 with {\arrow{>}}}]
+      \draw[postaction=decorate] (1,2.4) -- node[above] {chemin 1} (3.3,2.4);
+      \draw[postaction=decorate] (3.3,2.4) -- (3.3,0.8);
+      \draw[postaction=decorate] (1,2.4) -- (1,0.8);
+      \draw[postaction=decorate] (1,0.8) -- node[below] {chemin 2} (3.3,0.8);
+    \end{scope}
+    \fill (1,2.4) circle (1.8pt) node[left] {$A$};
+    \fill (3.3,0.8) circle (1.8pt) node[right] {$B$};
+  \end{tikzpicture}%
+}
+
+\element{EN2.clapeyron}{
+  \begin{questionmult}{cycleHoraire}\bareme{haut=2,p=0}
+    Un fluide décrit le cycle ci-dessous, dans le sens des flèches.
+    \begin{center}
+      \cycleClapeyron{>}
+    \end{center}
+    \begin{reponses}
+      \bonne{Le cycle est moteur.}
+      \bonne{Au cours d'un cycle, le fluide reçoit un travail négatif.}
+      \bonne{La valeur absolue du travail échangé au cours d'un cycle est l'aire du cycle.}
+      \mauvaise{Au cours d'un cycle, le travail échangé est nul, puisque le fluide revient à son état initial.}
+    \end{reponses}
+  \end{questionmult}
+}
+\element{EN2.clapeyron}{
+  \begin{questionmult}{cycleTrigo}\bareme{haut=2,p=0}
+    Un fluide décrit le cycle ci-dessous, dans le sens des flèches.
+    \begin{center}
+      \cycleClapeyron{<}
+    \end{center}
+    \begin{reponses}
+      \bonne{Le cycle est récepteur.}
+      \bonne{Au cours d'un cycle, le fluide reçoit un travail positif.}
+      \bonne{La valeur absolue du travail échangé au cours d'un cycle est l'aire du cycle.}
+      \mauvaise{Au cours d'un cycle, le travail échangé est nul, puisque le fluide revient à son état initial.}
+    \end{reponses}
+  \end{questionmult}
+}
+\element{EN2.clapeyron}{
+  \begin{questionmult}{deuxChemins}\bareme{haut=2,p=0}
+    Un gaz passe de l'état $A$ à l'état $B$ par l'un des deux chemins ci-dessous.
+    \begin{center}
+      \deuxCheminsClapeyron
+    \end{center}
+    \begin{reponses}
+      \bonne{Le travail reçu est négatif sur les deux chemins.}
+      \bonne{La valeur absolue du travail est plus grande sur le chemin 1.}
+      \bonne{La variation d'énergie interne est la même sur les deux chemins.}
+      \mauvaise{Le travail reçu est le même sur les deux chemins.}
+    \end{reponses}
+  \end{questionmult}
+}
+\setgroupmode{EN2.clapeyron}{cyclic}

@@ -36,7 +36,7 @@
 )
 #flashcard(
     recto: [Travail reçu lors d'une transformation isotherme quasi-statique d'un gaz parfait],
-    verso: [$ W = integral_(V_i)^(V_f) -(n R T)/V dd(V) = n R T ln(V_f/V_i) $],
+    verso: [$ W = integral_(V_i)^(V_f) -(n R T)/V dd(V) = n R T ln(V_i/V_f) $],
 )
 #flashcard(
     recto: [Lien entre l'aire d'un cycle en diagramme de Clapeyron et travail échangé],

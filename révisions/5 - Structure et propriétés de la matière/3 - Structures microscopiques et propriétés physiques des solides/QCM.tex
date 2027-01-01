@@ -1,0 +1,105 @@
+% Maille cubique en perspective cavalière, un atome à chaque sommet (en noir).
+% #1 : liste x/y/z des autres atomes (en gris), en unités de l'arête ; vide pour la cubique simple.
+\newcommand{\mailleCubique}[1]{%
+  \begin{tikzpicture}[x={(2cm,0cm)}, y={(0cm,2cm)}, z={(-0.8cm,-0.6cm)}]
+    \draw[dashed] (0,0,0) -- (1,0,0) (0,0,0) -- (0,1,0) (0,0,0) -- (0,0,1);
+    \draw (0,0,1) -- (1,0,1) -- (1,1,1) -- (0,1,1) -- cycle;
+    \draw (1,0,1) -- (1,0,0) -- (1,1,0) -- (0,1,0) -- (0,1,1) (1,1,0) -- (1,1,1);
+    \foreach \x in {0,1} \foreach \y in {0,1} \foreach \z in {0,1}
+      \fill (\x,\y,\z) circle (2.5pt);
+    \foreach \x/\y/\z in {#1}
+      \draw[fill=gray!60] (\x,\y,\z) circle (2.5pt);
+  \end{tikzpicture}%
+}
+
+\element{STR3.population}{
+  \begin{question}{populationCFC}\bareme{1}
+    La maille ci-dessous a pour population
+    \begin{center}
+      \mailleCubique{0.5/0.5/0, 0.5/0/0.5, 0/0.5/0.5, 1/0.5/0.5, 0.5/1/0.5, 0.5/0.5/1}
+    \end{center}
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$4$ atomes.}
+        \mauvaise{$2$ atomes.}
+        \mauvaise{$8$ atomes.}
+        \mauvaise{$14$ atomes.}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{STR3.population}{
+  \begin{question}{populationCC}\bareme{1}
+    La maille ci-dessous a pour population
+    \begin{center}
+      \mailleCubique{0.5/0.5/0.5}
+    \end{center}
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$2$ atomes.}
+        \mauvaise{$1$ atome.}
+        \mauvaise{$4$ atomes.}
+        \mauvaise{$9$ atomes.}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{STR3.population}{cyclic}
+
+% Variantes décalées par rapport à STR3.population : une copie qui reçoit les deux
+% groupes est interrogée sur deux mailles différentes.
+\element{STR3.contact}{
+  \begin{question}{contactCC}\bareme{1}
+    On modélise les atomes par des sphères dures de rayon $R$, et on note $a$ l'arête de la maille. Dans une maille cubique centrée,
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$a\sqrt{3}=4R$}
+        \mauvaise{$a\sqrt{2}=4R$}
+        \mauvaise{$a=2R$}
+        \mauvaise{$a\sqrt{2}=2R$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{STR3.contact}{
+  \begin{question}{contactCFC}\bareme{1}
+    On modélise les atomes par des sphères dures de rayon $R$, et on note $a$ l'arête de la maille. Dans une maille cubique à faces centrées,
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$a\sqrt{2}=4R$}
+        \mauvaise{$a\sqrt{3}=4R$}
+        \mauvaise{$a=2R$}
+        \mauvaise{$a\sqrt{2}=2R$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{STR3.contact}{cyclic}
+
+\element{STR3.masseVolumique}{
+  \begin{question}{masseVolumiqueCristal}\bareme{1}
+    La masse volumique d'un cristal de maille cubique d'arête $a$ et de population $Z$, constitué d'atomes de masse molaire $M$, est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{ZM}{\mathcal{N}_aa^3}$}
+        \mauvaise{$\frac{M}{Z\mathcal{N}_aa^3}$}
+        \mauvaise{$\frac{Z\mathcal{N}_a}{Ma^3}$}
+        \mauvaise{$\frac{\mathcal{N}_aa^3}{ZM}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{STR3.masseVolumique}{
+  \begin{question}{masseVolumiqueNumerique}\bareme{1}
+    Un métal de masse molaire \qty{60}{g.mol^{-1}} cristallise dans une structure cubique à faces centrées, de paramètre de maille \qty{4e-10}{m}. On donne $\mathcal{N}_a=\qty{6e23}{mol^{-1}}$. Sans calculatrice, sa masse volumique est d'environ
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{\qty{6e3}{kg.m^{-3}}}
+        \mauvaise{\qty{6e6}{kg.m^{-3}}}
+        \mauvaise{\qty{6}{kg.m^{-3}}}
+        \mauvaise{\qty{1.5e3}{kg.m^{-3}}}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{STR3.masseVolumique}{cyclic}

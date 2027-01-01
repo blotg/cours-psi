@@ -1,0 +1,213 @@
+\element{EN1.equilibre}{
+  \begin{question}{equilibrePistonVertical}\bareme{1}
+    Un gaz est enfermé dans un cylindre vertical fermé en haut par un piston de masse $m$ et de section $S$, mobile sans frottement. L'atmosphère, à la pression $P_0$, appuie sur le piston. À l'équilibre, la pression du gaz vaut
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$P_0+\frac{mg}{S}$}
+        \mauvaise{$P_0-\frac{mg}{S}$}
+        \mauvaise{$P_0$}
+        \mauvaise{$\frac{mg}{S}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN1.equilibre}{
+  \begin{questionmult}{equilibrePistonDiatherme}\bareme{1}
+    Dans un cylindre horizontal, un piston mobile sans frottement et perméable à la chaleur sépare deux gaz. À l'équilibre, ils ont
+    \begin{reponses}
+      \bonne{la même pression.}
+      \bonne{la même température.}
+      \mauvaise{le même volume.}
+    \end{reponses}
+  \end{questionmult}
+}
+\element{EN1.equilibre}{
+  \begin{questionmult}{equilibrePistonCalorifuge}\bareme{1}
+    Dans un cylindre horizontal, un piston mobile sans frottement et calorifugé sépare deux gaz. À l'équilibre, ils ont
+    \begin{reponses}
+      \bonne{la même pression.}
+      \mauvaise{la même température.}
+      \mauvaise{le même volume.}
+    \end{reponses}
+  \end{questionmult}
+}
+\element{EN1.equilibre}{
+  \begin{question}{equilibreParoiFixe}\bareme{1}
+    Une paroi fixe et perméable à la chaleur sépare deux gaz. À l'équilibre, ils ont
+    \begin{reponses}
+      \mauvaise{la même pression.}
+      \bonne{la même température.}
+      \mauvaise{le même volume.}
+    \end{reponses}
+  \end{question}
+}
+\setgroupmode{EN1.equilibre}{cyclic}
+
+\element{EN1.gazParfait}{
+  \begin{questionmult}{gazParfaitUnites}\bareme{1}
+    L'équation d'état du gaz parfait s'écrit $PV=nRT$, avec $R=\qty{8.314}{J.K^{-1}.mol^{-1}}$ et
+    \begin{multicols}{2}
+      \begin{reponses}
+        \mauvaise{$P$ en \unit{bar}}
+        \mauvaise{$V$ en \unit{L}}
+        \mauvaise{$T$ en \unit{\degreeCelsius}}
+      \end{reponses}
+    \end{multicols}
+  \end{questionmult}
+}
+\element{EN1.gazParfait}{
+  \begin{question}{gazParfaitMasseVolumique}\bareme{1}
+    La masse volumique d'un gaz parfait de masse molaire $M$ s'écrit
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{PM}{RT}$}
+        \mauvaise{$\frac{RT}{PM}$}
+        \mauvaise{$\frac{P}{MRT}$}
+        \mauvaise{$\frac{PRT}{M}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN1.gazParfait}{cyclic}
+
+\element{EN1.energieInterne}{
+  \begin{question}{energieInterneMono}\bareme{1}
+    L'énergie interne d'un gaz parfait monoatomique s'écrit
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{3}{2}nRT$}
+        \mauvaise{$\frac{5}{2}nRT$}
+        \mauvaise{$\frac{1}{2}nRT$}
+        \mauvaise{$nRT$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN1.energieInterne}{
+  \begin{question}{energieInterneDi}\bareme{1}
+    À température ambiante, l'énergie interne d'un gaz parfait diatomique s'écrit
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{5}{2}nRT$}
+        \mauvaise{$\frac{3}{2}nRT$}
+        \mauvaise{$\frac{7}{2}nRT$}
+        \mauvaise{$2nRT$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN1.energieInterne}{
+  \begin{question}{capaciteVolumeMono}\bareme{1}
+    La capacité thermique à volume constant d'un gaz parfait monoatomique s'écrit
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{3}{2}nR$}
+        \mauvaise{$\frac{5}{2}nR$}
+        \mauvaise{$\frac{3}{2}nRT$}
+        \mauvaise{$nR$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN1.energieInterne}{cyclic}
+
+% Diagramme (P,T) d'un corps pur, domaines numérotés : 1 solide, 2 liquide, 3 vapeur.
+% #1 est l'inclinaison de la courbe de fusion (positive dans le cas général,
+% négative pour l'eau).
+\newcommand{\diagrammePT}[1]{%
+  \begin{tikzpicture}[>=latex, font=\small, scale=0.8]
+    \draw[->] (0,0) -- (5.6,0) node[below left] {$T$};
+    \draw[->] (0,0) -- (0,4) node[below left] {$P$};
+    \coordinate (A) at (1.9,1.1);
+    \coordinate (B) at (4.4,2.9);
+    \draw[thick] (0.3,0.1) .. controls (1.2,0.25) .. (A);
+    \draw[thick] (A) .. controls (3.3,1.5) .. (B);
+    \draw[thick] (A) -- ++(#1,2.8);
+    \fill (A) circle (1.5pt) node[below right] {$A$};
+    \fill (B) circle (1.5pt) node[above] {$B$};
+    \node[draw, circle, inner sep=1.5pt] at (0.8,2.4) {1};
+    \node[draw, circle, inner sep=1.5pt] at (3.1,2.9) {2};
+    \node[draw, circle, inner sep=1.5pt] at (4.3,0.8) {3};
+  \end{tikzpicture}%
+}
+
+\element{EN1.diagrammePT}{
+  \begin{questionmult}{diagrammePTgeneral}\bareme{haut=2,p=0}
+    Le diagramme $(P,T)$ d'un corps pur est représenté ci-dessous.
+    \begin{center}
+      \diagrammePT{0.5}
+    \end{center}
+    \begin{reponses}
+      \bonne{Le domaine 2 est celui du liquide.}
+      \bonne{$A$ est le point triple.}
+      \bonne{Au-delà de $B$, on ne distingue plus le liquide de la vapeur.}
+      \mauvaise{Le domaine 1 est celui de la vapeur.}
+      \mauvaise{Les trois phases coexistent en tout point de la courbe $AB$.}
+    \end{reponses}
+  \end{questionmult}
+}
+\element{EN1.diagrammePT}{
+  \begin{questionmult}{diagrammePTeau}\bareme{haut=2,p=0}
+    Le diagramme $(P,T)$ de l'eau est représenté ci-dessous.
+    \begin{center}
+      \diagrammePT{-0.5}
+    \end{center}
+    \begin{reponses}
+      \bonne{Le domaine 3 est celui de la vapeur.}
+      \bonne{$B$ est le point critique.}
+      \bonne{On peut faire fondre de la glace en la comprimant à température constante.}
+      \mauvaise{Le domaine 1 est celui du liquide.}
+      \mauvaise{La courbe $AB$ est la courbe de fusion.}
+    \end{reponses}
+  \end{questionmult}
+}
+\setgroupmode{EN1.diagrammePT}{cyclic}
+
+% Courbe de saturation en coordonnées de Clapeyron, avec un palier L-M-V.
+\newcommand{\palierLiquideVapeur}{%
+  \begin{tikzpicture}[>=latex, font=\small, scale=0.65]
+    \draw[->] (0,0) -- (7.5,0) node[below left] {$v$};
+    \draw[->] (0,0) -- (0,5.4) node[below left] {$P$};
+    \draw[domain=1:2.5, samples=40] plot (\x,{4.6*exp(-4*ln(\x/2.5)^2)});
+    \draw[domain=2.5:7, samples=40] plot (\x,{4.6*exp(-ln(\x/2.5)^2/0.55)});
+    \draw[very thick] (1.22,5) -- (1.518,1.7) -- (5.239,1.7);
+    \draw[very thick, domain=5.239:7.3, samples=20] plot (\x,{1.7*5.239/\x});
+    \fill (1.518,1.7) circle (2.5pt) node[below left] {$L$};
+    \fill (2.82,1.7) circle (2.5pt) node[below] {$M$};
+    \fill (5.239,1.7) circle (2.5pt) node[above right] {$V$};
+  \end{tikzpicture}%
+}
+
+\element{EN1.moments}{
+  \begin{question}{titreVapeur}\bareme{1}
+    Au point $M$ de l'isotherme ci-dessous, le titre massique en vapeur vaut
+    \begin{center}
+      \palierLiquideVapeur
+    \end{center}
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{LM}{LV}$}
+        \mauvaise{$\frac{MV}{LV}$}
+        \mauvaise{$\frac{LM}{MV}$}
+        \mauvaise{$\frac{MV}{LM}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN1.moments}{
+  \begin{question}{titreLiquide}\bareme{1}
+    Au point $M$ de l'isotherme ci-dessous, le titre massique en liquide vaut
+    \begin{center}
+      \palierLiquideVapeur
+    \end{center}
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{MV}{LV}$}
+        \mauvaise{$\frac{LM}{LV}$}
+        \mauvaise{$\frac{LM}{MV}$}
+        \mauvaise{$\frac{MV}{LM}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN1.moments}{cyclic}

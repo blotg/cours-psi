@@ -1,0 +1,111 @@
+\element{EN5.signes}{
+  \begin{question}{signesMoteur}\bareme{1}
+    Le fluide reçoit, au cours d'un cycle, le travail $W$ et les transferts thermiques $Q_C$ de la source chaude et $Q_F$ de la source froide. Pour un moteur,
+    \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{$W\lt 0$, $Q_C\gt 0$, $Q_F\lt 0$}
+        \mauvaise{$W\gt 0$, $Q_C\lt 0$, $Q_F\gt 0$}
+        \mauvaise{$W\lt 0$, $Q_C\lt 0$, $Q_F\gt 0$}
+        \mauvaise{$W\gt 0$, $Q_C\gt 0$, $Q_F\lt 0$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN5.signes}{
+  \begin{question}{signesRefrigerateur}\bareme{1}
+    Le fluide reçoit, au cours d'un cycle, le travail $W$ et les transferts thermiques $Q_C$ de la source chaude et $Q_F$ de la source froide. Pour un réfrigérateur,
+    \begin{multicols}{2}
+      \begin{reponses}
+        \bonne{$W\gt 0$, $Q_C\lt 0$, $Q_F\gt 0$}
+        \mauvaise{$W\lt 0$, $Q_C\gt 0$, $Q_F\lt 0$}
+        \mauvaise{$W\lt 0$, $Q_C\lt 0$, $Q_F\gt 0$}
+        \mauvaise{$W\gt 0$, $Q_C\gt 0$, $Q_F\lt 0$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN5.signes}{cyclic}
+
+\element{EN5.rendement}{
+  \begin{question}{rendementMoteur}\bareme{1}
+    Le fluide reçoit, au cours d'un cycle, le travail $W$ et les transferts thermiques $Q_C$ de la source chaude et $Q_F$ de la source froide. Le rendement d'un moteur est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$-\frac{W}{Q_C}$}
+        \mauvaise{$-\frac{Q_C}{W}$}
+        \mauvaise{$\frac{W}{Q_F}$}
+        \mauvaise{$-\frac{Q_F}{Q_C}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN5.rendement}{
+  \begin{question}{efficaciteRefrigerateur}\bareme{1}
+    Le fluide reçoit, au cours d'un cycle, le travail $W$ et les transferts thermiques $Q_C$ de la source chaude et $Q_F$ de la source froide. L'efficacité d'un réfrigérateur est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{Q_F}{W}$}
+        \mauvaise{$-\frac{Q_C}{W}$}
+        \mauvaise{$\frac{W}{Q_F}$}
+        \mauvaise{$-\frac{Q_F}{Q_C}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN5.rendement}{
+  \begin{question}{efficacitePAC}\bareme{1}
+    Le fluide reçoit, au cours d'un cycle, le travail $W$ et les transferts thermiques $Q_C$ de la source chaude et $Q_F$ de la source froide. L'efficacité d'une pompe à chaleur est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$-\frac{Q_C}{W}$}
+        \mauvaise{$\frac{Q_F}{W}$}
+        \mauvaise{$-\frac{W}{Q_C}$}
+        \mauvaise{$-\frac{Q_C}{Q_F}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN5.rendement}{cyclic}
+
+% Variantes décalées par rapport à EN5.rendement : une copie qui reçoit les deux
+% groupes est interrogée sur deux machines différentes.
+\element{EN5.carnot}{
+  \begin{question}{carnotRefrigerateur}\bareme{1}
+    L'efficacité maximale d'un réfrigérateur ditherme est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{T_F}{T_C-T_F}$}
+        \mauvaise{$\frac{T_C}{T_C-T_F}$}
+        \mauvaise{$\frac{T_C-T_F}{T_F}$}
+        \mauvaise{$1-\frac{T_F}{T_C}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN5.carnot}{
+  \begin{question}{carnotPAC}\bareme{1}
+    L'efficacité maximale d'une pompe à chaleur ditherme est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$\frac{T_C}{T_C-T_F}$}
+        \mauvaise{$\frac{T_F}{T_C-T_F}$}
+        \mauvaise{$\frac{T_C-T_F}{T_C}$}
+        \mauvaise{$1+\frac{T_F}{T_C}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\element{EN5.carnot}{
+  \begin{question}{carnotMoteur}\bareme{1}
+    Le rendement maximal d'un moteur ditherme est
+    \begin{multicols}{4}
+      \begin{reponses}
+        \bonne{$1-\frac{T_F}{T_C}$}
+        \mauvaise{$1-\frac{T_C}{T_F}$}
+        \mauvaise{$\frac{T_F}{T_C}$}
+        \mauvaise{$\frac{T_C}{T_C-T_F}$}
+      \end{reponses}
+    \end{multicols}
+  \end{question}
+}
+\setgroupmode{EN5.carnot}{cyclic}
