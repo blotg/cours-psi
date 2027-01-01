@@ -8,7 +8,7 @@ Les sources du cours de physique-chimie de PSI de Guillaume Blot-Teyssedre : cou
 
 On y lit en ligne les cours, les entrainements et les exercices de chaque chapitre, les TP et les révisions de PCSI.
 
-Les coups de pouce, les réponses et les corrigés sont masqués : un bouton les affiche, au bout de cinq secondes pour un coup de pouce ou la réponse d'un entrainement, de quinze pour le corrigé d'un exercice et de trente pour celui d'un entrainement. Le sommaire de chaque chapitre propose aussi le poly en PDF et les flashcards à télécharger, en planche à imprimer et en paquet [Anki](https://apps.ankiweb.net/).
+Les coups de pouce, les réponses et les corrigés sont masqués : un bouton les affiche, tout de suite pour la réponse d'un entrainement, au bout de cinq secondes pour un coup de pouce, de quinze pour le corrigé d'un exercice et de trente pour celui d'un entrainement. Le sommaire de chaque chapitre propose aussi le poly en PDF et les flashcards à télécharger, en planche à imprimer et en paquet [Anki](https://apps.ankiweb.net/).
 
 ## Contenu
 

@@ -217,7 +217,7 @@
 }
 
 // La réponse seule d'un entrainement, avant son corrigé : de quoi vérifier son
-// résultat sans lire la solution.
+// résultat sans lire la solution. Elle s'affiche dès qu'on la demande.
 #let réponse(it) = html.elem("div", attrs: (class: "volets"), _volet("reponse", "Réponse", it.value))
 
 // Le corrigé vient après les coups de pouce et la réponse — `question()` émet

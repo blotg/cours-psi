@@ -12,6 +12,9 @@
 // en lancer une autre, sur toute la page : on ne déroule pas les coups de
 // pouce et le corrigé d'une traite, on cherche entre deux.
 //
+// Un volet sans délai (la réponse d'un entrainement) échappe à cette règle : il
+// s'ouvre dès l'appui, même pendant une attente, et n'en déclenche aucune.
+//
 // Les durées restent celles de site.css (`--délai` de chaque classe de volet,
 // `--attente-entre-volets` à la racine) : on ne les recopie pas ici.
 
@@ -36,6 +39,7 @@
 
     // Ce que dit chaque bouton encore fermé, selon l'état de la page.
     const étiquette = (v, maintenant) => {
+        if (v.durée === 0) return [false, "Afficher"];
         if (v === en_cours) {
             return [true, `Patience… ${secondes(v.fin - maintenant)}`];
         }
@@ -100,6 +104,7 @@
 
         bouton.addEventListener("click", () => {
             if (bouton.getAttribute("aria-disabled") === "true") return;
+            if (v.durée === 0) return découvre(v);
             en_cours = v;
             v.fin = performance.now() + v.durée;
             volet.classList.add("en-cours");

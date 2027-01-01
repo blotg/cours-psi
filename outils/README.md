@@ -368,10 +368,11 @@ offre dans une section « Animations » de son sommaire : ses pages de
 d'abord reconstruites si leurs sources ont bougé.
 
 Coups de pouce, réponses et corrigés y figurent, mais masqués : un bouton les
-affiche au bout de cinq secondes pour un coup de pouce ou la réponse d'un
-entrainement, de quinze pour le corrigé d'un exercice, de trente pour celui
-d'un entrainement. Après chacun, une pause de soixante secondes avant le
-suivant, sur toute la page. Tout se règle en tête de `site.css`
+affiche, tout de suite pour la réponse d'un entrainement, au bout de cinq
+secondes pour un coup de pouce, de quinze pour le corrigé d'un exercice, de
+trente pour celui d'un entrainement. Après chacun, une pause de soixante
+secondes avant le suivant, sur toute la page — sauf pour les réponses, qui ne
+l'attendent ni ne la déclenchent. Tout se règle en tête de `site.css`
 (`gabarits/volets.js` y lit les durées) ; sans JavaScript, le texte est
 flouté et il faut tenir le survol ou l'appui le temps du délai. C'est le hook `pre-push` qui reconstruit tout ça, et qui publie
 sur la branche `gh-pages` si on le lui demande (`git config hooks.site true`).
