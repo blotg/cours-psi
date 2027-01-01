@@ -28,11 +28,12 @@
        en tenant le survol quand JavaScript manque (cf. gabarits/volets.js). */
     --délai-pouce: 5s;
     --délai-corrigé: 15s;
-    /* Les entrainements : la réponse seule, puis le corrigé. */
-    --délai-réponse: 5s;
+    /* Les entrainements : la réponse seule, sans attendre, puis le corrigé. Un
+       délai nul met aussi le volet hors de la file d'attente (volets.js). */
+    --délai-réponse: 0s;
     --délai-corrigé-entrainement: 30s;
-    /* Après une révélation, combien de temps avant d'en lancer une autre
-       (avec JavaScript seulement : sans lui, le survol ne se compte pas). */
+    /* Après une révélation à délai, combien de temps avant d'en lancer une
+       autre (avec JavaScript seulement : sans lui, le survol ne se compte pas). */
     --attente-entre-volets: 60s;
 }
 
