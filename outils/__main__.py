@@ -212,6 +212,43 @@ def _notation(args) -> int:
     return _pour_chaque(args.tp, lambda chapitre: [("notation", fiche)], processus=args.processus)
 
 
+def _liste_des_élèves() -> Path | None:
+    """La liste que le hook pre-commit utilise aussi : `git config hooks.eleves`,
+    un chemin relatif à la racine du dépôt."""
+    import subprocess
+
+    from .chapitre import RACINE
+
+    appel = subprocess.run(
+        ["git", "-C", str(RACINE), "config", "hooks.eleves"], capture_output=True, text=True
+    )
+    return RACINE / appel.stdout.strip() if appel.stdout.strip() else None
+
+
+def _td(args) -> int:
+    from .td import ErreurGroupes, génère
+
+    élèves = args.élèves or _liste_des_élèves()
+    if élèves is None:
+        print("  td  liste des élèves inconnue : passer --élèves, ou régler `git config hooks.eleves`", file=sys.stderr)
+        return 2
+    try:
+        groupes, nombre, produits = génère(args.groupes, élèves)
+    except ErreurGroupes as e:
+        print(f"{args.groupes.name}, rien n'a été produit :", file=sys.stderr)
+        for ligne in str(e).splitlines():
+            print(f"  - {ligne}", file=sys.stderr)
+        return 1
+    print(f"{nombre} élèves, chacun dans un seul des {len(groupes)} groupes.\n")
+    for g in groupes:
+        alerte = "" if g.tâches else "  (aucune tâche : feuille de route vide)"
+        print(f"{g.lettre}  {g.type} : {', '.join(g.élèves)}{alerte}")
+    print()
+    for fichier in produits:
+        print(fichier)
+    return 0
+
+
 def _colles(args) -> int:
     from .chapitre import Chapitre
     from .programme_de_colle import génère
@@ -432,6 +469,16 @@ def main(argv: list[str] | None = None) -> int:
     )
     _option_processus(p)
     p.set_defaults(fonction=_notation)
+
+    p = sous.add_parser("td", help="groupes de TD : affiche à projeter et feuilles de route")
+    p.add_argument("groupes", type=Path, help="YAML des groupes, hors du dépôt")
+    p.add_argument(
+        "-e",
+        "--élèves",
+        type=Path,
+        help="CSV « Prénom, Nom, Groupe » (défaut : `git config hooks.eleves`)",
+    )
+    p.set_defaults(fonction=_td)
 
     p = sous.add_parser("colles", help="programme de colle de la semaine")
     p.add_argument("racine", type=Path, help="dossier où créer <AA.MM.JJ>/")

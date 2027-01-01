@@ -55,6 +55,7 @@ python3 -m outils questions-de-colle -r             # celles des révisions de P
 python3 -m outils tp "TP/1 - ..." péda/élèves.csv   # ou .../TP.typ ; --numéro : défaut, le 1 du dossier
 python3 -m outils tp -b "TP/1 - ..." péda/élèves.csv  # les binômes seuls, sans rien compiler
 python3 -m outils notation -e péda/élèves.csv "TP/1 - ..."  # fiche de notation - <titre court>.pdf
+python3 -m outils td "../<année>/TD/27-01-04/groupes TD.yml"  # affiche des groupes et feuilles de route
 python3 -m outils qcm questions.yaml dates/
 python3 -m outils site                              # site/ : le cours en HTML
 python3 -m outils notebooks "Cours/8 - Électrochimie"   # notebook - <exercice>.ipynb, un par exercice numérique
@@ -205,6 +206,44 @@ consignes en JSON — ils portent du content, `$f_0$`, un renvoi `@manip-…` �
 (`cours-en-annexe`) et lit sur place les métadonnées `<évaluation>`. Avec
 `--input inclus=1`, `TP()` ne met pas la page en place.
 
+`td` prépare une séance de TD en groupes, à partir d'un YAML qui range les
+élèves par type de travail :
+
+```yaml
+Anglais:                # pour le professeur seulement
+  élèves:
+    -                   # une sous-liste : un groupe
+      - Prénom
+      - Prénom
+    - Prénom            # à côté de sous-listes : un élève seul
+  tâches:
+    - Exercice 1
+    - Donner le verso des flashcards:   # une tâche détaillée
+        - Loi de Fick.
+```
+
+Sans aucune sous-liste, tous les élèves d'un type forment un seul groupe. Les
+tâches sont du markup typst : elles peuvent porter des formules.
+
+La commande vérifie d'abord que chaque élève de la liste est dans **un groupe et
+un seul** ; sinon elle énumère toutes les anomalies et ne produit rien. Deux
+élèves de même prénom se distinguent par les initiales de leur nom
+(« Prénom LM »), et celui qui porte un autre prénom que celui de la liste se
+déclare dans `prénoms d'usage.csv`, à côté d'elle (colonnes « Élève, Prénom
+d'usage », facultatif). Elle écrit ensuite, à côté du YAML :
+
+- `groupes - <séance>.pdf`, l'affiche 16:9 à projeter ;
+- `feuilles de route - <séance>.pdf`, une page A5 par groupe, deux par feuille
+  A4 paysage, à couper au milieu.
+
+Les élèves n'y voient qu'une **lettre** par groupe, tirée au sort ; la
+correspondance avec les types ne s'affiche que dans le terminal. La graine est
+le nom du dossier de la séance : relancer la commande redonne les mêmes lettres,
+tant que le nombre et l'ordre des groupes ne changent pas.
+
+YAML, liste et PDF portent des noms d'élèves : ils restent **hors du dépôt**, et
+la commande refuse un YAML qui s'y trouverait.
+
 ## Notebooks et Capytale
 
 Chaque exercice **numérique** (`numérique: true`) que le TD inclut donne un
@@ -299,6 +338,7 @@ détail, et la façon d'en écrire, dans [`animations/README.md`](../animations/
 | `anki.py` | écriture d'un paquet `.apkg` |
 | `programme_de_colle.py` | programme de colle hebdomadaire (en typst) |
 | `questions_de_colle.py` | liste de toutes les questions de colle de l'année |
+| `td.py` | groupes de TD : affiche à projeter et feuilles de route |
 | `tp.py` | sujets de TP personnalisés par binôme, mis en fascicule ; fiche de notation |
 | `qcm_cam.py` | questions au format QCMCam |
 | `site.py` | site statique du cours, en HTML |
