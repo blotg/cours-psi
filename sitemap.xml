@@ -2,11 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://blotg.github.io/cours-psi/analyse-vectorielle/animations/operateurs.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/analyse-vectorielle/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/analyse-vectorielle/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/analyse-vectorielle/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/chauffe-eau-electrique-instantane.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/detendeur-de-plongee.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/echangeur-thermique-a-contre-courant.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/fonctionnement-d-une-helice.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/bilans-macroscopiques/lance-incendie.html</loc></url>
@@ -20,6 +22,7 @@
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/appareil-francais-branche-en-coree.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/computing-rms-values.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/conversion-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/methode-des-trois-amperemetres.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/relevement-du-facteur-de-puissance.html</loc></url>
@@ -27,6 +30,7 @@
 <url><loc>https://blotg.github.io/cours-psi/conversion-1/transport-de-l-electricite-en-haute-tension.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-2/courant-magnetisant-et-saturation-d-un-transformateur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-2/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/conversion-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-2/etude-graphique-d-un-cycle-d-hysteresis.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-2/impedance-matching.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-2/</loc></url>
@@ -43,6 +47,7 @@
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/dc-motor-lifting-a-mass.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/determination-des-parametres-d-un-moteur-synchrone.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/diy-motor-isn-t-working-what-is-the-problem-with-it.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/conversion-3/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/etincelles-dans-un-moteur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/etude-d-un-moteur-synchrone.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-3/fonctionnement-reversible-d-un-moteur-electrique.html</loc></url>
@@ -54,6 +59,7 @@
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/animations/hacheur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/animations/onduleur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/conversion-4/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/hachage-a-stockage-inductif.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/hachage-sur-charge-inductive.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/conversion-4/hacheur-en-pont.html</loc></url>
@@ -68,6 +74,7 @@
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/accumulateur-au-plomb.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/corrosion-du-zinc.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electrochimie/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/etamage.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/etude-du-zinc.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electrochimie/</loc></url>
@@ -85,6 +92,7 @@
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/dipole-electrostatique-calcul-numerique.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/dipole-electrostatique.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/ecran-tactile-ou-est-la-seconde-armature.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-1/total-recall-memoires-programmees.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/animations/cartes-de-champ.html</loc></url>
@@ -92,11 +100,13 @@
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/bobine-torique.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/cable-coaxial.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/mesure-du-champ-magnetique-terrestre.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/orage.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-2/piege-a-neutrons.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-3/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electromagnetisme-3/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-3/entree-dans-un-irm.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-3/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-3/inductance-d-un-cable-coaxial.html</loc></url>
@@ -110,6 +120,7 @@
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/animations/cartes-de-champ.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/animations/ising.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/la-boussole.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/le-disque-dur.html</loc></url>
@@ -117,6 +128,7 @@
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/pertes-par-hysteresis-dans-une-tole-de-transformateur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electromagnetisme-4/pince-ampere-metrique.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-1/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-1/etude-de-fonctions-de-transfert.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-1/filtres-et-fonctions-de-transfert.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-1/</loc></url>
@@ -127,6 +139,7 @@
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/conception-d-un-amplificateur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/effet-de-la-vitesse-de-balayage-sur-un-signal-sinusoidal.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/l-omnipresence-des-amplificateurs.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-2/montage-amplificateur-inverseur.html</loc></url>
@@ -138,17 +151,21 @@
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/clignotant-de-voiture.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/effet-larsen.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-3/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/hartley-oscillator.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/oscillateur-a-decharge-de-condensateur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/oscillateur-a-filtre-rlc.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/oscillateur-a-resistance-negative.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-3/simulation-numerique-d-un-oscillateur-de-wien.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-4/entrainements.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-4/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/animations/modulation.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/demodulation-par-detection-d-enveloppe.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/demodulation-synchrone.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/e-t-telephone-maison.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/electronique-5/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/la-selection-des-stations-de-radio.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/electronique-5/modulation-d-amplitude.html</loc></url>
@@ -168,6 +185,7 @@
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/cavite-electromagnetique-a-une-dimension.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/corde-vibrante-conductrice.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/ondes-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/modele-d-une-clarinette.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-1/modes-propres-dans-une-cavite-spherique.html</loc></url>
@@ -175,6 +193,7 @@
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/corde-vibrante-soumise-a-des-frottements-visqueux.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/difference-de-vitesse-entre-la-fibre-optique-et-l-adsl.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/ondes-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/germination-des-lys.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-2/ondes-sonores-dans-un-fluide-visqueux.html</loc></url>
@@ -183,6 +202,7 @@
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/amortisseur-de-stockbridge.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/angle-de-brewster.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/ondes-3/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/l-echographie.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/ondes-3/reflexion-et-transmission-entre-deux-cables.html</loc></url>
@@ -227,11 +247,13 @@
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-1/combustion-de-l-acetylene.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-1/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-1/elaboration-d-un-ciment.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/thermochimie-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-1/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-1/temperature-de-flamme-du-sulfure-de-plomb.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/deplacement-d-equilibre.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/depot-de-nickel.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/thermochimie-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/lois-de-moderation.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/thermochimie-2/reactions-simultanees.html</loc></url>
@@ -264,6 +286,7 @@
 <url><loc>https://blotg.github.io/cours-psi/transport-1/choix-du-metal-d-une-ligne-haute-tension.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-1/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-1/effet-hall.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/transport-1/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-1/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-1/magneto-resistance.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-1/normes-electriques.html</loc></url>
@@ -274,6 +297,7 @@
 <url><loc>https://blotg.github.io/cours-psi/transport-2/animations/diffusion.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-2/conduction-thermique-dans-un-mur.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-2/cours.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/transport-2/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-2/fil-parcouru-par-un-courant-electrique.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-2/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-2/publicite-celio.html</loc></url>
@@ -283,6 +307,7 @@
 <url><loc>https://blotg.github.io/cours-psi/transport-3/animations/loi-de-fick.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-3/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-3/einstein-relation-and-the-equilibrium-of-an-isothermal-atmosphere.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/transport-3/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-3/flaque-d-eau.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-3/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-3/la-goutte-d-encre.html</loc></url>
@@ -295,6 +320,7 @@
 <url><loc>https://blotg.github.io/cours-psi/transport-4/conduite-plate.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-4/cours.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-4/distribution-d-eau-potable.html</loc></url>
+<url><loc>https://blotg.github.io/cours-psi/transport-4/entrainements.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-4/</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-4/lubrification.html</loc></url>
 <url><loc>https://blotg.github.io/cours-psi/transport-4/poteau-d-incendie.html</loc></url>
