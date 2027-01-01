@@ -23,7 +23,7 @@
 La composante radiale du champ électrique créé au point M par une boule de centre O, de rayon $R$, dotée d'une densité volumique de charge $rho_0$ uniforme, est donnée en fonction de la distance $r = "OM"$ par
 $ E_r (r < R) = (rho_0 r)/(3 epsilon_0) quad "et" quad E_r (r > R) = (rho_0 R^3)/(3 epsilon_0 r^2) $
 
-#question[
+#question(réponse: [ⓒ])[
     Laquelle de ces courbes décrit l'évolution de $E_r$ en fonction de $r$ ?
     #align(center, grid(
         columns: 4,

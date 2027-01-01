@@ -22,7 +22,7 @@ On considère une alimentation de pulsation $omega = #quan[1.0e4 rad/s]$ et de t
 // L'angle φ, de l'intensité vers la tension.
 #let phi-orienté(fin) = angle((0, 0), 0.38, 0deg, fin, $phi$, (0.53 * calc.cos(fin / 2), 0.53 * calc.sin(fin / 2)))
 
-#question[
+#question(réponse: [ⓑ])[
     Une résistance $R$ de #quan[10 Ω].
     #choix(
         fresnel({
@@ -56,7 +56,7 @@ On considère une alimentation de pulsation $omega = #quan[1.0e4 rad/s]$ et de t
     vecteur((0, 0), (u, sens * l * u), $va(U)$, ancre: if sens > 0 { "south-east" } else { "north-east" }, écart: 0.02, place: 60%)
     phi-orienté(sens * calc.atan(l))
 })
-#question[
+#question(réponse: [ⓓ])[
     Une résistance $R$ de #quan[10 Ω] en série avec une bobine $L$ d'inductance #quan[2.0 mH].
     #choix(RL(2, -1), RL(1, 1), RL(1, -1), RL(2, 1))
 ][
@@ -81,7 +81,7 @@ On considère une alimentation de pulsation $omega = #quan[1.0e4 rad/s]$ et de t
         phi-orienté(calc.atan(bout / u))
     }
 })
-#question[
+#question(réponse: [ⓐ])[
     Une résistance $R$ de #quan[10 Ω] en série avec une bobine $L$ d'inductance #quan[2.0 mH] et un condensateur $C$ de capacité #quan[10 uF].
     #choix(
         RLC(2, -1, (

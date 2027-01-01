@@ -22,7 +22,7 @@ $
     )
 $
 
-#question[
+#question(réponse: [$1 + r = t$ et $n_1 - r n_1 = t n_2$])[
     Les relations de continuité des champs entre les milieux 1 et 2 en $x = 0$ imposent $va(E_1) = va(E_2)$ et $va(B_1) = va(B_2)$. En déduire deux relations entre $r$, $t$, $n_1$ et $n_2$.
 ][
     Continuité du champ électrique : $va(E_i)(0, t) + va(E_r)(0, t) = va(E_t)(0, t)$, donc $E_0 cos(omega t) + r E_0 cos(omega t) = t E_0 cos(omega t)$ et $1 + r = t$.
@@ -30,7 +30,7 @@ $
     Continuité du champ magnétique : $va(B_i)(0, t) + va(B_r)(0, t) = va(B_t)(0, t)$, donc $(n_1 E_0)/c cos(omega t) - (n_1 r E_0)/c cos(omega t) = (n_2 t E_0)/c cos(omega t)$ \ et $n_1 - r n_1 = t n_2$.
 ]
 
-#question[
+#question(réponse: [$r = (n_1 - n_2)/(n_1 + n_2)$ et $t = (2 n_1)/(n_1 + n_2)$])[
     En déduire l'expression des coefficients $r$ et $t$.
 ][
     On remplace $t$ par $1 + r$ : $n_1 - r n_1 = n_2 + r n_2$, donc $n_1 - n_2 = r (n_1 + n_2)$ et $r = (n_1 - n_2)/(n_1 + n_2)$.

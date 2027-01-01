@@ -11,7 +11,7 @@ La dérivée particulaire d'un champ scalaire ou vectoriel $Psi$ s'exprime : $pa
 
 On s'intéresse au champ de vitesse suivant : $va(v)(x, y, z, t) = vec(2 x - 3 z, 0, 3 x - 2 z) K exp(-t/tau)$.
 
-#question[
+#question(réponse: [$va(a) = vec(gap: #0.5em, (3 z - 2 x)/tau - 5 x K exp(-t/tau), 0, (2 z - 3 x)/tau - 5 z K exp(-t/tau)) K exp(-t/tau)$])[
     Calculer le vecteur accélération $va(a) = partdv(va(v))$.
 ][
     On projette $va(a) = pdv(va(v), t) + (va(v) dot va(nabla)) va(v)$ sur la base cartésienne. Comme $v_y = 0$ :

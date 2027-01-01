@@ -14,13 +14,13 @@ $ underline(va(j))(z, t) = -i (epsilon_0 omega_p^2)/omega underline(va(E))(z, t)
 On suppose que
 $ underline(va(E))(z, t) = E_0 exp(i(omega t - k z)) ex quad "et" quad underline(va(B))(z, t) = (k E_0)/omega exp(i(omega t - k z)) ey $
 
-#question[
+#question(réponse: [Oui])[
     Le champ électrique vérifie-t-il l'équation de Maxwell-Gauss ?
 ][
     Oui : $div underline(va(E)) = pdv(underline(E)_x, x) = 0$ et $underline(rho) = 0$.
 ]
 
-#question[
+#question(réponse: [Oui])[
     Les champs électrique et magnétique vérifient-ils l'équation de Maxwell-Faraday ?
 ][
     // Cahier : « rot E = −kE₀ exp[…] e_y » et de même pour −∂B/∂t : il manque i.
@@ -28,7 +28,7 @@ $ underline(va(E))(z, t) = E_0 exp(i(omega t - k z)) ex quad "et" quad underline
     $ rot underline(va(E)) = pdv(underline(E)_x, z) ey = -i k E_0 exp(i(omega t - k z)) ey quad "et" quad -pdv(underline(va(B)), t) = -i omega (k E_0)/omega exp(i(omega t - k z)) ey $
 ]
 
-#question[
+#question(réponse: [Oui])[
     Les champs électrique et magnétique vérifient-ils l'équation de Maxwell-Ampère ?
 ][
     // Cahier : le terme μ₀j est oublié, et la vérification faite avec k = ω/c.
@@ -37,7 +37,7 @@ $ underline(va(E))(z, t) = E_0 exp(i(omega t - k z)) ex quad "et" quad underline
     Les deux sont égaux car $k^2 = (omega^2 - omega_p^2)/c^2$.
 ]
 
-#question[
+#question(réponse: [Oui])[
     Le champ magnétique vérifie-t-il l'équation de Maxwell-Thomson ?
 ][
     Oui : $div underline(va(B)) = pdv(underline(B)_y, y) = 0$.

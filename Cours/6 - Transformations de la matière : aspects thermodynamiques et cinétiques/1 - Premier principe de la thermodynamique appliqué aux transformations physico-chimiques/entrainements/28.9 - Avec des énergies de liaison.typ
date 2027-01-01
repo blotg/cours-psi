@@ -31,14 +31,14 @@ On s'intéresse à la formation d'éthanol liquide #ce("C2H5OH(l)") à partir de
 
 On donne aussi l'enthalpie standard de sublimation du carbone, $Delta_"sub" H^circ (ce("C")) = #quan[717 kJ/mol]$, et l'enthalpie standard de vaporisation de l'éthanol, $Delta_"vap" H^circ (ce("C2H5OH")) = #quan[42 kJ/mol]$.
 
-#question[
+#question(réponse: [ⓐ, ⓑ et ⓓ])[
     Parmi les corps simples suivants, identifier ceux impliqués dans la formation de l'éthanol.
     #choix[#ce("O2(g)")][#ce("H2(g)")][#ce("N2(g)")][#ce("C(s)")]
 ][
     Réponses ⓐ, ⓑ et ⓓ. L'éthanol est constitué de carbone, d'hydrogène et d'oxygène : sa réaction de formation fait intervenir les corps simples correspondants, dans leur état standard.
 ]
 
-#question[
+#question(réponse: [$2 thin ce("C(s)") + 3 thin ce("H2(g)") + 1/2 thin ce("O2(g)") -> ce("C2H5OH(l)")$])[
     En supposant une stœchiométrie de 1 pour l'éthanol, établir l'équation de la réaction de formation de l'éthanol à partir des corps simples identifiés à la question précédente.
 ][
     Une mole d'éthanol contient 2 moles d'atomes de carbone, 6 moles d'atomes d'hydrogène et 1 mole d'atomes d'oxygène :
@@ -64,12 +64,12 @@ On donne aussi l'enthalpie standard de sublimation du carbone, $Delta_"sub" H^ci
 #grid(
     columns: (0.7fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: auto)[
         Donner le schéma de Lewis de l'éthanol.
     ][
         #lewis
     ],
-    question[
+    question(réponse: auto)[
         Dénombrer le nombre de liaisons et remplir le tableau suivant.
         #tableau([Liaison], [Nombre de liaisons], ([C–C], [C–H], [C–O], [O–H]), (h(1.5em),) * 4)
     ][
@@ -77,7 +77,7 @@ On donne aussi l'enthalpie standard de sublimation du carbone, $Delta_"sub" H^ci
     ],
 )
 
-#question[
+#question(réponse: [$Delta_f H^circ (ce("C2H5OH(l)")) = #quan[-270 kJ/mol]$])[
     Exprimer et calculer, en #unit("kJ/mol"), l'enthalpie standard de formation de l'éthanol liquide.
 ][
     On sublime le carbone et on rompt les liaisons des réactifs, on forme les liaisons de l'éthanol gazeux, puis on le liquéfie :

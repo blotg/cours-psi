@@ -20,7 +20,7 @@
     dipôle-ApBp,
 )
 
-#question[
+#question(réponse: [$cos(phi_1) = #num("0.71")$])[
     Pour le dipôle AB, calculer le facteur de puissance $cos(phi_1)$ de l'association résistance et condensateur en parallèle dont on notera l'impédance équivalente $underline(Z)_(R C)$. _On prendra $R = #quan[10 Ω]$ et $C = #quan[10 uF]$._
 ][
     $underline(Z)_(R C) = R/(1 + j R C omega) = 10/(1 + j) thick unit("Ω") = 5 (1 - j) thick unit("Ω")$, donc $abs(underline(Z)_(R C)) = #quan[7.1 Ω]$ et $cos(phi_1) = Re(underline(Z)_(R C))/abs(underline(Z)_(R C)) = 1/sqrt(2) = #num("0.71")$.
@@ -39,7 +39,7 @@
     angle((0, 0), 1.6, 0deg, calc.atan2(x, y), $phi$, φ)
     angle((u, 0), rayon, 0deg, calc.atan2(dx, dy), $phi_1$, φ1)
 })
-#question[
+#question(réponse: [ⓑ])[
     En utilisant la loi des mailles et en calculant la valeur de la tension aux bornes de $underline(Z)_(R C)$, choisir le schéma de Fresnel qui représente correctement la situation. Le vecteur intensité $va(I)$ constitue la référence et $va(U)$ la tension aux bornes de AB.
     #choix(
         mailles(0.4, 0.4, φ: (1.76, 0.23), φ1: (2.35, -0.2), Z: (place: 60%, écart: 0.16)),
@@ -52,7 +52,7 @@
     Réponse ⓑ. $I = U/abs(underline(Z)_"AB") = #quan[100 V]/#quan[16 Ω] = #quan[6.3 A]$. On a donc $R I = #quan[63 V]$ et $abs(underline(Z)_(R C)) I = #quan[45 V]$. L'argument de $underline(Z)_(R C)$ est $phi_1 = #quan[-45 °]$ : cette seconde tension est en retard de #quan[45 °] sur $va(I)$.
 ]
 
-#question[
+#question(réponse: [$cos(phi_2) = #num("0.45")$])[
     Pour le dipôle $upright(A)' upright(B)'$, calculer le facteur de puissance $cos(phi_2)$ de l'association résistance et bobine en série. _On prendra $R = #quan[10 Ω]$ et $L = #quan[2.0 mH]$._
 ][
     $underline(Z)_(R L) = R + j L omega = 10 (1 + 2 j) thick unit("Ω")$, donc $abs(underline(Z)_(R L)) = #quan[22 Ω]$ et $cos(phi_2) = Re(underline(Z)_(R L))/abs(underline(Z)_(R L)) = 1/sqrt(5) = #num("0.45")$.
@@ -72,7 +72,7 @@
     angle((0, 0), 1.3, α, 0deg, $phi$, (1.5, s * 0.24))
     angle((u, 0), 0.4, s * calc.atan(2), 0deg, $phi_2$, (2.6, s * 0.22))
 })
-#question[
+#question(réponse: [ⓑ])[
     En utilisant la loi des nœuds, choisir le schéma de Fresnel qui représente correctement la situation. Le vecteur tension $va(U)$ constitue la référence et $va(I)$ l'intensité du courant circulant entre $upright(A)'$ et $upright(B)'$.
     #choix(nœuds(1), nœuds(-1))
 ][

@@ -17,15 +17,15 @@ $ Delta (f(x, y, z)) = pdv(f, x, 2) + pdv(f, y, 2) + pdv(f, z, 2) $
 #grid(
     columns: (1fr, 0.8fr, 1fr),
     column-gutter: 1em,
-    question[$Delta ((x^2 y)/a + b z + c^2)$][
+    question(réponse: [$Delta f = (2 y)/a$])[$Delta ((x^2 y)/a + b z + c^2)$][
         $pdv(f, x, 2) = (2 y)/a$, $pdv(f, y, 2) = 0$ et $pdv(f, z, 2) = 0$ :
         $ Delta f = (2 y)/a $
     ],
-    question[$Delta (y^2 - 5 a z)$][
+    question(réponse: [$Delta f = 2$])[$Delta (y^2 - 5 a z)$][
         $pdv(f, x, 2) = 0$, $pdv(f, y, 2) = 2$ et $pdv(f, z, 2) = 0$ :
         $ Delta f = 2 $
     ],
-    question[$Delta (b^2 ln(z/a) + 3 x^2)$][
+    question(réponse: [$Delta f = 6 - b^2/z^2$])[$Delta (b^2 ln(z/a) + 3 x^2)$][
         $pdv(f, x, 2) = 6$, $pdv(f, y, 2) = 0$ et $pdv(f, z, 2) = -b^2/z^2$ :
         $ Delta f = 6 - b^2/z^2 $
     ],

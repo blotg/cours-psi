@@ -20,7 +20,7 @@ La loi de Hess permet d'exprimer une enthalpie standard de réaction $Delta_r H^
 
 Exprimer puis calculer l'enthalpie standard de réaction $Delta_r H^circ$ (en #unit("kJ/mol")) en fonction des enthalpies standard de formation des composés impliqués dans chacune des réactions suivantes, réalisées à une température de #quan[298 K] et à la pression standard $P^circ = #quan[1 bar]$.
 
-#question[
+#question(réponse: [$Delta_r H^circ = #quan[-250 kJ/mol]$])[
     Synthèse de l'eau sous forme gazeuse : $ce("H2(g)") + 1/2 thin ce("O2(g)") = ce("H2O(g)")$.
 ][
     $
@@ -29,7 +29,7 @@ Exprimer puis calculer l'enthalpie standard de réaction $Delta_r H^circ$ (en #u
     $
 ]
 
-#question[
+#question(réponse: [$Delta_r H^circ = #quan[-130 kJ/mol]$])[
     Synthèse du méthane : $ce("CH3OH(l)") + ce("H2(g)") = ce("CH4(g)") + ce("H2O(l)")$.
 ][
     $
@@ -38,7 +38,7 @@ Exprimer puis calculer l'enthalpie standard de réaction $Delta_r H^circ$ (en #u
     $
 ]
 
-#question[
+#question(réponse: [$Delta_r H^circ = #quan[-915 kJ/mol]$])[
     Combustion de l'acide éthanoïque : $ce("CH3COOH(l)") + 2 thin ce("O2(g)") = 2 thin ce("CO2(g)") + 2 thin ce("H2O(l)")$.
 ][
     $

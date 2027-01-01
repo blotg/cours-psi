@@ -52,7 +52,7 @@ L'enthalpie standard de formation de l'ammoniac liquide est notée $Delta_f H^ci
 
 L'énergie de liaison, notée $cal(E)("A–B")$, est définie comme étant l'énergie à fournir pour rompre la liaison A–B en phase gazeuse de manière homolytique, c'est-à-dire de telle sorte que les deux électrons de la liaison covalente se partagent entre A et B.
 
-#question[
+#question(réponse: [ⓐ, ⓒ et ⓓ])[
     Indiquer les réponses exactes.
     #choix(colonnes: 1)[L'énergie de liaison $cal(E)("H–H")$ est l'énergie à fournir pour rompre une liaison simple H–H.][Pour former une mole de #ce("N2(g)") à partir de deux moles de #ce("N(g)"), il faut fournir une énergie égale à $2 times cal(E)("N≡N")$.][Pour former une mole de #ce("NH3(g)"), il faut disposer d'une mole de #ce("N(g)") et de trois moles de #ce("H(g)").][#sur-deux-lignes[La formation d'une mole de #ce("NH3(g)") à partir d'une mole de #ce("N(g)") et de trois moles de #ce("H(g)") libère une énergie égale à $3 times cal(E)("N–H")$.]]
 ][
@@ -62,7 +62,7 @@ L'énergie de liaison, notée $cal(E)("A–B")$, est définie comme étant l'én
 #grid(
     columns: (1fr, auto),
     column-gutter: 1em,
-    question[
+    question(réponse: [ⓓ])[
         Indiquer les expressions des énergies associées aux étapes (1) et (2) du cycle ci-contre.
         #choix(colonnes: 1)[$(1) = Delta_f H^circ (ce("NH3(l)"))$ et $(2) = -Delta_"vap" H^circ (ce("NH3(l)"))$][$(1) = 2 Delta_f H^circ (ce("NH3(l)"))$ et $(2) = 2 Delta_"vap" H^circ (ce("NH3(l)"))$][$(1) = Delta_f H^circ (ce("NH3(l)"))$ et $(2) = Delta_"vap" H^circ (ce("NH3(l)"))$][$(1) = 2 Delta_f H^circ (ce("NH3(l)"))$ et $(2) = -2 Delta_"vap" H^circ (ce("NH3(l)"))$]
     ][
@@ -71,7 +71,7 @@ L'énergie de liaison, notée $cal(E)("A–B")$, est définie comme étant l'én
     cycle,
 )
 
-#question[
+#question(réponse: [$Delta_f H^circ (ce("NH3(l)")) = #quan[-65 kJ/mol]$])[
     Calculer $Delta_f H^circ (ce("NH3(l)"))$ à #quan[298 K], en #unit("kJ/mol").
 ][
     L'enthalpie est une fonction d'état : l'étape (1) a la même variation d'enthalpie que le chemin qui passe par les atomes.

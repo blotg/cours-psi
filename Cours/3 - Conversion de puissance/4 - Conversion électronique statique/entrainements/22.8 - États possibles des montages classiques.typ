@@ -24,7 +24,7 @@ Les dipôles de type source de tension ne peuvent pas être placés en parallèl
 Parmi les états suivants, lequel est autorisé ?
 
 #set par(justify: false)
-#let cas(schéma, états, corrigé) = question[
+#let cas(schéma, états, réponse, corrigé) = question(réponse: réponse)[
     #box(width: 100% - 1.6em, baseline: 100% - 1em, grid(
         columns: (auto, 1fr),
         column-gutter: 0.4em,
@@ -38,13 +38,13 @@ Parmi les états suivants, lequel est autorisé ?
     cas(
         stockage-inductif(décor: false),
         ([$K_1$ et $K_2$ ouverts], [$K_1$ et $K_2$ fermés], [$K_1$ ouvert et $K_2$ fermé]),
-    )[
+    )[ⓒ][
         Réponse ⓒ. $K_1$ et $K_2$ ouverts, la bobine, considérée comme une source de courant, serait en circuit ouvert. $K_1$ et $K_2$ fermés, les sources de tension seraient en parallèle. L'état $K_1$ fermé et $K_2$ ouvert est lui aussi autorisé, mais ne figure pas dans les propositions.
     ],
     cas(
         hacheur-série,
         ([$K_1$ et $K_2$ ouverts], [$K_1$ et $K_2$ fermés], [$K_1$ fermé et $K_2$ ouvert]),
-    )[
+    )[ⓒ][
         Réponse ⓒ. $K_1$ et $K_2$ ouverts, la source de courant serait en circuit ouvert. $K_1$ et $K_2$ fermés, la source de tension serait court-circuitée. L'état $K_1$ ouvert et $K_2$ fermé est lui aussi autorisé, mais ne figure pas dans les propositions.
     ],
 )

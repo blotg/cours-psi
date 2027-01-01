@@ -15,18 +15,18 @@ On considère l'écoulement uniforme suivant : $va(v)(x, y, z, t) = v_0 ey$.
     columns: (1fr, 1fr),
     column-gutter: 1em,
     row-gutter: 0.75em,
-    question[Calculer la divergence de cet écoulement.][
+    question(réponse: [$div va(v) = 0$])[Calculer la divergence de cet écoulement.][
         // Cahier : « div(v₀ e_z) », alors que l'écoulement est selon e_y.
         $div va(v) = pdv(v_0, y) = 0$, car $v_0$ est uniforme.
     ],
-    question[Est-ce que l'écoulement est incompressible ?][
+    question(réponse: [Oui])[Est-ce que l'écoulement est incompressible ?][
         Oui, car $div va(v) = 0$ en tout point.
     ],
 
-    question[Un écoulement caractérisé par son champ de vitesse #box($va(v) = k x ex + k y ey$) ($k != 0$ constante) est-il incompressible ?][
+    question(réponse: [Non])[Un écoulement caractérisé par son champ de vitesse #box($va(v) = k x ex + k y ey$) ($k != 0$ constante) est-il incompressible ?][
         Non : $div va(v) = pdv((k x), x) + pdv((k y), y) = 2 k != 0$. L'écoulement est compressible.
     ],
-    question[Un écoulement caractérisé par son champ de vitesse de la forme $va(v) = k z ex$ (dit écoulement de Couette plan) est-il incompressible ?][
+    question(réponse: [Oui])[Un écoulement caractérisé par son champ de vitesse de la forme $va(v) = k z ex$ (dit écoulement de Couette plan) est-il incompressible ?][
         Oui : $div va(v) = pdv((k z), x) = 0$.
     ],
 )

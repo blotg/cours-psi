@@ -1,9 +1,10 @@
 """Site statique du cours, produit par `typst compile --format html`.
 
-Une page par document : l'accueil, un sommaire et un cours par chapitre, une
-page par exercice, une page par TP. Rien n'est réécrit en HTML à la main — les
-pages de contenu sont les sources typst du cours compilées vers une autre
-cible, les pages de liens viennent du gabarit `gabarits/site-liens.typ`.
+Une page par document : l'accueil, un sommaire, un cours et une page
+d'entrainements par chapitre, une page par exercice, une page par TP. Rien
+n'est réécrit en HTML à la main — les pages de contenu sont les sources typst
+du cours compilées vers une autre cible, les pages de liens viennent du gabarit
+`gabarits/site-liens.typ`.
 
 Le seul post-traitement est l'insertion, dans le `<head>` que typst produit, du
 lien vers la feuille de style et le script des volets, de l'adresse canonique
@@ -345,6 +346,7 @@ class Site:
         fil,
         profondeur: int,
         corrigés: bool = True,
+        entrainements: bool = False,
     ) -> Path:
         """Une page qui compile un document du cours (cours, exercice, TP).
 
@@ -358,6 +360,7 @@ class Site:
             f"    titre: {_chaine(titre)},\n"
             f"    fil: {_fil(fil)},\n"
             f"    corrigés: {'true' if corrigés else 'false'},\n"
+            f"    entrainements: {'true' if entrainements else 'false'},\n"
             f")\n"
             f"#include {_chaine(inclus)}\n"
         )
@@ -576,7 +579,7 @@ class Site:
         # Un thème par section, dans l'ordre des dossiers — qui est celui du
         # programme. `dict` conserve l'ordre d'insertion.
         thèmes: dict[str, list[dict]] = {}
-        for chapitre in chapitres(RACINE / "Cours"):
+        for chapitre in chapitres(RACINE / "Cours", "entrainements.typ"):
             thème, numéro, titre = self.rangement(chapitre)
             thèmes.setdefault(thème, []).append({
                 "texte": titre,
@@ -665,7 +668,8 @@ class Site:
                 "présentation": (
                     "Le cours de physique-chimie de la classe préparatoire PSI du lycée "
                     "Brizeux, à Quimper. Chaque chapitre se lit en ligne, avec ses "
-                    "exercices, leurs coups de pouce et leurs corrigés ; on y trouve "
+                    "entrainements corrigés, ses exercices, leurs coups de pouce et "
+                    "leurs corrigés ; on y trouve "
                     "aussi le poly en PDF et les flashcards, à imprimer ou à importer "
                     "dans Anki. S'y ajoutent les sujets de TP et les révisions de PCSI."
                 ),
@@ -706,6 +710,9 @@ class Site:
         base = fil_du_chapitre(chapitre)
         tâches: list = []
         documents, exercices = [], []
+        # Électronique 4 n'a que des entrainements : rien à télécharger, et pas
+        # de document manquant à signaler.
+        avec_poly = (chapitre.chemin / "poly.typ").is_file()
 
         # Le cours d'un chapitre de révision n'imprime que ses titres de
         # sections — flashcards et questions de colle ne s'affichent pas : il
@@ -721,7 +728,25 @@ class Site:
             ))
             documents.append({"texte": "Cours", "url": "cours.html", "détail": "à lire en ligne"})
 
-        for type_de_document, extension, intitulé, mention in TÉLÉCHARGEMENTS:
+        # Tous les entrainements d'un chapitre sur une seule page : ils sont
+        # courts, et `entrainements.typ` donne en tête les notations communes.
+        if (chapitre.chemin / "entrainements.typ").is_file():
+            tâches.append(partial(
+                self.page_contenu,
+                f"{dossier}/entrainements.html",
+                chapitre.chemin / "entrainements.typ",
+                f"{titre} — entrainements",
+                base + [("Entrainements", None)],
+                profondeur=profondeur,
+                entrainements=True,
+            ))
+            documents.append({
+                "texte": "Entrainements",
+                "url": "entrainements.html",
+                "détail": "réponses et corrigés",
+            })
+
+        for type_de_document, extension, intitulé, mention in TÉLÉCHARGEMENTS if avec_poly else ():
             source = chapitre.fichier(type_de_document, extension)
             nom = self.fichier_joint(source, dossier)
             if nom:
@@ -760,9 +785,14 @@ class Site:
                 "fil": [list(entrée) for entrée in base[:-1]] + [[titre, None]],
                 "sections": [{"titre": "", "liens": documents}]
                 + ([{"titre": "Animations", "liens": liens_animations}] if liens_animations else [])
-                # Une révision n'a pas de TD : « Exercices — rien pour
-                # l'instant » laisserait croire qu'il en viendra.
-                + ([] if chapitre.révision else [{"titre": "Exercices", "liens": exercices}]),
+                # Une révision n'a pas de TD, ni un chapitre sans poly :
+                # « Exercices — rien pour l'instant » laisserait croire qu'il
+                # en viendra.
+                + (
+                    [{"titre": "Exercices", "liens": exercices}]
+                    if avec_poly and not chapitre.révision
+                    else []
+                ),
             },
             profondeur=profondeur,
         ))

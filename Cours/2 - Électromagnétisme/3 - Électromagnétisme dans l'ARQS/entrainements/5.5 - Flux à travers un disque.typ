@@ -42,10 +42,10 @@
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[$R < a$][
+            question(réponse: [$Phi = B_"m" cos(omega t) times pi R^2$])[$R < a$][
                 Le champ est uniforme sur tout le disque : $Phi = B_"m" cos(omega t) times pi R^2$.
             ],
-            question[$R > a$][
+            question(réponse: [$Phi = B_"m" cos(omega t) times pi a^2$])[$R > a$][
                 Le champ est nul pour $r > a$ : $Phi = B_"m" cos(omega t) times pi a^2$.
             ],
         )
@@ -55,7 +55,7 @@
 
 On considère maintenant un champ magnétique $va(B') = B_0 (1 - r/a) ez$ si $r < a$ et $va(B') = va(0)$ si $r > a$. On désire exprimer son flux $Phi'$ aussi à travers le disque de rayon $R$ d'axe $z$ et de vecteur normal $ez$.
 
-#question[
+#question(réponse: auto)[
     Quelle sera l'expression de l'élément de surface $dd(S)$ du disque à considérer pour calculer le flux de $va(B')$ ?
 ][
     $dd(S) = r dd(theta) dd(r)$
@@ -65,14 +65,14 @@ Déterminer $Phi'$ si :
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[$R < a$][
+    question(réponse: [$Phi' = 2 pi B_0 (R^2/2 - R^3/(3 a))$])[$R < a$][
         $
             Phi' & = integral_(r=0)^R integral_(theta=0)^(2 pi) B_0 (1 - r/a) r dd(theta) dd(r) \
                  & = 2 pi B_0 integral_0^R (r - r^2/a) dd(r) \
                  & = 2 pi B_0 (R^2/2 - R^3/(3 a))
         $
     ],
-    question[$R > a$][
+    question(réponse: [$Phi' = (pi a^2 B_0)/3$])[$R > a$][
         On s'arrête à $r = a$, puisque le champ est nul au-delà :
         $
             Phi' & = 2 pi B_0 integral_0^a (r - r^2/a) dd(r) \

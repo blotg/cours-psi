@@ -21,7 +21,7 @@
     [
         Soit une feuille d'aluminium de format A4 à laquelle #num("1000") électrons ont été arrachés. La feuille porte alors la charge électrique $Q$.
 
-        #question[
+        #question(réponse: [$Q = +#num("1000") e$])[
             Exprimer la charge $Q$ en fonction de la charge électrique élémentaire $e$.
         ][
             Chaque électron arraché emporte la charge $-e$, donc la feuille se charge positivement : #box[$Q = +#num("1000") e$.]
@@ -30,13 +30,13 @@
     feuille,
 )
 
-#question[
+#question(réponse: [$S = L ell$])[
     Exprimer la surface $S$ de la feuille en fonction des longueurs $L$ et $ell$.
 ][
     La feuille est un rectangle : $S = L ell$.
 ]
 
-#question[
+#question(réponse: [$sigma = #qty(N * e / (L * l), "C/m^2", chiffres: 3)$])[
     En déduire la valeur de la charge surfacique moyenne $sigma = Q slash S$ portée par la feuille.
 ][
     $ sigma = (#num("1000") e)/(L ell) = (#num("1000") times #quan[1.60e-19 C])/(#quan[0.297 m] times #quan[0.210 m]) = #qty(N * e / (L * l), "C/m^2", chiffres: 3) $

@@ -82,16 +82,16 @@ Pour chaque cas, exprimer l'intensité $I_"enl"$ des courants enlacés par le co
     row-gutter: 0.6em,
     align: (x, y) => if y == 0 { center + horizon } else { left },
     schéma-a, schéma-b, schéma-c, schéma-d,
-    question[][
+    question(réponse: [$I_"enl" = I$])[][
         Vu de dessus, le contour tourne dans le sens direct : sa normale est vers le haut, comme le courant. $I_"enl" = I$.
     ],
-    question[][
+    question(réponse: [$I_"enl" = 0$])[][
         Le contour n'enlace pas le fil : $I_"enl" = 0$, quels que soient l'orientation du contour et le sens de $I$.
     ],
-    question[][
+    question(réponse: [$I_"enl" = -I$])[][
         La normale au contour est vers l'avant et le courant va vers l'arrière : $I_"enl" = -I$.
     ],
-    question[][
+    question(réponse: [$I_"enl" = 4 I$])[][
         Le fil traverse quatre fois le disque délimité par le contour, dans le sens de la normale : $I_"enl" = 4 I$.
     ],
 )

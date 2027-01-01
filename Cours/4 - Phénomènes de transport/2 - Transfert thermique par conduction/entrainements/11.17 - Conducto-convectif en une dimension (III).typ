@@ -53,7 +53,7 @@
     content((e + l - 0.5, T2 + 0.35), $T_2$)
 })
 
-#question[
+#question(réponse: [ⓑ])[
     Le profil de température est de la forme :
     #align(center, grid(
         columns: 4,
@@ -69,13 +69,13 @@
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    grid.cell(breakable: false, question[Quelle est l'expression de $T(0)$ ?][
+    grid.cell(breakable: false, question(réponse: [$T(0) = ((R_"th" h_1 S + h_1/h_2) T_1 + T_2)/(1 + h_1/h_2 + R_"th" h_1 S)$])[Quelle est l'expression de $T(0)$ ?][
         Le flux est le même aux deux interfaces : $h_1 S (T_1 - T(0)) = h_2 S (T(L) - T_2)$, donc $T(L) = T_2 + h_1/h_2 (T_1 - T(0))$. On injecte dans la deuxième équation, avec $phi = h_1 S (T_1 - T(0))$ :
         $ T(0) - T_2 - h_1/h_2 (T_1 - T(0)) = R_"th" h_1 S (T_1 - T(0)) $
         On isole $T(0)$ :
         $ T(0) = ((R_"th" h_1 S + h_1/h_2) T_1 + T_2)/(1 + h_1/h_2 + R_"th" h_1 S) $
     ]),
-    grid.cell(breakable: false, question[Quelle est l'expression de $T(L)$ ?][
+    grid.cell(breakable: false, question(réponse: [$T(L) = (T_1 + (R_"th" h_2 S + h_2/h_1) T_2)/(1 + h_2/h_1 + R_"th" h_2 S)$])[Quelle est l'expression de $T(L)$ ?][
         De même, $T(0) = T_1 - h_2/h_1 (T(L) - T_2)$. On injecte dans la deuxième équation, avec $phi = h_2 S (T(L) - T_2)$ :
         $ T_1 - h_2/h_1 (T(L) - T_2) - T(L) = R_"th" h_2 S (T(L) - T_2) $
         On isole $T(L)$ :

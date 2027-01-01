@@ -34,14 +34,14 @@
     [
         À l'aide d'un montage à trois électrodes, on mesure la courbe ci-contre dans une solution de $"pH" = 4$ dans laquelle la seule espèce électroactive est l'eau. On rappelle les couples de l'eau : #cpl("H2O", "H2") (potentiel standard #quan[0 V]) et #cpl("O2", "H2O") (potentiel standard #quan[1.23 V]).
 
-        #question[Quel couple de l'eau est responsable de la courbe observée ?][
+        #question(réponse: [#cpl("O2", "H2O")])[Quel couple de l'eau est responsable de la courbe observée ?][
             Le courant est positif : c'est une oxydation. Le couple est donc celui dont l'eau est le réducteur, #cpl("O2", "H2O").
         ]
     ],
     courbe,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     En déduire les espèces X et Y à faire apparaitre sur la courbe.
     #choix[$ce("H2O") --> ce("O2")$][$ce("O2") --> ce("H2O")$][$ce("H2") --> ce("H2O")$][$ce("H2O") --> ce("H2")$]
 ][
@@ -49,7 +49,7 @@
 ]
 
 #let (H2, O2, H, eau) = ($p_ce("H2")$, $p_ce("O2")$, $ce("[H+]")$, $ce("[H2O]")$)
-#question[
+#question(réponse: [ⓔ])[
     Exprimer le potentiel de Nernst du couple.
     #choix(colonnes: 3)[#haute($display(E^circ + #num("0.06")/4 log[#H2/p^circ (#eau/c^circ)^2])$)][#haute($display(E^circ + #num("0.06")/4 log[p^circ/#H2 #H/c^circ])$)][#haute($display(E^circ + #num("0.06")/2 log[p^circ/#H2 (#H/c^circ)^2])$)][#haute($display(E^circ + #num("0.06")/4 log[#O2/p^circ (#H/c^circ)^4 (c^circ/#eau)^2])$)][#haute($display(E^circ + #num("0.06")/4 log[#O2/p^circ (#H/c^circ)^4])$)][#haute($display(E^circ + #num("0.06")/2 log[p^circ/#O2 (#H/c^circ)^2])$)]
 ][
@@ -57,13 +57,13 @@
     Réponse ⓔ. La demi-équation du couple est #ce("O2 + 4 H+ + 4 e^- = 2 H2O"). L'activité de l'eau, le solvant, vaut 1.
 ]
 
-#question[
+#question(réponse: [$E = #quan[0.99 V]$])[
     Le calculer numériquement pour une pression partielle de #quan[1 bar].
 ][
     $E = E^circ - #num("0.06") "pH" = #num("1.23") - #num("0.06") times 4 = #quan[0.99 V]$
 ]
 
-#question[
+#question(réponse: [$eta_a = #quan[0.36 V]$])[
     En déduire le surpotentiel anodique à vide $eta_a$, défini à partir du point où la courbe décroche de l'axe des abscisses.
 ][
     La courbe décroche de l'axe vers #quan[1.35 V], donc $eta_a = #num("1.35") - #num("0.99") = #quan[0.36 V]$.

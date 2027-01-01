@@ -60,25 +60,25 @@
         $ r = (E_r (x = 0))/(E_i (x = 0)) = (n_1 - n_2)/(n_1 + n_2) quad "et" quad t = (E_t (x = 0))/(E_i (x = 0)) = (2 n_1)/(n_1 + n_2) $
         et en puissance $(R, T)$ : $R = |r|^2$ et $T = |t|^2 n_2/n_1$.
 
-        #question[
+        #question(réponse: [$lambda_1 = #quan[2 m]$ et $lambda_2 = #quan[4 m]$])[
             Donner la longueur d'onde dans chaque domaine.
         ][
             On lit $lambda_1 = #quan[2 m]$ dans le vide et $lambda_2 = #quan[4 m]$ dans le plasma.
         ]
 
-        #question[
+        #question(réponse: [$r = 1/3$ et $t = 4/3$])[
             À l'aide du graphique, évaluer $r$ et $t$.
         ][
             On lit les champs en $x = 0$ : $r = E_r/E_i = 1/3$ et $t = E_t/E_i = 4/3$.
         ]
 
-        #question[
+        #question(réponse: [$n_2 = 1/2$])[
             En déduire l'indice $n_2$ du plasma.
         ][
             $r = (1 - n_2)/(1 + n_2) = 1/3$, donc $3 - 3 n_2 = 1 + n_2$ et $n_2 = 1/2$. On retrouve cette valeur avec $t = 2/(1 + n_2) = 4/3$, ou avec les longueurs d'onde : $n_2/n_1 = lambda_1/lambda_2 = 1/2$.
         ]
 
-        #question[
+        #question(réponse: [$R = 1/9$ et $T = 8/9$])[
             Calculer les coefficients $R$ et $T$.
         ][
             $R = |r|^2 = 1/9$ et $T = |t|^2 n_2/n_1 = 16/9 times 1/2 = 8/9$. On vérifie que $R + T = 1$.

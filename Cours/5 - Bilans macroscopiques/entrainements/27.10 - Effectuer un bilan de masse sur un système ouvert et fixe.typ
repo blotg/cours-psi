@@ -24,13 +24,13 @@
     [
         Soit (S) une surface de contrôle, délimitant un système ouvert et fixe de masse $m$. Un fluide s'écoule à travers, depuis la canalisation d'entrée (1) jusqu'à la canalisation de sortie (2).
 
-        #question[
+        #question(réponse: auto)[
             Exprimer la masse de fluide $dd(m_1)$ qui entre dans (S) pendant la durée élémentaire $dd(t)$, à l'aide du débit massique entrant $D_(m 1)$.
         ][
             $dd(m_1) = D_(m 1) dd(t)$
         ]
 
-        #question[
+        #question(réponse: auto)[
             Exprimer la masse de fluide $dd(m_2)$ qui sort de (S) pendant la durée élémentaire $dd(t)$, à l'aide du débit massique sortant $D_(m 2)$.
         ][
             $dd(m_2) = D_(m 2) dd(t)$
@@ -39,13 +39,13 @@
     système-ouvert,
 )
 
-#question[
+#question(réponse: [$dd(m) = dd(m_1) - dd(m_2)$])[
     Exprimer la variation de masse $dd(m)$ de (S) en fonction de $dd(m_1)$ et $dd(m_2)$.
 ][
     La masse entrante est comptée positivement, la masse sortante négativement : $dd(m) = dd(m_1) - dd(m_2)$.
 ]
 
-#question[
+#question(réponse: [$D_(m 1) = D_(m 2)$])[
     En régime stationnaire, on a $dd(m) = 0$. En déduire la relation entre $D_(m 1)$ et $D_(m 2)$.
 ][
     $dd(m_1) = dd(m_2)$, donc $D_(m 1) = D_(m 2)$.

@@ -43,12 +43,12 @@ Le flux $phi.alt = integral.double va(E) dot va(dd(S))$ du champ électrique $va
 #grid(
     columns: (2fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [ⓐ et ⓕ])[
         Quels sont les cas pour lesquels $phi.alt > 0$ ?
     ][
         Les cas ⓐ et ⓕ. D'après la règle de la main droite, $va(dd(S))$ est dirigé vers le haut si l'avant du contour est parcouru vers la droite (ⓐ, ⓒ et ⓔ), vers le bas s'il est parcouru vers la gauche (ⓑ, ⓓ et ⓕ). Le flux est positif quand $va(E)$ traverse la surface dans le sens de $va(dd(S))$ : vers le haut dans le cas ⓐ, vers le bas dans le cas ⓕ.
     ],
-    question[
+    question(réponse: [$phi.alt = 0$])[
         Que vaut $phi.alt$ dans le cas ⓔ ?
     ][
         $phi.alt = 0$ : le champ est parallèle à la surface, donc orthogonal à $va(dd(S))$.

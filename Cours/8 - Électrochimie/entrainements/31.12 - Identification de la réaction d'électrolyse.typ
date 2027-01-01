@@ -9,7 +9,7 @@
 
 On reprend l'électrolyse de l'entrainement 31.11. La tension imposée par le générateur augmente progressivement jusqu'à observation d'une réaction.
 
-#question[
+#question(réponse: [ⓑ])[
     Qu'observe-t-on à l'anode ?
     #choix(colonnes: 2)[Du dihydrogène gazeux se dégage.][Du dioxygène gazeux se dégage.][Un métal se dépose.][Un métal se dissout.]
 ][
@@ -17,7 +17,7 @@ On reprend l'électrolyse de l'entrainement 31.11. La tension imposée par le g�
 ]
 
 // Cahier : « un dépôt d'étain » (voir le 31.11).
-#question[
+#question(réponse: [ⓓ])[
     Qu'observe-t-on à la cathode ?
     #choix(colonnes: 2)[Du dihydrogène gazeux se dégage.][Un dépôt de plomb apparait.][Un dépôt de cuivre apparait.][Un dépôt d'argent apparait.]
 ][
@@ -25,13 +25,13 @@ On reprend l'électrolyse de l'entrainement 31.11. La tension imposée par le g�
     #align(center, courbes-électrolyse(tensions: true))
 ]
 
-#question[
+#question(réponse: auto)[
     En déduire l'équation de la réaction observée.
 ][
     $4 thin ce("Ag+(aq)") + 2 thin ce("H2O(l)") --> 4 thin ce("Ag(s)") + ce("O2(g)") + 4 thin ce("H+(aq)")$
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     À partir de quelle valeur de tension commence-t-on à observer cette réaction ?
     #choix[#quan[0.45 V]][#quan[1.15 V]][#quan[1.25 V]][#quan[2.25 V]]
 ][

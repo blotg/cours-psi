@@ -42,16 +42,16 @@
         - Échelle verticale : pour $e(t)$, 1 carreau $<->$ #quan[5 V] ; pour $s(t)$, 1 carreau $<->$ #quan[15 V].
         - Échelle horizontale : 1 carreau $<->$ #quan[10 us].
 
-        #question[Quelle est la valeur de la tension de saturation de l'ALI ?][
+        #question(réponse: [$V_"sat" = #quan[15 V]$])[Quelle est la valeur de la tension de saturation de l'ALI ?][
             La tension $s$ (en pointillés) a une amplitude de 1 carreau, donc $V_"sat" = #quan[15 V]$.
         ]
 
         // Cahier : la table des réponses donne 2 V, le corrigé 1,7 V.
-        #question[Pour quelle valeur de la tension d'entrée l'état de saturation bascule-t-il ?][
+        #question(réponse: [$V_"lim" = #qty(5 / 3, "V", chiffres: 2)$])[Pour quelle valeur de la tension d'entrée l'état de saturation bascule-t-il ?][
             Quand $s$ bascule, $abs(e)$ vaut $2/6 = 1/3$ de carreau, donc $V_"lim" = 1/3 times #quan[5 V] = #qty(5 / 3, "V", chiffres: 2)$.
         ]
 
-        #question[En déduire la valeur de $R'$.][
+        #question(réponse: [$R' = #quan[900 Ω]$])[En déduire la valeur de $R'$.][
             $ R' = V_"sat"/V_"lim" R = 15/(5 slash 3) times #quan[100 Ω] = #quan[900 Ω] $
         ]
     ],
@@ -69,7 +69,7 @@
         - Échelle verticale : pour $e(t)$, 1 carreau $<->$ #quan[1 V] ; pour $s(t)$, 1 carreau $<->$ #quan[15 V].
         - Échelle horizontale : 1 carreau $<->$ #quan[10 us].
 
-        #question[
+        #question(réponse: [ⓒ])[
             Pourquoi l'ALI reste-t-il bloqué en saturation haute ?
             #choix(colonnes: 1)[La tension d'entrée n'atteint jamais la valeur $plus.minus V_"sat"$.][La tension d'entrée n'est pas suffisante pour saturer en courant de sortie.][La tension d'entrée n'atteint jamais la valeur $plus.minus V_"lim"$.]
         ][

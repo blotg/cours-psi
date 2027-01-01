@@ -12,13 +12,13 @@ Un système $S_1$ est constitué d'un vase parfaitement calorifugé contenant in
 #grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$S_1$ ?][
+    question(réponse: [Positif])[$S_1$ ?][
         Positif : $S_1$, plus froid, reçoit de la chaleur de $S_2$.
     ],
-    question[$S_2$ ?][
+    question(réponse: [Négatif])[$S_2$ ?][
         Négatif : $S_2$ cède de la chaleur à $S_1$.
     ],
-    question[$S_1 union S_2$ ?][
+    question(réponse: [Nul])[$S_1 union S_2$ ?][
         Nul : l'ensemble est calorifugé.
     ],
 )

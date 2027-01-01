@@ -51,19 +51,19 @@ Déterminer en #unit("cm^2") l'aire des figures ci-dessous. Les calculs seront e
 #grid(
     columns: (1.15fr, 1fr, 0.85fr, 1.15fr, 0.85fr),
     column-gutter: 0.6em,
-    question[#rectangle][
+    question(réponse: [$#quan[0.3 cm^2]$])[#rectangle][
         L'aire du rectangle vaut $4 times 8 = #quan[32 mm^2] approx #quan[0.3 cm^2]$.
     ],
-    question[#triangle-rectangle][
+    question(réponse: [$#quan[6e-2 cm^2]$])[#triangle-rectangle][
         L'aire du triangle vaut $(4 times 3)/2 = #quan[6 mm^2] = #quan[6e-2 cm^2]$.
     ],
-    question[#disque][
+    question(réponse: [$#quan[0.1 cm^2]$])[#disque][
         L'aire du disque vaut $pi times 2^2 approx #quan[12 mm^2] approx #quan[0.1 cm^2]$.
     ],
-    question[#triangle][
+    question(réponse: [$#quan[0.2 cm^2]$])[#triangle][
         L'aire du triangle vaut $(8 times 5)/2 = #quan[20 mm^2] = #quan[0.2 cm^2]$.
     ],
-    question[#sphère][
+    question(réponse: [$#quan[0.5 cm^2]$])[#sphère][
         L'aire de la sphère vaut $4 pi times 2^2 approx #quan[48 mm^2] approx #quan[0.5 cm^2]$.
     ],
 )

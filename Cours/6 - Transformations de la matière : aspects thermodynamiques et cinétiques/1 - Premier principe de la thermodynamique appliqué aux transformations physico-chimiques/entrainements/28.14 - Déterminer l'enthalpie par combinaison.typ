@@ -16,13 +16,13 @@ $ (3) quad 2 thin ce("H2O2(aq)") = ce("O2(g)") + 2 thin ce("H2O(l)") $
 
 _On rappelle que si une réaction (3) peut s'écrire comme combinaison linéaire de deux réactions (1) et (2) telle que #box($(3) = alpha times (1) + beta times (2)$), alors la loi de Hess s'écrit $Delta_r H_3^circ = alpha Delta_r H_1^circ + beta Delta_r H_2^circ$._
 
-#question[
+#question(réponse: [$alpha = -2$ et $beta = 2$])[
     Déterminer les valeurs de $alpha$ et $beta$ telles que $(3) = alpha times (1) + beta times (2)$.
 ][
     Il faut deux molécules de peroxyde d'hydrogène dans les réactifs et deux molécules d'eau dans les produits : $(3) = -2 times (1) + 2 times (2)$. Donc $alpha = -2$ et $beta = 2$. On vérifie que le dihydrogène s'élimine et qu'il reste une molécule de dioxygène dans les produits.
 ]
 
-#question[
+#question(réponse: [$Delta_r H_3^circ = #quan[-190 kJ/mol]$])[
     En déduire la valeur de $Delta_r H_3^circ$, en #unit("kJ/mol").
 ][
     $ Delta_r H_3^circ = -2 Delta_r H_1^circ + 2 Delta_r H_2^circ = -2 times (-191) + 2 times (-286) = #quan[-190 kJ/mol] $

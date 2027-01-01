@@ -14,19 +14,19 @@ L'équation de diffusion caractérise l'évolution temporelle du profil de temp�
     column-gutter: 1.5em,
     [
         Par combien est multipliée la longueur caractéristique de diffusion lorsque l'on double :
-        #question[la conductivité du matériau ?][
+        #question(réponse: [$L$ est multipliée par $sqrt(2)$])[la conductivité du matériau ?][
             $D$ est doublé et $L = sqrt(D tau)$, donc $L$ est multipliée par $sqrt(2)$.
         ]
-        #question[la capacité thermique du matériau ?][
+        #question(réponse: [$L$ est multipliée par $1/sqrt(2)$])[la capacité thermique du matériau ?][
             $D$ est divisé par 2, donc $L$ est multipliée par $1/sqrt(2)$.
         ]
     ],
     [
         Par combien est multiplié le temps caractéristique de diffusion si on double :
-        #question[la longueur du matériau $L$ ?][
+        #question(réponse: [$tau$ est multiplié par 4])[la longueur du matériau $L$ ?][
             $tau = L^2/D$, donc $tau$ est multiplié par 4.
         ]
-        #question[la masse volumique $mu$ ?][
+        #question(réponse: [$tau$ est multiplié par 2])[la masse volumique $mu$ ?][
             $D$ est divisé par 2, donc $tau$ est multiplié par 2.
         ]
     ],

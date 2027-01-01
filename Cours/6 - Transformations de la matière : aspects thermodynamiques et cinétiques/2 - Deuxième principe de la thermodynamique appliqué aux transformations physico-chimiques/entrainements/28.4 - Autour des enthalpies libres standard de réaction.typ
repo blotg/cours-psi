@@ -28,12 +28,12 @@ On se propose de calculer l'enthalpie libre standard de réaction $Delta_r G^cir
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [$Delta_r G_1^circ = #quan[-236.7 kJ/mol]$])[
         Calculer $Delta_r G_1^circ$ à #quan[298 K], en #unit("kJ/mol").
     ][
         $ Delta_r G_1^circ & = Delta_r H_1^circ - T Delta_r S_1^circ \ & = -250 - 298 times (#num("-44.5e-3")) = #quan[-236.7 kJ/mol] $
     ],
-    question[
+    question(réponse: [$K_1^circ = #num("3.1e41")$])[
         Calculer $K_1^circ$ à #quan[298 K].
     ][
         $ K_1^circ = exp(-(Delta_r G_1^circ)/(R T)) = exp(#num("236.7e3")/(#num("8.314") times 298)) = #num("3.1e41") $
@@ -42,12 +42,12 @@ On se propose de calculer l'enthalpie libre standard de réaction $Delta_r G^cir
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [$Delta_r G_2^circ = #quan[-129.1 kJ/mol]$])[
         Calculer $Delta_r G_2^circ$ à #quan[298 K], en #unit("kJ/mol").
     ][
         $ Delta_r G_2^circ & = -130 - 298 times (#num("-3e-3")) \ & = #quan[-129.1 kJ/mol] $
     ],
-    question[
+    question(réponse: [$K_2^circ = #num("4.3e22")$])[
         Calculer $K_2^circ$ à #quan[298 K].
     ][
         $ K_2^circ = exp(#num("129.1e3")/(#num("8.314") times 298)) = #num("4.3e22") $
@@ -56,14 +56,14 @@ On se propose de calculer l'enthalpie libre standard de réaction $Delta_r G^cir
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [$Delta_r G_3^circ = #quan[-914.4 kJ/mol]$])[
         Calculer $Delta_r G_3^circ$ à #quan[298 K], en #unit("kJ/mol").
     ][
         $ Delta_r G_3^circ & = -915 - 298 times (#num("-2e-3")) \ & = #quan[-914.4 kJ/mol] $
     ],
     // Cahier : trois chiffres significatifs pour chaque K°, que l'arrondi de ΔG° ne
     // permet pas.
-    question[
+    question(réponse: [$K_3^circ approx #num("2e160")$])[
         Calculer $K_3^circ$ à #quan[298 K].
     ][
         $ K_3^circ = exp(#num("914.4e3")/(#num("8.314") times 298)) approx #num("2e160") $

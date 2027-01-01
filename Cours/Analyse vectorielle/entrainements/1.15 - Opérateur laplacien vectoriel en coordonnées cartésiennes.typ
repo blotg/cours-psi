@@ -18,7 +18,7 @@ $ Delta (va(A)(x, y, z)) = Delta A_x ex + Delta A_y ey + Delta A_z ez $
     $display(vec(gap: #0.4em, (x^2 y)/a + b z + c^2, y^2 - 5 a z, b^2 ln(z/a) + 3 x^2))$,
 )
 
-#question[
+#question(réponse: [$Delta va(A) = (2 y)/a ex + 2 ey + (6 - b^2/z^2) ez$])[
     Développer $Delta va(A)$.
 ][
     On reprend les laplaciens scalaires calculés dans l'entrainement *1.14* : $Delta A_x = (2 y)/a$, $Delta A_y = 2$ et $Delta A_z = 6 - b^2/z^2$. On obtient

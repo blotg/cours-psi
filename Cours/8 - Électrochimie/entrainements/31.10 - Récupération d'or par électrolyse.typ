@@ -36,45 +36,45 @@
 
         On donne les potentiels standard à $"pH" = 0$ suivants : $E^circ (cpl("H3O+", "H2")) = #quan[0 V]$, $E^circ (cpl("Au(CN)2^-", "Au")) = #quan[-0.60 V]$ et $E^circ (cpl("O2", "H2O")) = #quan[1.23 V]$. On prendra $(R T ln(10))/cal(F) approx #quan[0.059 V]$. // Cahier : non précisé ; 0,39 V dans la table des réponses, 0,40 V dans le corrigé.
 
-        #question[Écrire la réaction électrochimique se produisant sur (1).][
+        #question(réponse: auto)[Écrire la réaction électrochimique se produisant sur (1).][
             #ce("Au(CN)2^- + e^- = Au + 2 CN^-")
         ]
     ],
     électrolyseur,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Préciser alors le sens réel de déplacement des porteurs de charge dans les fils (électrons).
     #choix(colonnes: 4)[(1) vers (2)][(2) vers (1)]
 ][
     Réponse ⓑ. Les électrons sont consommés à l'électrode (1), où les ions aurocyanure sont réduits.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     En déduire le signe ($+$ ou $-$) de l'intensité $I$ du courant électrique mesurée par le milliampèremètre.
     #choix(colonnes: 4)[$I < 0$][$I > 0$]
 ][
     Réponse ⓐ. Dans le fil, les électrons vont vers l'électrode (1), donc le courant réel va dans l'autre sens, opposé à la flèche de $I$. Sur une courbe intensité-potentiel, le fonctionnement cathodique correspond bien à $I < 0$.
 ]
 
-#question[La solution est basique. Écrire alors la réaction électrochimique se produisant sur (2).][
+#question(réponse: [#ce("4 HO^- = 2 H2O + O2 + 4 e^-")])[La solution est basique. Écrire alors la réaction électrochimique se produisant sur (2).][
     En milieu acide, l'oxydation de l'eau s'écrit #ce("2 H2O = 4 H+ + O2 + 4 e^-"). On ajoute quatre ions #ce("HO^-") de chaque côté : #ce("4 HO^- = 2 H2O + O2 + 4 e^-").
 ]
 
-#question[
+#question(réponse: [$E(cpl("O2", "H2O")) = #quan[0.40 V]$])[
     La demi-équation associée au couple de l'eau à l'anode est #ce("2 H2O = 4 H+ + O2 + 4 e^-"). Calculer le potentiel de Nernst associé pour $"pH" = 14$.
 ][
     $E(cpl("O2", "H2O")) = E^circ (cpl("O2", "H2O")) - #num("0.059") "pH" = #num("1.23") - #num("0.059") times 14 = #quan[0.40 V]$
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Sachant que le potentiel de Nernst du couple #cpl("Au(CN)2^-", "Au") est ici approximativement égal à son potentiel standard, choisir la tension qu'il faut _a minima_ imposer pour démarrer l'électrolyse.
     #choix[#quan[0.60 V]][#quan[0.99 V]][#quan[1.60 V]][#quan[1.83 V]]
 ][
     Réponse ⓒ. L'oxydation de l'eau commence à $#num("0.40") + #num("0.60") = #quan[1.00 V]$ et la réduction des ions aurocyanure à #quan[-0.60 V]. La tension minimale est $#num("1.00") - (#num("-0.60")) = #quan[1.60 V]$.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     En pratique, que risque-t-il d'arriver si la tension imposée dépasse une certaine valeur limite ?
     #choix(colonnes: 2)[Le générateur va se détériorer.][Le solvant va se réduire.][L'or récupéré sera de mauvaise qualité.][La solution va chauffer puis bouillir.]
 ][

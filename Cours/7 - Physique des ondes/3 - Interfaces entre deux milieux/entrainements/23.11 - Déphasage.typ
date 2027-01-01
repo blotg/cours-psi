@@ -15,16 +15,16 @@ Dans chaque cas, déterminer l'avance de phase de $underline(a)$ par rapport à 
 #grid(
     columns: (1fr, 1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$underline(a) = 2 underline(b)$][
+    question(réponse: [ⓐ])[$underline(a) = 2 underline(b)$][
         Réponse ⓐ. Le coefficient de proportionnalité est un réel positif : #box[$2 = 2 e^(0 j)$].
     ],
-    question[$underline(a) = j underline(b)$][
+    question(réponse: [ⓒ])[$underline(a) = j underline(b)$][
         Réponse ⓒ. Le coefficient est un imaginaire pur : #box[$j = e^(j pi\/2)$].
     ],
-    question[$underline(a) = (1 + j) underline(b)$][
+    question(réponse: [ⓓ])[$underline(a) = (1 + j) underline(b)$][
         Réponse ⓓ, car #box[$1 + j = sqrt(2) e^(j pi\/4)$].
     ],
-    question[$underline(a) = -5 underline(b)$][
+    question(réponse: [ⓑ])[$underline(a) = -5 underline(b)$][
         Réponse ⓑ. Le coefficient est un réel négatif : #box[$-5 = 5 e^(j pi)$].
     ],
 )

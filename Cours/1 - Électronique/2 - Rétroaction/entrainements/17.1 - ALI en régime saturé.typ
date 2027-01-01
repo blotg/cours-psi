@@ -38,13 +38,13 @@
 #grid(
     columns: (auto,) * 3,
     column-gutter: 1fr,
-    question[#box(baseline: 100% - 0.7em, non-bouclé)][
+    question(réponse: [Oui])[#box(baseline: 100% - 0.7em, non-bouclé)][
         #block(width: 3.6cm)[Oui. L'ALI n'est pas bouclé, la saturation s'impose.]
     ],
-    question[#box(baseline: 100% - 0.7em, suiveur)][
+    question(réponse: [Non])[#box(baseline: 100% - 0.7em, suiveur)][
         #block(width: 4.2cm)[Non. La rétroaction a lieu sur l'entrée inverseuse : l'ALI peut _a priori_ fonctionner en régime linéaire. Il s'agit d'un montage suiveur.]
     ],
-    question[#box(baseline: 100% - 0.7em, comparateur-hystérésis())][
+    question(réponse: [Oui])[#box(baseline: 100% - 0.7em, comparateur-hystérésis())][
         #block(width: 5.5cm)[Oui. La rétroaction a lieu sur l'entrée non-inverseuse : l'ALI fonctionne en régime saturé. Il s'agit d'un comparateur à hystérésis non-inverseur.]
     ],
 )

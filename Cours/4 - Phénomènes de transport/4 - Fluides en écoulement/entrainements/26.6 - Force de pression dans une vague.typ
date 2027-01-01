@@ -47,20 +47,20 @@
     vague,
 )
 
-#question[
+#question(réponse: [$p(x, z, t) = p_0 + mu g (h(x, t) - z)$])[
     On suppose que la pression dans le fluide est de type hydrostatique, c'est-à-dire que la pression $p("M")$ en un point M vaut $p_0 + mu g times Delta H$, où $Delta H$ est la hauteur de la colonne de fluide au-dessus du point M. Donner l'expression de la pression $p(x, z, t)$ en un point de l'eau, en fonction de $mu$, $g$, $h(x, t)$ et $z$.
 ][
     // Cahier : « h(x, z, t) − z » ; h ne dépend pas de z.
     La hauteur de la colonne de fluide vaut $Delta H = h(x, t) - z$, donc $p(x, z, t) = p_0 + mu g (h(x, t) - z)$.
 ]
 
-#question[
+#question(réponse: [$dd(V) = (h(x, t) - f(x)) L dd(x)$])[
     On considère désormais une tranche de fluide située entre $x$ et $x + dd(x)$. Donner l'expression du volume élémentaire $dd(V)$ de ce système, en fonction de $L$, $dd(x)$, $h(x, t)$ et $f(x)$.
 ][
     La section verticale de la tranche a pour aire $(h(x, t) - f(x)) L$, donc $dd(V) = (h(x, t) - f(x)) L dd(x)$.
 ]
 
-#question[
+#question(réponse: [$dd(F_x) = -mu g pdv(h, x) (h(x, t) - f(x)) L dd(x)$])[
     On rappelle que l'expression de la résultante des forces de pression $va(dd(F))$ agissant sur un volume élémentaire est #box($va(dd(F)) = -grad p times dd(V)$). En déduire l'expression de la résultante des forces de pression $dd(F_x)$ selon $(O x)$, qui s'exerce sur une tranche d'épaisseur $dd(x)$.
 ][
     $ dd(F_x) = -pdv(p, x) dd(V) = -mu g pdv(h, x) (h(x, t) - f(x)) L dd(x) $

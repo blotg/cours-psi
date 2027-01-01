@@ -43,7 +43,7 @@
     dalle,
 )
 
-#question[
+#question(réponse: [ⓑ et ⓔ])[
     Parmi les propositions suivantes, lesquelles sont vraies ?
     #choix(colonnes: 3)[$va(j)_"th" ("A") dot ex > 0$][$va(j)_"th" ("B") dot ex < 0$][$va(j)_"th" ("C") dot ex = 0$][$va(j)_"th" ("A") dot ey > 0$][$va(j)_"th" ("B") dot ey = 0$][$va(j)_"th" ("C") dot ey < 0$]
 ][
@@ -52,7 +52,7 @@
     La chaleur descend, de la face chaude vers la face froide.
 ]
 
-#question[
+#question(réponse: [$norm(va(j)_"th" ("B")) = #qty(calc.round(1.2 * 10 / 0.2), "W/m^2")$])[
     Calculer $norm(va(j)_"th" ("B"))$.
 ][
     $ norm(va(j)_"th" ("B")) = lambda abs(T_"C" - T_"A")/e = #quan[1.2 W/m/K] times #quan[10 K]/#quan[0.20 m] = #qty(calc.round(1.2 * 10 / 0.2), "W/m^2") $

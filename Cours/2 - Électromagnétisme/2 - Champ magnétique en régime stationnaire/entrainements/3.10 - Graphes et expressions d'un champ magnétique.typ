@@ -51,7 +51,7 @@ On donne les graphes associés aux champs magnétiques créés par divers dispos
 Le champ magnétique d'un conducteur cylindrique de rayon $a$ parcouru par un courant volumique uniforme est donné par
 $ B = (mu_0 I r)/(2 pi a^2) "pour" 0 < r < a quad "et" quad B = (mu_0 I)/(2 pi r) "pour" r > a. $
 
-#question[
+#question(réponse: [ⓑ])[
     Quel graphe correspond au champ magnétique créé par ce conducteur cylindrique ?
 ][
     Le graphe ⓑ. Le champ est proportionnel à $r$ pour $0 < r < a$, puis inversement proportionnel à $r$ pour $r > a$. Sur le graphe ⓓ, il finit par s'annuler : c'est celui d'un câble coaxial.

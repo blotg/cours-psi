@@ -55,7 +55,7 @@
             [$D$ (#unit("cm^2/s"))], num("4e-17"), num("3e-8"), num("1.6e-6"),
         )
 
-        #question[
+        #question(réponse: [#graphe(points: points)])[
             Reporter les valeurs expérimentales sur le graphique ci-contre, représentant le coefficient de diffusion en fonction de $1000/T$, où $T$ est la température exprimée en kelvins.
         ][
             #graphe(points: points)
@@ -66,7 +66,7 @@
     graphe(),
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Quel modèle vous semble le plus approprié ($A$ et $B$ sont des constantes positives) ?
     #choix[$A e^D = -B/T$][$ln(D) = A - B/T$][$A e^D = +B/T$][$ln(D) = A + B/T$]
 ][
@@ -75,7 +75,7 @@
 
 #let (T1, T3) = (kelvins(25), kelvins(800))
 #let (ln1, ln3) = (calc.ln(4e-17), calc.ln(1.6e-6))
-#question[
+#question(réponse: [$B approx #quan[1e4 K]$])[
     Évaluer numériquement l'ordre de grandeur de $B$ si $D$ est exprimé en #unit("cm^2/s") et $T$ en kelvins.
 ][
     Entre les points à #quan[25 °C] (#quan[298 K]) et à #quan[800 °C] (#quan[1073 K]) :
@@ -95,16 +95,16 @@ Lorsque l'on fabrique une pièce d'acier, on observe localement des modification
 #grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[à #quan[25 °C]][
+    question(réponse: [$L approx #L(4e-17)$])[à #quan[25 °C]][
         On convertit $D$ en #unit("m^2/s") :
         $ L & = sqrt(#num("4e-21") times 3600) \ & approx #L(4e-17) $
         C'est quelques dizaines de mailles, très inférieur à la taille d'un grain : le carbone ne migre pas.
     ],
-    question[à #quan[500 °C]][
+    question(réponse: [$L approx #L(3e-8)$])[à #quan[500 °C]][
         $ L & = sqrt(#num("3e-12") times 3600) \ & approx #L(3e-8) $
         C'est une dizaine de fois la taille d'un grain : le carbone change de grain.
     ],
-    question[à #quan[800 °C]][
+    question(réponse: [$L approx #L(1.6e-6)$])[à #quan[800 °C]][
         $ L & = sqrt(#num("1.6e-10") times 3600) \ & approx #L(1.6e-6) $
         Le carbone migre sur un grand nombre de grains.
     ],

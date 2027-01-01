@@ -45,13 +45,13 @@
         On rappelle que le débit volumique s'écrit $D_v = S U$, avec $S$ la section de l'écoulement, et que l'expression de la relation de Bernoulli généralisée est :
         $ 1/2 Delta v^2 + (Delta P)/mu + g Delta z = w_u - Delta e_"pcr" $
 
-        #question[
+        #question(réponse: [$D_v = #quan[0.55 L/s]$])[
             On souhaite une vitesse $U = #quan[7.0 m/s]$. Calculer le débit volumique nécessaire $D_v$ en #unit("L/s").
         ][
             $ D_v = S U = (pi D^2)/4 U = (pi times (#num("10e-3"))^2)/4 times #num("7.0") = #qty(Dv, "m^3/s", chiffres: 2) = #quan[0.55 L/s] $
         ]
 
-        #question[
+        #question(réponse: [ⓒ])[
             Choisir la bonne façon d'appliquer la relation de Bernoulli généralisée au fluide parcourant ce circuit le long d'une ligne de courant $A B$, $A$ étant avant la pompe et $B$ après le robinet :
             #choix(colonnes: 2)[$1/2 U^2 + g L = w_u - 1/2 xi mu g L/D U^2$][$1/2 U^2 + P_0/mu + g L = w_u - 1/2 mu g xi L/D U^2$][$1/2 U^2 + g L = w_u - 1/2 xi L/D U^2$][$1/2 U^2 + P_0/mu + g L = w_u - 1/2 xi L/D U^2$]
         ][
@@ -64,21 +64,21 @@
     fontaine,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Pour obtenir un bilan de puissance à partir de la relation précédente, il faut la multiplier par :
     #choix[$D_v$][$mu D_v$][$mu$]
 ][
     Réponse ⓑ. La relation est un bilan d'énergie massique. On la multiplie par une masse et on la divise par un temps pour obtenir une puissance : on multiplie donc par le débit massique $D_m = mu D_v$.
 ]
 
-#question[
+#question(réponse: [$cal(P) = #qty(μ * Dv * wu, "W", chiffres: 2)$])[
     Quelle puissance la pompe doit-elle fournir pour atteindre le débit volumique souhaité ?
 ][
     La relation de la question b) donne $w_u = g L + 1/2 U^2 (1 + xi L/D) = #qty(wu, "J/kg", chiffres: 2)$, donc
     $ cal(P) = mu D_v w_u = mu D_v (g L + 1/2 U^2 (1 + xi L/D)) = #qty(μ * Dv * wu, "W", chiffres: 2) $
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Pour atteindre le débit volumique souhaité, on a le choix entre plusieurs pompes de différentes puissances $cal(P)_i$. Laquelle choisir ?
     #choix[$cal(P)_1 = #quan[100 W]$][$cal(P)_2 = #quan[300 W]$][$cal(P)_3 = #quan[500 W]$][$cal(P)_4 = #quan[700 W]$]
 ][

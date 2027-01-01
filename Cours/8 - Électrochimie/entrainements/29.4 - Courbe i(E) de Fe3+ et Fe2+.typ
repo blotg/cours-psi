@@ -24,7 +24,7 @@
 )
 
 #let (II, III) = (ce("Fe^2+"), ce("Fe^3+"))
-#question[
+#question(réponse: [ⓐ])[
     Quelle figure correspond à la courbe $i(E)$ de #cpl("Fe^3+", "Fe^2+") ?
     #grid(
         columns: (1fr,) * 4,

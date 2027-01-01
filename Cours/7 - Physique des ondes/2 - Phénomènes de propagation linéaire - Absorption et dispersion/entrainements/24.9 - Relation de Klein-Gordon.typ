@@ -39,20 +39,20 @@ La propagation d'une onde électromagnétique dans un plasma dilué est conditio
     graphe([ⓒ], 0, points(ω => 5 * calc.sqrt(ω / 5), 0, 5)),
 ))
 
-#question[
+#question(réponse: [ⓐ])[
     Identifier le graphe représentant la fonction $k(omega)$.
 ][
     // Cahier : asymptote « k = ω » (non homogène) et intervalle fermé.
     Réponse ⓐ. La fonction $k(omega)$ n'est pas définie si $-omega_p < omega < omega_p$, ce qui exclut ⓑ et ⓒ. De plus, elle a pour asymptote la droite d'équation $k = omega/c$ en $+infinity$, ce que ne montre pas ⓒ.
 ]
 
-#question[
+#question(réponse: [$v_phi = c/sqrt(1 - omega_p^2/omega^2)$])[
     Donner l'expression de la vitesse de phase $v_phi (omega) = omega/k$.
 ][
     $k = omega/c sqrt(1 - omega_p^2/omega^2)$, donc $v_phi = c/sqrt(1 - omega_p^2/omega^2)$. Le résultat est bien homogène à une vitesse.
 ]
 
-#question[
+#question(réponse: [$v_g = c sqrt(1 - omega_p^2/omega^2)$])[
     Donner l'expression de la vitesse de groupe $v_g (omega) = dv(omega, k)$.
 ][
     $omega^2 = omega_p^2 + c^2 k^2$, donc $omega = sqrt(omega_p^2 + c^2 k^2)$. On dérive, puis on utilise $v_phi$ :

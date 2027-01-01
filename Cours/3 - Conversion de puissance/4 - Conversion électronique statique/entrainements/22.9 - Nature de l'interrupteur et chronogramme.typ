@@ -40,24 +40,24 @@
 #let i-alternatif = graphe($i(t)$, ((0, 0), (1, 0), (1, -0.8), (3, 0.8), (3, 0), (3.7, 0)), (-1.1, 1.1))
 
 #set par(justify: false)
-#let cas(u, i, corrigé) = question[
+#let cas(u, i, réponse, corrigé) = question(réponse: réponse)[
     #box(baseline: 100% - 1em, grid(columns: 2, column-gutter: 0.6em, align: horizon, u, i))
 ][#corrigé]
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
     row-gutter: 0.6em,
-    cas(u-positif, i-positif)[
+    cas(u-positif, i-positif)[ⓑ][
         Réponse ⓑ. On a $u >= 0$ et $i >= 0$ : il faut un transistor.
     ],
-    cas(u-positif, i-négatif)[
+    cas(u-positif, i-négatif)[ⓐ][
         Réponse ⓐ. On a $u >= 0$ et $i <= 0$ : il faut une diode (en convention inverse).
     ],
 
-    cas(u-négatif, i-positif)[
+    cas(u-négatif, i-positif)[ⓐ][
         Réponse ⓐ. On a $u <= 0$ et $i >= 0$ : il faut une diode (en convention directe).
     ],
-    cas(u-positif, i-alternatif)[
+    cas(u-positif, i-alternatif)[ⓒ][
         Réponse ⓒ. On a $u >= 0$ et $i$ peut être positif ou négatif : il faut un interrupteur bidirectionnel.
     ],
 )

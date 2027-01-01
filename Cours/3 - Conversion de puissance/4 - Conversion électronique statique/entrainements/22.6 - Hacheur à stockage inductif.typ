@@ -25,14 +25,14 @@
     stockage-inductif(),
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Sachant que la tension moyenne aux bornes de la bobine est nulle, déterminer parmi les propositions suivantes le graphe correspondant à $u_L$.
     #choix(graphe(0.3, 1.2), graphe(0.75, 0.75), graphe(1.2, 0.3))
 ][
     Réponse ⓒ. C'est la seule courbe dont la valeur moyenne est nulle : l'aire comptée positivement y est égale à l'aire comptée négativement.
 ]
 
-#question[
+#question(réponse: [$E' = alpha/(1 - alpha) E$])[
     Exprimer $E'$ en fonction de $E$ et $alpha$.
 ][
     $mean(u_L (t)) = (alpha T E - (T - alpha T) E')/T = alpha E - (1 - alpha) E' = 0$, donc $E' = alpha/(1 - alpha) E$.

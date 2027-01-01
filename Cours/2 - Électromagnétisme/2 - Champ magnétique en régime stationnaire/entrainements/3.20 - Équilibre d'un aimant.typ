@@ -33,13 +33,13 @@
     [
         Un aimant très fin, de moment magnétique $va(m)$, est posé sur une pointe en un point O différent de son centre de gravité G. L'ensemble est plongé dans un champ magnétostatique $va(B)_"ext"$ vertical uniforme. L'aimant subit le couple magnétique de moment $va(Gamma) = va(m) and va(B)_"ext"$. À l'équilibre, il est à l'horizontale.
 
-        #question[
+        #question(réponse: [$Gamma_z = +m B_"ext"$])[
             Exprimer la projection du moment $va(Gamma)$ suivant l'axe $(O z)$.
         ][
             À l'équilibre, $va(m)$ et $va(B)_"ext"$ sont orthogonaux. L'axe $(O z)$ est dirigé vers l'avant et on tourne de $va(m)$ vers $va(B)_"ext"$ dans le sens direct autour de lui, donc $Gamma_z = +m B_"ext"$.
         ]
 
-        #question[
+        #question(réponse: [$d = (m B_"ext")/(M g)$])[
             Le moment du poids par rapport à l'axe $(O z)$ s'écrit $-d M g$, avec $M$ la masse de l'aimant et $d = "OG"$. En supposant qu'il n'y a pas d'autre moment, exprimer la distance $d$ à l'équilibre.
         ][
             À l'équilibre, la somme des moments est nulle : $m B_"ext" - d M g = 0$, donc $d = (m B_"ext")/(M g)$.

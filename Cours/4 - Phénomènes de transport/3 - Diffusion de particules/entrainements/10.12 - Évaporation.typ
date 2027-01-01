@@ -29,21 +29,21 @@
     [
         On étudie la diffusion de la vapeur d'eau dans l'air dans une colonne d'air située au-dessus d'un verre. La surface libre est à l'altitude $z = 0$, l'axe vertical étant orienté vers le zénith. On considère que, à une altitude $z = L$, l'influence du verre n'est plus sensible et que la densité de molécules d'eau est nulle. On note $n_0$ sa valeur en $z = 0$. Les gaz sont modélisés par des gaz parfaits.
 
-        #question[
+        #question(réponse: [ⓐ])[
             Au niveau de la surface libre, la densité en molécules d'eau s'écrit (avec $P_"sat"$ la pression de vapeur saturante) :
             #choix[$n_0 = (P_"sat" Na)/(R T)$][$n_0 = (R T)/(P_"sat" Na)$][$n_0 = (P_"sat" R)/(Na T)$][$n_0 = (P_"sat" R T)/Na$]
         ][
             Réponse ⓐ. D'après la loi des gaz parfaits, la quantité de matière de vapeur par unité de volume est $P_"sat"/(R T)$.
         ]
 
-        #question[
+        #question(réponse: [ⓑ])[
             En régime stationnaire, on peut montrer que $dv(n, z, 2) = 0$. Exprimer $n(z)$ :
             #choix[$n(z) = n_0 (1 + z/L)$][$n(z) = n_0 (1 - z/L)$][$n(z) = n_0 (1 - L/z)$][$n(z) = n_0 (1 + L/z)$]
         ][
             Réponse ⓑ. $n$ est une fonction affine de $z$, qui vaut $n_0$ en $z = 0$ et s'annule en $z = L$.
         ]
 
-        #question[
+        #question(réponse: [ⓓ])[
             Donner l'expression du flux $Phi$ à travers une surface orientée $S(z) ez$ située à l'altitude $z$ :
             #choix[$Phi = D S n_0/z$][$Phi = -D S n_0/z$][$Phi = -D S n_0/L$][$Phi = D S n_0/L$]
         ][

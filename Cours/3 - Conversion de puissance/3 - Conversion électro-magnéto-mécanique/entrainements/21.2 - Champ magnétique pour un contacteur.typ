@@ -56,27 +56,27 @@
 
 On rappelle le théorème d'Ampère magnétique : $integral.cont_cal(C) va(H) dot va(dd(ell)) = I_("enlacé par" cal(C))$. La ligne de champ moyenne a une longueur $l_C$ dans le matériau ferromagnétique de gauche, en forme de « C » (tirets) et $l_I$ dans celui de droite, en forme de « I » (pointillés).
 
-#question[
+#question(réponse: [ⓐ et ⓒ])[
     Parmi les vecteurs suivants, lesquels sont orientés dans un sens cohérent avec le choix d'orientation du courant (sens de la main droite) ?
     #choix[$va(B_1)$][$va(B_2)$][$va(B_3)$][$va(B_4)$]
 ][
     Réponses ⓐ et ⓒ. D'après la règle de la main droite, les lignes de champ descendent dans la bobine : elles sont orientées dans le sens trigonométrique.
 ]
 
-#question[
+#question(réponse: [$norm(va(B_2)) = norm(va(B_3)) = norm(va(B_4)) = norm(va(B_1))$])[
     À l'aide de la conservation du flux magnétique, exprimer $norm(va(B_2))$, $norm(va(B_3))$ et $norm(va(B_4))$ en fonction de $norm(va(B_1))$.
 ][
     La section du matériau ferromagnétique est constante. Par conservation du flux magnétique, la norme du champ est donc la même partout dans le circuit magnétique : $norm(va(B_2)) = norm(va(B_3)) = norm(va(B_4)) = norm(va(B_1))$.
 ]
 
-#question[
+#question(réponse: [$I = (-l_C H_4 + e H_1 + l_I H_3 - e H_2)/N$])[
     À l'aide du théorème d'Ampère, exprimer $I$ en fonction de $H_1$, $H_2$, $H_3$, $H_4$ et $N$.
 ][
     On parcourt la ligne de champ moyenne dans le sens trigonométrique, donc en sens inverse de $va(H_2)$ et $va(H_4)$ : $-l_C H_4 + e H_1 + l_I H_3 - e H_2 = N I$. Ainsi,
     $ I = (-l_C H_4 + e H_1 + l_I H_3 - e H_2)/N $
 ]
 
-#question[
+#question(réponse: [$B_1 = (mu_0 N I)/((l_C + l_I)/mu_r + 2 e)$])[
     En déduire $B_1$.
 ][
     On remplace les excitations, avec $mu = mu_0 mu_r$ dans le matériau : $-l_C B_4/mu + e B_1/mu_0 + l_I B_3/mu - e B_2/mu_0 = N I$. D'après les questions a) et b), $B_3 = B_1$ et $B_2 = B_4 = -B_1$, donc $(l_C + l_I) B_1/mu + 2 e B_1/mu_0 = N I$. Finalement,

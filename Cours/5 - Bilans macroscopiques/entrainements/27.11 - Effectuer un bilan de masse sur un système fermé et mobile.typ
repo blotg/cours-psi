@@ -30,25 +30,25 @@
         - de (S) et de la masse $dd(m_2)$ qui en sort, à l'instant $t + dd(t)$.
         On note $m(t)$ la masse de (S) à l'instant $t$.
 
-        #question[
+        #question(réponse: auto)[
             Exprimer la masse de fluide $m^*(t)$ de $("S"^*)$ en fonction de $m(t)$ et $dd(m_1)$.
         ][
             $m^*(t) = m(t) + dd(m_1)$
         ]
 
-        #question[
+        #question(réponse: auto)[
             Exprimer la masse de fluide $m^*(t + dd(t))$ de $("S"^*)$ en fonction de $m(t + dd(t))$ et $dd(m_2)$.
         ][
             $m^*(t + dd(t)) = m(t + dd(t)) + dd(m_2)$
         ]
 
-        #question[
+        #question(réponse: [$dd(m^*) = 0$])[
             Exprimer la variation de masse $dd(m^*)$ de $("S"^*)$.
         ][
             Le système $("S"^*)$ est fermé, sa masse ne varie pas : $dd(m^*) = 0$.
         ]
 
-        #question[
+        #question(réponse: [$dd(m_1) = dd(m_2)$])[
             En régime stationnaire, on a $m(t) = m(t + dd(t))$. En déduire la relation entre $dd(m_1)$ et $dd(m_2)$.
         ][
             $dd(m^*) = m^*(t + dd(t)) - m^*(t) = m(t + dd(t)) + dd(m_2) - m(t) - dd(m_1) = 0$. Comme $m(t + dd(t)) = m(t)$, il reste $dd(m_1) = dd(m_2)$.

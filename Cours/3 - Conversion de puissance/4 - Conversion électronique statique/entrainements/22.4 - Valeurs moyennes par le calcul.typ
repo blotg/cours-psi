@@ -6,13 +6,13 @@
     durée: 2,
 )
 
-#question[
+#question(réponse: [$B$])[
     Déterminer la valeur moyenne temporelle de $A cos((2 pi)/T t) + B$.
 ][
     $ 1/T integral_0^T (A cos((2 pi)/T t) + B) dd(t) = 1/T [(A T)/(2 pi) sin((2 pi)/T t) + B t]_0^T = 1/T (0 + B T - 0 - 0) = B $
 ]
 
-#question[
+#question(réponse: [$C/2$])[
     Déterminer la valeur moyenne temporelle de $C sin^2 ((2 pi)/T t)$. _On pensera à linéariser le sinus carré :_ $sin^2 a = (1 - cos(2 a))/2$.
 ][
     // Cahier : « C sin²(4πt/T) » dans la première intégrale.

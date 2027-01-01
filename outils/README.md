@@ -18,7 +18,10 @@ lui — dans l'aperçu de l'éditeur, par exemple — ils restent.
 dans le poly, juste avant le TD. Un entrainement s'écrit comme un exercice,
 dans son propre fichier (`<chapitre>/entrainements/<numéro> - <titre>.typ`),
 ouvert par `#show: entrainement.with(numéro: "10.4", titre: "…", durée: 2)` ;
-`#choix[…][…]` pose les propositions d'une question à choix. La mise en page
+`#choix[…][…]` pose les propositions d'une question à choix. Chaque question
+donne sa réponse seule, que le site affiche avant le corrigé et que le papier
+ignore : `#question(réponse: [$L = 3$])[énoncé][corrigé]`, ou `réponse: auto`
+quand le corrigé ne dit rien de plus. La mise en page
 compacte se règle à un seul endroit, dans `entrainement()`
 (`prepa/0.1.1/blocks.typ`). Quand un poly a des entrainements, sa page de garde
 les liste d'après eux ; sinon, d'après `cahier-entrainement` (infos.yml).
@@ -347,10 +350,11 @@ détail, et la façon d'en écrire, dans [`animations/README.md`](../animations/
 | `animations.py` | animations 3D d'un chapitre, construites par vite |
 
 `site` produit le site statique dans `site/`, ignoré par git : une page par
-exercice et par cours, plus un sommaire par chapitre. L'accueil aiguille vers
-trois pages : les chapitres groupés par thème (`chapitres.html`), les TP
-(`tp/`), et les révisions de PCSI (`revisions/`), groupées par thème de la même
-façon. Le sommaire d'un chapitre de révision n'offre que son poly et ses
+exercice et par cours, une page d'entrainements et un sommaire par chapitre.
+Un chapitre sans poly mais qui a des entrainements (Électronique 4) y figure.
+L'accueil aiguille vers trois pages : les chapitres groupés par thème
+(`chapitres.html`), les TP (`tp/`), et les révisions de PCSI (`revisions/`),
+groupées par thème de la même façon. Le sommaire d'un chapitre de révision n'offre que son poly et ses
 flashcards : son cours n'a rien à lire en ligne, et il n'a pas d'exercices. Les pages de contenu ne sont pas une réécriture du cours
 en HTML — ce sont les mêmes sources typst, compilées avec `--format html` :
 les formules deviennent du MathML, les schémas cetz/zap des SVG, et la mise en
@@ -363,10 +367,13 @@ offre dans une section « Animations » de son sommaire : ses pages de
 `build/animations/`, recopiées dans `<chapitre>/animations/` du site, et
 d'abord reconstruites si leurs sources ont bougé.
 
-Coups de pouce et corrigés y figurent, mais floutés : il faut tenir le survol
-— ou l'appui, sur écran tactile — cinq secondes pour un coup de pouce, quinze
-pour un corrigé (transition CSS, aucun script ; les délais se règlent en tête
-de `site.css`). C'est le hook `pre-push` qui reconstruit tout ça, et qui publie
+Coups de pouce, réponses et corrigés y figurent, mais masqués : un bouton les
+affiche au bout de cinq secondes pour un coup de pouce ou la réponse d'un
+entrainement, de quinze pour le corrigé d'un exercice, de trente pour celui
+d'un entrainement. Après chacun, une pause de soixante secondes avant le
+suivant, sur toute la page. Tout se règle en tête de `site.css`
+(`gabarits/volets.js` y lit les durées) ; sans JavaScript, le texte est
+flouté et il faut tenir le survol ou l'appui le temps du délai. C'est le hook `pre-push` qui reconstruit tout ça, et qui publie
 sur la branche `gh-pages` si on le lui demande (`git config hooks.site true`).
 
 **On ne recompile que ce qui a bougé.** Chaque page note dans

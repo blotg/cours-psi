@@ -22,7 +22,7 @@
 
 Le seul moment non nul agissant sur l'aimant est le moment lié à l'action du champ magnétique $va(B)_"ext"$. Afin de trouver les positions d'équilibre stable et instable, nous appliquerons le théorème du moment cinétique.
 
-#question[
+#question(réponse: [ⓓ])[
     Déterminer l'équation différentielle à laquelle $alpha$ obéit.
     #choix[$J dot.double(alpha) = cal(M) B_"ext" cos alpha$][$J dot.double(alpha) = -cal(M) B_"ext" cos alpha$][$J dot.double(alpha) = cal(M) B_"ext" sin alpha$][$J dot.double(alpha) = -cal(M) B_"ext" sin alpha$]
 ][
@@ -30,20 +30,20 @@ Le seul moment non nul agissant sur l'aimant est le moment lié à l'action du c
     $ va(cal(M)) and va(B)_"ext" = cal(M) (cos alpha ex + sin alpha ey) and B_"ext" ex = -cal(M) B_"ext" sin alpha ez $
 ]
 
-#question[
+#question(réponse: [$alpha = 0$ et $alpha = pi$])[
     Déterminer les valeurs de $alpha$ associées aux deux positions d'équilibre possibles.
 ][
     À l'équilibre, $dot.double(alpha) = 0$, donc $sin alpha = 0$. Les solutions appartenant au domaine de définition sont $0$ et $pi$.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Considérant une petite perturbation modifiant légèrement $alpha_"eq1" = 0$, déterminer s'il s'agit d'une :
     #choix[position d'équilibre stable][position d'équilibre instable]
 ][
     Réponse ⓐ. On pose $alpha = alpha_"eq1" + epsilon = epsilon$ : l'équation différentielle devient $J dot.double(epsilon) + cal(M) B_"ext" sin epsilon = 0$. Dans l'approximation des petits angles, $J dot.double(epsilon) + cal(M) B_"ext" epsilon = 0$. Comme $cal(M) B_"ext" > 0$, c'est l'équation d'un oscillateur harmonique : l'aimant oscille autour de la position d'équilibre $alpha_"eq1"$, qui est stable.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Considérant une petite perturbation modifiant légèrement $alpha_"eq2" = pi$, déterminer s'il s'agit d'une :
     #choix[position d'équilibre stable][position d'équilibre instable]
 ][

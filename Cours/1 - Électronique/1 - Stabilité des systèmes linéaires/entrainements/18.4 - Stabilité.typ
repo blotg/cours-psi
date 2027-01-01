@@ -13,16 +13,16 @@ On considère des systèmes décrits par les équations différentielles suivant
 #grid(
     columns: (0.8fr, 0.8fr, 1.2fr, 1.2fr),
     column-gutter: 1em,
-    question[$display(dv(u, t) + u/tau = 0)$][
+    question(réponse: [Stable])[$display(dv(u, t) + u/tau = 0)$][
         Stable. Les solutions sont en $exp(-t slash tau)$.
     ],
-    question[$display(-dv(u, t) + u/tau = 0)$][
+    question(réponse: [Instable])[$display(-dv(u, t) + u/tau = 0)$][
         Instable. Les solutions sont en $exp(+t slash tau)$.
     ],
-    question[$display(dv(u, t, 2) + omega_0/Q dv(u, t) + omega_0^2 u = 0)$][
+    question(réponse: [Stable])[$display(dv(u, t, 2) + omega_0/Q dv(u, t) + omega_0^2 u = 0)$][
         Stable. Les trois coefficients sont de même signe.
     ],
-    question[$display(dv(u, t, 2) - omega_0/Q dv(u, t) + omega_0^2 u = 0)$][
+    question(réponse: [Instable])[$display(dv(u, t, 2) - omega_0/Q dv(u, t) + omega_0^2 u = 0)$][
         Instable. Les trois coefficients ne sont pas tous de même signe.
     ],
 )

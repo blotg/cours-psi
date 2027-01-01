@@ -49,14 +49,14 @@
     câble,
 )
 
-#question[
+#question(réponse: [$Phi_p = (mu_0 I ell)/(2 pi) ln(R_2/R_1)$])[
     Exprimer le flux propre $Phi_p$, c'est-à-dire le flux du champ magnétostatique à travers une tranche du câble de surface #box($S = ell R_2$), en fonction de $I$, $ell$, $R_1$ et $R_2$.
 ][
     La tranche est un rectangle qui contient l'axe, de normale $etheta$. Le champ y est nul pour $r < R_1$ :
     $ Phi_p = integral.double va(B) dot va(dd(S)) = integral_(R_1)^(R_2) (mu_0 I)/(2 pi r) ell dd(r) = (mu_0 I ell)/(2 pi) ln(R_2/R_1) $
 ]
 
-#question[
+#question(réponse: auto)[
     En déduire l'expression de l'inductance propre par unité de longueur $Lambda = L/ell = Phi_p/(ell I)$ du câble en fonction de $R_1$ et $R_2$.
 ][
     $Lambda = mu_0/(2 pi) ln(R_2/R_1)$
@@ -64,14 +64,14 @@
 
 On rappelle que la densité volumique d'énergie magnétique a pour expression $w_m = B^2/(2 mu_0)$ et que l'énergie magnétique s'exprime alors comme $W_m = integral.triple w_m dd(tau)$.
 
-#question[
+#question(réponse: [$W_m = (mu_0 I^2 ell)/(4 pi) ln(R_2/R_1)$])[
     Déterminer l'expression de l'énergie magnétique $W_m$ correspondant à une portion de longueur $ell$ du câble ainsi formé en fonction de $I$, $ell$, $R_1$ et $R_2$.
 ][
     Le champ ne dépend que de $r$ : on découpe le volume en couronnes cylindriques comprises entre $r$ et $r + dd(r)$, de volume #box($dd(tau) = 2 pi r ell dd(r)$).
     $ W_m = integral_(R_1)^(R_2) 1/(2 mu_0) ((mu_0 I)/(2 pi r))^2 2 pi r ell dd(r) = (mu_0 I^2 ell)/(4 pi) integral_(R_1)^(R_2) dd(r)/r = (mu_0 I^2 ell)/(4 pi) ln(R_2/R_1) $
 ]
 
-#question[
+#question(réponse: [$Lambda = mu_0/(2 pi) ln(R_2/R_1)$])[
     En déduire l'expression de l'inductance propre par unité de longueur $Lambda = L/ell = (2 W_m)/(ell I^2)$ du câble en fonction de $R_1$ et $R_2$.
 ][
     $Lambda = mu_0/(2 pi) ln(R_2/R_1)$ : on retrouve l'expression obtenue avec le flux propre.

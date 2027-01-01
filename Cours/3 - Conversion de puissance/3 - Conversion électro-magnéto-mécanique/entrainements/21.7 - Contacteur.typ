@@ -14,10 +14,10 @@ _On rappelle que l'énergie magnétique est liée à l'inductance propre par $ca
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[$cal(E)_"mag"$][
+    question(réponse: [$cal(E)_"mag" = (mu_0 mu_r N^2 S i^2)/(2 (l_1 + l_2 + 2 mu_r x))$])[$cal(E)_"mag"$][
         $ cal(E)_"mag" = 1/2 L i^2 = (mu_0 mu_r N^2 S i^2)/(2 (l_1 + l_2 + 2 mu_r x)) $
     ],
-    question[$F$][
+    question(réponse: [$F = -(mu_0 mu_r^2 N^2 S i^2)/(l_1 + l_2 + 2 mu_r x)^2$])[$F$][
         $ F = lr(pdv(cal(E)_"mag", x) \))_i = -(mu_0 mu_r^2 N^2 S i^2)/(l_1 + l_2 + 2 mu_r x)^2 $
         La force est négative : elle tend à fermer l'entrefer.
     ],

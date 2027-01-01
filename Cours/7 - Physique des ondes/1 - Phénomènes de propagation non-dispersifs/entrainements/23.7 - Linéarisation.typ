@@ -15,13 +15,13 @@ où $p_0$ et $rho_0$ ne dépendent ni du point M ni du temps. Dans l'approximati
 #grid(
     columns: (1fr, 1fr, 1.5fr),
     column-gutter: 1em,
-    question[$rho pdv(va(v), t)$][
+    question(réponse: [$rho pdv(va(v), t) approx rho_0 pdv(va(v)_1, t)$])[$rho pdv(va(v), t)$][
         $rho pdv(va(v), t) = (rho_0 + rho_1) pdv(va(v)_1, t) approx rho_0 pdv(va(v)_1, t)$
     ],
-    question[$rho thin div va(v)$][
+    question(réponse: [$rho thin div va(v) approx rho_0 thin div va(v)_1$])[$rho thin div va(v)$][
         $rho thin div va(v) = (rho_0 + rho_1) thin div va(v)_1 \ approx rho_0 thin div va(v)_1$
     ],
-    question[$rho (pdv(p, t) + va(v) dot grad p)$][
+    question(réponse: [$rho_0 pdv(p_1, t)$])[$rho (pdv(p, t) + va(v) dot grad p)$][
         $pdv(p, t) = pdv(p_1, t)$ est d'ordre 1 et $va(v) dot grad p = va(v)_1 dot grad p_1$ est d'ordre 2. Il reste $rho_0 pdv(p_1, t)$.
     ],
 )

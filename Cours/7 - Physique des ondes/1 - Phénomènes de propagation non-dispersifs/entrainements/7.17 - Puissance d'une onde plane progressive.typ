@@ -12,11 +12,11 @@ $ va(E)(y, t) = E_0 cos(omega t - k y) ez quad "et" quad va(B)(y, t) = E_0/c cos
 #grid(
     columns: (0.85fr, 1fr),
     column-gutter: 1em,
-    question[Calculer le vecteur de Poynting.][
+    question(réponse: [$va(Pi) = epsilon_0 c E_0^2 cos^2(omega t - k y) ey$])[Calculer le vecteur de Poynting.][
         Comme $mu_0 epsilon_0 c^2 = 1$,
         $ va(Pi) = (va(E) and va(B))/mu_0 & = E_0^2/(mu_0 c) cos^2(omega t - k y) ez and ex \ & = epsilon_0 c E_0^2 cos^2(omega t - k y) ey $
     ],
-    question[Calculer la densité volumique d'énergie électromagnétique.][
+    question(réponse: [$w_"em" = epsilon_0 E_0^2 cos^2(omega t - k y)$])[Calculer la densité volumique d'énergie électromagnétique.][
         $ w_"em" & = (epsilon_0 E^2)/2 + B^2/(2 mu_0) \ & = ((epsilon_0 E_0^2)/2 + E_0^2/(2 mu_0 c^2)) cos^2(omega t - k y) \ & = epsilon_0 E_0^2 cos^2(omega t - k y) $
     ],
 )

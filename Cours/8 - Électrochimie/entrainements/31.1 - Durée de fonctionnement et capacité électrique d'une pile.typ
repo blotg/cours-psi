@@ -60,21 +60,21 @@
 )
 #align(center, décharge)
 
-#question[
+#question(réponse: [ⓑ et ⓓ])[
     Quelles sont les propositions correctes ?
     #choix[$I = R U$][#haute($display(I = U/R)$)][$I = #quan[6.5 mA]$][$I = #quan[27 mA]$]
 ][
     Réponses ⓑ et ⓓ. La loi d'Ohm donne $I = U/R = #num("0.40")/15 = #quan[27 mA]$.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Par définition, la capacité électrique d'une pile est la charge électrique maximale $Q$ échangée entre les électrodes de la pile lors de sa décharge. D'une certaine façon, c'est une mesure de la quantité d'électricité que la pile peut stocker ou fournir. Comment s'exprime alors la capacité électrique d'une pile ?
     #choix[#haute($display((U Delta t)/R)$)][#haute($display((U^2 Delta t)/R)$)][#haute($display((U R)/(Delta t))$)][#haute($display((R Delta t)/U)$)]
 ][
     Réponse ⓐ. L'intensité est constante pendant la durée $Delta t$, donc $Q = I Delta t = (U Delta t)/R$.
 ]
 
-#question[
+#question(réponse: [$Q = #quan[0.52 A h]$])[
     Calculer en ampères-heures la capacité électrique de cette pile.
 ][
     $Q = (#num("0.40") times #num("70e3"))/15 = #qty(0.4 * 70e3 / 15, "C", chiffres: 2)$. Or $#quan[1 A h] = #quan[3600 C]$, donc $Q = #quan[0.52 A h]$.

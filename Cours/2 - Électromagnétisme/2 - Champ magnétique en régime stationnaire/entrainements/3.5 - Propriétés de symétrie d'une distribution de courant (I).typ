@@ -29,7 +29,7 @@
         On rappelle qu'un plan de symétrie (resp. antisymétrie) d'une distribution de courant est un plan pour lequel, de part et d'autre de celui-ci, les courants de la distribution sont répartis de manière strictement identique (resp. opposée).
 
         #set par(justify: false)
-        #question[
+        #question(réponse: [ⓑ et ⓒ])[
             Parmi les propositions ci-dessous, quelles sont celles qui sont correctes ?
             #choix(colonnes: 1)[Le plan $(x O y)$ est un plan de symétrie de la distribution.][Le plan $(x O y)$ est un plan d'antisymétrie de la distribution même si le solénoïde n'est pas infiniment long.][Le plan $(x O z)$ est un plan d'antisymétrie de la distribution.][Le plan $(x O z)$ est un plan de symétrie de la distribution seulement si le solénoïde est infiniment long.]
         ][

@@ -18,10 +18,10 @@ On rappelle que la résistance thermique d'un matériau de même géométrie que
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Calculer la résistance thermique de conduction du mur.][
+    question(réponse: [$R_1 = #qty(R1, "K/W", chiffres: 2)$])[Calculer la résistance thermique de conduction du mur.][
         $ R_1 = abs(T_1 - T_2)/P = #quan[10 K]/#quan[1.0e3 W] = #qty(R1, "K/W", chiffres: 2) $
     ],
-    question[Calculer la conductivité thermique $lambda_1$ du béton.][
+    question(réponse: [$lambda_1 = #qty(calc.round(λ1, digits: 1), "W/K/m")$])[Calculer la conductivité thermique $lambda_1$ du béton.][
         La surface du mur est $S = h L = #quan[25 m^2]$, donc
         $ lambda_1 = e/(R_1 S) = #quan[0.30 m]/(#quan[1.0e-2 K/W] times #quan[25 m^2]) = #qty(calc.round(λ1, digits: 1), "W/K/m") $
     ],
@@ -31,7 +31,7 @@ Deux conducteurs thermiques (1) et (2) sont en _association série_ lorsque la p
 
 On isole ce mur avec une plaque de polystyrène de conductivité $lambda_2 = #quan[4.0e-2 W/K/m]$ afin que la puissance thermique traversant le mur isolé soit divisée par 5 pour le même écart de température $abs(T_1 - T_2)$.
 
-#question[
+#question(réponse: [$e_2 = #quan[4.0 cm]$])[
     Calculer l'épaisseur d'isolant nécessaire.
 ][
     Les deux matériaux sont en série. Pour diviser la puissance par 5 avec le même écart de température, il faut multiplier la résistance thermique par 5 : $R_1 + R_2 = 5 R_1$, donc $R_2 = 4 R_1$. Or $R_2 = e_2/(lambda_2 S)$, donc

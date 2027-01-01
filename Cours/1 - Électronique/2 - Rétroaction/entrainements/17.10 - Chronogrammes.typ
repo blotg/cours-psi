@@ -56,7 +56,7 @@
     chrono(triangle, [(3)]),
 )
 
-#question[
+#question(réponse: [Le signal (2)])[
     Lequel de ces signaux ne présente pas de saturation ?
 ][
     Le signal (2) est le seul qui a l'allure d'une sinusoïde. Le signal (1) est écrêté : la tension de sortie sature. Le signal (3) a une pente constante sur chaque demi-période : la vitesse de balayage sature.
@@ -71,13 +71,13 @@ Associer les chronogrammes précédents aux paramètres d'alimentation donnés c
     #grid(
         columns: (1fr,) * 3,
         column-gutter: 1em,
-        question[$U = #quan[1.0 V]$ et $f = #quan[1.0 kHz]$][
+        question(réponse: [Chronogramme (2)])[$U = #quan[1.0 V]$ et $f = #quan[1.0 kHz]$][
             Chronogramme (2). Le gain vaut 10, donc $s$ a pour amplitude $S = #quan[10 V] < V_"sat"$. Sa pente maximale vaut $2 pi f S = #qty(pente(1, 1e3) * 1e-6, "V/us", chiffres: 1)$, inférieure à la vitesse de balayage. Il n'y a aucune saturation.
         ],
-        question[$U = #quan[5.0 V]$ et $f = #quan[1.0 kHz]$][
+        question(réponse: [Chronogramme (1)])[$U = #quan[5.0 V]$ et $f = #quan[1.0 kHz]$][
             Chronogramme (1). La tension de sortie devrait atteindre #quan[50 V] : elle sature à $V_"sat" = #quan[15 V]$.
         ],
-        question[$U = #quan[1.0 V]$ et $f = #quan[300 kHz]$][
+        question(réponse: [Chronogramme (3)])[$U = #quan[1.0 V]$ et $f = #quan[300 kHz]$][
             Chronogramme (3). $s$ devrait avoir une amplitude $S = #quan[10 V]$, donc une pente maximale $2 pi f S = #quan[19 V/us]$, supérieure à la vitesse de balayage : l'ALI sature en vitesse de balayage.
         ],
     )
@@ -105,13 +105,13 @@ On rappelle que plus un signal présente de discontinuités de tensions, plus so
 #grid(
     columns: (1fr,) * 3,
     column-gutter: 1em,
-    question[#spectre(..raies(sinus))][
+    question(réponse: [Chronogramme (2)])[#spectre(..raies(sinus))][
         Chronogramme (2). Ce spectre ne comporte qu'une composante, il correspond donc à un signal sinusoïdal.
     ],
-    question[#spectre(..raies(écrêté))][
+    question(réponse: [Chronogramme (1)])[#spectre(..raies(écrêté))][
         Chronogramme (1). Ce spectre et le suivant comportent tous deux des harmoniques. Celui-ci est plus riche en hautes fréquences : il correspond au signal qui présente les ruptures de pente les plus marquées.
     ],
-    question[#spectre(..raies(triangle))][
+    question(réponse: [Chronogramme (3)])[#spectre(..raies(triangle))][
         Chronogramme (3), par élimination. L'allure de ce signal est plus proche de celle d'une sinusoïde.
     ],
 )

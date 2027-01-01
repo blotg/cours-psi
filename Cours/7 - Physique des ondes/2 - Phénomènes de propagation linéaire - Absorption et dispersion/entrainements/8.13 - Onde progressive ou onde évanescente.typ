@@ -15,13 +15,13 @@ Nous nous intéressons à un champ électrique de la forme $underline(va(E))(x, 
     column-gutter: 1em,
     // Cahier : « k² = −iω/c », qui n'est pas homogène si c est une célérité.
     // C'est la relation de dispersion de l'équation de diffusion (cf. cours).
-    question[$underline(k)^2 = -i omega/D$ avec $D > 0$][
+    question(réponse: [ⓒ])[$underline(k)^2 = -i omega/D$ avec $D > 0$][
         Réponse ⓒ. $-i = ((1 - i)/sqrt(2))^2$, donc #box[$underline(k) = (1 - i) sqrt(omega/(2 D))$] : $k'$ et $k''$ sont non nuls, et $k'' < 0$.
     ],
-    question[$underline(k)^2 = (omega^2 - omega_p^2)/c^2$ avec $omega > omega_p$][
+    question(réponse: [ⓐ])[$underline(k)^2 = (omega^2 - omega_p^2)/c^2$ avec $omega > omega_p$][
         Réponse ⓐ. $underline(k)^2 > 0$, donc $underline(k)$ est réel : $underline(k) = k'$.
     ],
-    question[$underline(k)^2 = (omega^2 - omega_p^2)/c^2$ avec $omega < omega_p$][
+    question(réponse: [ⓑ])[$underline(k)^2 = (omega^2 - omega_p^2)/c^2$ avec $omega < omega_p$][
         Réponse ⓑ. $underline(k)^2 < 0$, donc $underline(k)$ est imaginaire pur : $underline(k) = i k''$.
     ],
 )

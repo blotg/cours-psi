@@ -10,13 +10,13 @@ Dans chacun des cas suivants, on cherche à savoir à quelle condition l'express
 $ pdv(n, x, 2)(x, t) - 1/D pdv(n, t)(x, t) = 0 $
 Pour chaque cas ci-dessous, on injectera les propositions dans l'équation de diffusion.
 
-#question[
+#question(réponse: [$alpha^2 D - beta = 0$])[
     $n(x, t) = n_0 exp(alpha x + beta t)$
 ][
     $pdv(n, t) = beta n$ et $pdv(n, x, 2) = alpha^2 n$. En injectant dans l'équation de diffusion, on trouve $alpha^2 D - beta = 0$.
 ]
 
-#question[
+#question(réponse: [$delta = plus.minus sqrt((2 D)/omega)$])[
     $n(x, t) = n_0 exp(-x/delta) cos(omega t - x/delta)$
 ][
     On calcule les dérivées :
@@ -29,7 +29,7 @@ Pour chaque cas ci-dessous, on injectera les propositions dans l'équation de di
     En injectant dans l'équation de diffusion, on trouve $-(2 D)/delta^2 + omega = 0$, soit $delta = plus.minus sqrt((2 D)/omega)$.
 ]
 
-#question[
+#question(réponse: [$D = 1/(4 a)$])[
     $n(x, t) = K/sqrt(t) exp(-(a x^2)/t)$
 ][
     On calcule les dérivées :

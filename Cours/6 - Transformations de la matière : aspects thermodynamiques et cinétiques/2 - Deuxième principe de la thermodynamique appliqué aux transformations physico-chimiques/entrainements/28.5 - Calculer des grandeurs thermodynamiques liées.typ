@@ -24,7 +24,7 @@ La loi de Hess généralisée permet d'exprimer une enthalpie libre standard de 
     ),
 )
 
-#question[
+#question(réponse: [$Delta_r G^circ = #quan[-78 kJ/mol]$])[
     Calculer $Delta_r G^circ$ à #quan[298 K], en #unit("kJ/mol").
 ][
     $
@@ -33,7 +33,7 @@ La loi de Hess généralisée permet d'exprimer une enthalpie libre standard de 
     $
 ]
 
-#question[
+#question(réponse: [$Delta_r S^circ = #quan[-123.5 J/K/mol]$])[
     Calculer $Delta_r S^circ$ à #quan[298 K], en #unit("J/K/mol").
 ][
     $ Delta_r S^circ = (Delta_r H^circ - Delta_r G^circ)/T = ((#num("-114.8")) - (-78))/298 times 10^3 = #quan[-123.5 J/K/mol] $

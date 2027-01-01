@@ -14,16 +14,16 @@ On rappelle que la puissance moyenne se calcule à l'aide de la formule suivante
 #grid(
     columns: (0.85fr, 1fr, 1.15fr, 1.15fr),
     column-gutter: 1.2em,
-    question[Quel est le nombre de spires au secondaire ?][
+    question(réponse: [$N_2 = 100$ spires])[Quel est le nombre de spires au secondaire ?][
         $N_2 = m N_1 = #num("0.10") times 1000 = 100$ spires.
     ],
-    question[Calculer la valeur de la tension efficace au secondaire.][
+    question(réponse: [$U_2 = #quan[50 V]$])[Calculer la valeur de la tension efficace au secondaire.][
         $U_2 = m E = #num("0.10") times #quan[500 V] = #quan[50 V]$
     ],
-    question[Calculer la valeur de l'intensité efficace du courant circulant dans le secondaire.][
+    question(réponse: [$I_2 = #quan[20 A]$])[Calculer la valeur de l'intensité efficace du courant circulant dans le secondaire.][
         $I_2 = cal(P)/(U_2 cos(phi)) = #quan[500 W]/(#math.class("normal", quan[50 V]) times #math.class("normal", num("0.50"))) = #quan[20 A]$
     ],
-    question[Calculer la valeur de l'intensité efficace du courant circulant dans le primaire.][
+    question(réponse: [$I_1 = #quan[2.0 A]$])[Calculer la valeur de l'intensité efficace du courant circulant dans le primaire.][
         $I_1 = m I_2 = #num("0.10") times #quan[20 A] = #quan[2.0 A]$
     ],
 )

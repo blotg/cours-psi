@@ -49,16 +49,16 @@ On associe à un contour orienté son vecteur normal en utilisant la règle dite
 #grid(
     columns: (1fr, 1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$-ey$][
+    question(réponse: [ⓓ])[$-ey$][
         Réponse ⓓ. Le contour descend du côté des $x$ négatifs et remonte du côté des $x$ positifs : il tourne de $ex$ vers $ez$, et $ex and ez = -ey$.
     ],
-    question[$-ex$][
+    question(réponse: [Aucune])[$-ex$][
         Aucune. Seul ⓐ est dans le plan $(O y z)$, mais son vecteur normal est $+ex$.
     ],
-    question[$ez$][
+    question(réponse: [ⓑ])[$ez$][
         Réponse ⓑ. Du côté des $y$ positifs, le contour est parcouru selon $-ex$ : il tourne de $ex$ vers $ey$, et $ex and ey = ez$.
     ],
-    question[$ex$][
+    question(réponse: [ⓐ])[$ex$][
         Réponse ⓐ. Le côté du bas est parcouru selon $+ey$, puis le contour remonte : il tourne de $ey$ vers $ez$, et $ey and ez = ex$.
     ],
 )

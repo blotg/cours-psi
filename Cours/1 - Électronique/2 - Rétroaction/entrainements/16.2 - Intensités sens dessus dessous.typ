@@ -46,26 +46,26 @@ L'amplificateur linéaire intégré suivant est idéal et fonctionne en régime 
     columns: (1fr, auto),
     column-gutter: 1em,
     [
-        #question[
+        #question(réponse: [$i_1 = i_2 + i'_1$])[
             Exprimer la loi des nœuds au point D en fonction des intensités $i_1$, $i_2$ et $i'_1$.
         ][
             $i_1$ arrive en D, $i_2$ et $i'_1$ en repartent : $i_1 = i_2 + i'_1$.
         ]
 
-        #question[
+        #question(réponse: [$u_1/R_1 = u_2/R_2 + C_1 dv(u'_1, t)$])[
             Exprimer la loi des nœuds au point D en fonction des tensions $u_1$, $u_2$, $u'_1$, des résistances $R_1$, $R_2$ et de la capacité $C_1$ du condensateur supérieur.
         ][
             Tous les dipôles sont en convention récepteur, donc
             $ u_1/R_1 = u_2/R_2 + C_1 dv(u'_1, t) $
         ]
 
-        #question[
+        #question(réponse: [$i_1 = -i'_2$])[
             Indiquer la relation entre les intensités $i_1$ et $i'_2$.
         ][
             Le courant d'entrée $i_+$ de l'ALI est nul, donc $i_1 = -i'_2$.
         ]
 
-        #question[
+        #question(réponse: [$display(i'_2 = (V_"D" - V_"A")/R_1)$ et $display(i'_2 = C_2 dv(V_"A", t))$])[
             En déduire l'expression de l'intensité $i'_2$ en fonction de $V_"A"$, $V_"D"$ et $R_1$ ainsi que de $C_2$ et $V_"A"$.
         ][
             $i_1 = (V_"A" - V_"D")/R_1$, donc $display(i'_2 = (V_"D" - V_"A")/R_1)$. Aux bornes de $C_2$, on a aussi $display(i'_2 = C_2 dv(V_"A", t))$.

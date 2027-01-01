@@ -36,14 +36,14 @@
     mur,
 )
 
-#question[
+#question(réponse: [$T(x) = p_v/(2 lambda) x (L - x) + (T_1 - T_0) x/L + T_0$])[
     Exprimer le profil de température $T(x)$ dans le béton.
 ][
     On intègre deux fois : $dv(T, x) = -p_v/lambda x + A$, puis $T(x) = -p_v/lambda x^2/2 + A x + B$. Les conditions aux limites $T(0) = T_0$ et $T(L) = T_1$ donnent $B = T_0$ et $A = (T_1 - T_0)/L + (p_v L)/(2 lambda)$, donc
     $ T(x) = p_v/(2 lambda) x (L - x) + (T_1 - T_0) x/L + T_0 $
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     La température est maximale à l'abscisse $x_1 = 3 L slash 10$. L'expression de $p_v$ est :
     #choix[$3 lambda L (T_0 - T_1)$][$(3 lambda)/L^2 (T_0 - T_1)$][$5 lambda L (T_0 - T_1)$][$(5 lambda)/L^2 (T_0 - T_1)$]
 ][
@@ -51,7 +51,7 @@
     $ p_v/lambda times (3 L)/10 = (T_1 - T_0)/L + (p_v L)/(2 lambda) quad "donc" quad p_v/lambda times L/5 = (T_0 - T_1)/L quad "et" quad p_v = (5 lambda)/L^2 (T_0 - T_1) $
 ]
 
-#question[
+#question(réponse: [$p_v = #qty(calc.round(5 * 1.2 * 10), "W/m^3")$])[
     Calculer $p_v$.
 ][
     $ p_v = (5 times #quan[1.2 W/K/m])/(#quan[1.0 m])^2 times #quan[10 K] = #qty(calc.round(5 * 1.2 * 10), "W/m^3") $

@@ -17,11 +17,11 @@ $ rot (va(A)) = (1/r pdv(A_z, theta) - pdv(A_theta, z)) er + (pdv(A_r, z) - pdv(
 #grid(
     columns: (1.4fr, 1fr),
     column-gutter: 1em,
-    question[$rot (-r^2/a er - 2 r theta etheta + 3 z ez)$][
+    question(réponse: [$-4 theta ez$])[$rot (-r^2/a er - 2 r theta etheta + 3 z ez)$][
         Les composantes selon $er$ et $etheta$ sont nulles. Il reste
         $ 1/r (pdv((-2 r^2 theta), r) - 0) ez = -4 theta ez $
     ],
-    question[$rot (r etheta)$][
+    question(réponse: [$2 ez$])[$rot (r etheta)$][
         $ 1/r pdv((r^2), r) ez = 2 ez $
     ],
 )

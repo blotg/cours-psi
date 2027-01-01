@@ -46,7 +46,7 @@
         - et [réactif] la concentration du réactif.
         Cela se manifeste sur la courbe par un palier horizontal de valeur $i_"diff"$. Ci-contre, on donne la courbe $i$–$E$ pour le couple #cpl("Cu^2+", "Cu") en milieu aqueux.
 
-        #question[
+        #question(réponse: [ⓒ])[
             Quelle espèce est soumise à un phénomène de diffusion ?
             #choix[#ce("H+")][#ce("Cu")][#ce("Cu^2+")][#ce("H2O")]
         ][
@@ -58,10 +58,10 @@
     courbe,
 )
 
-#question[Que vaut $i_"diff"$ pour cette réaction ?][
+#question(réponse: [$i_"diff" = #quan[-0.3 mA]$])[Que vaut $i_"diff"$ pour cette réaction ?][
     On lit la valeur du palier : $i_"diff" = #quan[-0.3 mA]$. Le signe est celui d'un courant cathodique ; la relation de l'énoncé donne sa valeur absolue.
 ]
 
-#question[Que vaut $i_"diff"$ si on dilue la solution d'un facteur 10 ?][
+#question(réponse: [$i_"diff" = #quan[-0.03 mA]$])[Que vaut $i_"diff"$ si on dilue la solution d'un facteur 10 ?][
     La concentration du réactif est divisée par 10, donc $i_"diff"$ aussi : $i_"diff" = #quan[-0.03 mA]$.
 ]

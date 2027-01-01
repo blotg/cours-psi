@@ -37,9 +37,9 @@
 #grid(
     columns: (1.4fr, 0.7fr, 1fr),
     column-gutter: 1em,
-    question[de tête ?][
+    question(réponse: [Le limonène])[de tête ?][
         On convertit en #unit("m^2/s") : #num(D-limonène, chiffres: 2) pour le limonène et #num(D-vanilline, chiffres: 2) pour la vanilline. C'est donc le limonène, qui a le plus grand coefficient de diffusion.
     ],
-    question[de cœur ?][Le géraniol.],
-    question[de fond ?][La vanilline, qui a le plus petit coefficient de diffusion.],
+    question(réponse: auto)[de cœur ?][Le géraniol.],
+    question(réponse: [La vanilline])[de fond ?][La vanilline, qui a le plus petit coefficient de diffusion.],
 )

@@ -37,23 +37,23 @@
     columns: (1fr, 1.1fr, 1fr),
     column-gutter: 1.5em,
     row-gutter: 0.75em,
-    question[$u_1 = e - R_1 i_1$][
+    question(réponse: [Vraie])[$u_1 = e - R_1 i_1$][
         Vraie, d'après la loi des mailles au primaire.
     ],
-    question[$u_2 = m e - m^2 R_1 i_2$][
+    question(réponse: [Fausse])[$u_2 = m e - m^2 R_1 i_2$][
         Fausse. Vu du secondaire, le primaire est une source $m e$ en série avec $m^2 R_1$, mais $i_2$ est en convention récepteur pour cette source : $u_2 = m e + m^2 R_1 i_2$.
     ],
-    question[$u_1 = R_2/m^2 i_1$][
+    question(réponse: [Vraie])[$u_1 = R_2/m^2 i_1$][
         Vraie. Vu du primaire, le secondaire est une résistance $R_2/m^2$.
     ],
 
-    question[$u_2 = m e + m^2 R_2 i_2$][
+    question(réponse: [Fausse])[$u_2 = m e + m^2 R_2 i_2$][
         Fausse. La loi d'Ohm donne $u_2 = -R_2 i_2$, et le primaire vu du secondaire donne $u_2 = m e + m^2 R_1 i_2$.
     ],
-    question[$i_2 = (m e)/(R_2 + m^2 R_1)$][
+    question(réponse: [Fausse])[$i_2 = (m e)/(R_2 + m^2 R_1)$][
         Fausse. La loi des mailles donne $m e + m^2 R_1 i_2 + R_2 i_2 = 0$, donc $i_2 = -(m e)/(R_2 + m^2 R_1)$.
     ],
-    question[$i_1 = e/(R_1 + R_2\/m^2)$][
+    question(réponse: [Vraie])[$i_1 = e/(R_1 + R_2\/m^2)$][
         Vraie. La loi des mailles donne $e = R_1 i_1 + R_2/m^2 i_1$.
     ],
 )

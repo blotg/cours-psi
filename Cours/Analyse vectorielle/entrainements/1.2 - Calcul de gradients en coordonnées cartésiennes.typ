@@ -17,23 +17,23 @@ $ grad (f(x, y, z)) = pdv(f, x) ex + pdv(f, y) ey + pdv(f, z) ez $
     columns: (1fr, 1fr),
     column-gutter: 1em,
     row-gutter: 0.9em,
-    question[$grad (x y + y z + z x + (x y z)/a)$][
+    question(réponse: [$(y + z + (y z)/a) ex + (x + z + (x z)/a) ey + (x + y + (x y)/a) ez$])[$grad (x y + y z + z x + (x y z)/a)$][
         On dérive par rapport à chaque variable en gardant les deux autres constantes.
         $ (y + z + (y z)/a) ex + (x + z + (x z)/a) ey + (x + y + (x y)/a) ez $
         La réponse attendue est bien un vecteur !
     ],
-    question[$grad (3 x^2 + 2 a (y - z) + b^2)$][
+    question(réponse: auto)[$grad (3 x^2 + 2 a (y - z) + b^2)$][
         $ 6 x ex + 2 a ey - 2 a ez $
     ],
 
-    question[$grad (x^2 y + y^2 z + z^2 x + a^3)$][
+    question(réponse: auto)[$grad (x^2 y + y^2 z + z^2 x + a^3)$][
         $ (2 x y + z^2) ex + (x^2 + 2 y z) ey + (y^2 + 2 z x) ez $
     ],
-    question[$grad (2 x y + 8 a^2 exp(z/(2 b)) - 6 c^2)$][
+    question(réponse: auto)[$grad (2 x y + 8 a^2 exp(z/(2 b)) - 6 c^2)$][
         $ 2 y ex + 2 x ey + (4 a^2)/b exp(z/(2 b)) ez $
     ],
 
-    question[$grad (8 x^2 y + (6 a^4)/y - 5 b^2 z)$][
+    question(réponse: auto)[$grad (8 x^2 y + (6 a^4)/y - 5 b^2 z)$][
         $ 16 x y ex + (8 x^2 - (6 a^4)/y^2) ey - 5 b^2 ez $
     ],
 )

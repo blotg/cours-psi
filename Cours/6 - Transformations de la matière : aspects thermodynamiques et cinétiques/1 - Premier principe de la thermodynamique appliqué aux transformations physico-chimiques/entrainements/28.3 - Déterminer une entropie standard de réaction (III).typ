@@ -21,13 +21,13 @@ De la relation d'Euler découle une relation permettant d'exprimer une entropie 
 
 Exprimer puis calculer l'entropie standard de réaction $Delta_r S^circ$ (en #unit("J/K/mol")) en fonction des entropies molaires standard des composés impliqués dans chacune des réactions suivantes, réalisées à une température de #quan[298 K] et à la pression standard $P^circ = #quan[1 bar]$.
 
-#question[
+#question(réponse: [$Delta_r S^circ = #quan[-44.5 J/K/mol]$])[
     Synthèse de l'eau sous forme gazeuse : $ce("H2(g)") + 1/2 thin ce("O2(g)") = ce("H2O(g)")$.
 ][
     $ Delta_r S^circ = S_m^circ (ce("H2O(g)")) - S_m^circ (ce("H2(g)")) - 1/2 S_m^circ (ce("O2(g)")) = 189 - 131 - 205/2 = #quan[-44.5 J/K/mol] $
 ]
 
-#question[
+#question(réponse: [$Delta_r S^circ = #quan[-3 J/K/mol]$])[
     Synthèse du méthane : $ce("CH3OH(l)") + ce("H2(g)") = ce("CH4(g)") + ce("H2O(l)")$.
 ][
     $
@@ -37,7 +37,7 @@ Exprimer puis calculer l'entropie standard de réaction $Delta_r S^circ$ (en #un
     La variation est faible, car la quantité de matière de gaz ne change pas.
 ]
 
-#question[
+#question(réponse: [$Delta_r S^circ = #quan[-2 J/K/mol]$])[
     Combustion de l'acide éthanoïque : $ce("CH3COOH(l)") + 2 thin ce("O2(g)") = 2 thin ce("CO2(g)") + 2 thin ce("H2O(l)")$.
 ][
     $

@@ -39,22 +39,22 @@ Associer un chronogramme à chacune des caractéristiques données ci-dessus. #h
     columns: (1fr,) * 3,
     column-gutter: 1em,
     row-gutter: 0.5em,
-    question[#chrono(-1, décalé)][
+    question(réponse: [Caractéristique (3)])[#chrono(-1, décalé)][
         Caractéristique (3). Il n'y a qu'une tension de bascule, non nulle : c'est un comparateur simple décalé, (3) ou (4). $s$ est positive quand $e$ est supérieure à la tension de bascule.
     ],
-    question[#chrono(1, zéro)][
+    question(réponse: [Caractéristique (1)])[#chrono(1, zéro)][
         Caractéristique (1). Il n'y a qu'une tension de bascule, nulle : c'est (1) ou (2). $s$ est positive quand $e$ est positive.
     ],
-    question[#chrono(-1, hystérésis)][
+    question(réponse: [Caractéristique (5)])[#chrono(-1, hystérésis)][
         Caractéristique (5). Il y a deux tensions de bascule : c'est un comparateur à hystérésis, (5) ou (6). $s$ devient positive quand $e$ atteint la tension de bascule positive en augmentant.
     ],
-    question[#chrono(1, hystérésis)][
+    question(réponse: [Caractéristique (6)])[#chrono(1, hystérésis)][
         Caractéristique (6). Il y a deux tensions de bascule : c'est (5) ou (6). $s$ devient négative quand $e$ atteint la tension de bascule positive en augmentant.
     ],
-    question[#chrono(1, décalé)][
+    question(réponse: [Caractéristique (4)])[#chrono(1, décalé)][
         Caractéristique (4). Il n'y a qu'une tension de bascule, non nulle : c'est (3) ou (4). $s$ est négative quand $e$ est supérieure à la tension de bascule.
     ],
-    question[#chrono(-1, zéro)][
+    question(réponse: [Caractéristique (2)])[#chrono(-1, zéro)][
         Caractéristique (2). Il n'y a qu'une tension de bascule, nulle : c'est (1) ou (2). $s$ est négative quand $e$ est positive.
     ],
 )

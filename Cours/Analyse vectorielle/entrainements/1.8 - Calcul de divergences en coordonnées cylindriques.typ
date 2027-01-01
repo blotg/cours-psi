@@ -15,10 +15,10 @@ $ div(va(A)) = 1/r pdv((r A_r), r) + 1/r pdv(A_theta, theta) + pdv(A_z, z) $
 #grid(
     columns: (1.4fr, 1fr),
     column-gutter: 1em,
-    question[$div(-r^2/a er - 2 r theta etheta + 3 z ez)$][
+    question(réponse: [$1 - (3 r)/a$])[$div(-r^2/a er - 2 r theta etheta + 3 z ez)$][
         $ 1/r pdv(, r) (-r^3/a) + 1/r pdv(, theta) (-2 r theta) + pdv(, z)(3 z) & = -(3 r)/a - 2 + 3 \ & = 1 - (3 r)/a $
     ],
-    question[$div(r etheta)$][
+    question(réponse: [$0$])[$div(r etheta)$][
         La seule composante non nulle, $A_theta = r$, ne dépend pas de $theta$ : la divergence est nulle.
     ],
 )

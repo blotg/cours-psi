@@ -20,7 +20,7 @@
 - Dans un fluide, les ondes acoustiques se propagent à la vitesse $v_f = 1/sqrt(rho_0 chi)$, où $rho_0$ est la masse volumique du fluide au repos et $chi$ sa compressibilité isentropique.
 - Dans un solide, les ondes acoustiques se propagent à la vitesse $v_s = sqrt(E/rho)$, où $rho$ est la masse volumique et $E$ le module de Young.
 
-#question[
+#question(réponse: [Dans l'eau])[
     Pour l'air, aux conditions usuelles de température et de pression, $rho_"air" = #quan[1.3 kg/m^3]$ et $chi_"air" = #quan[7e-6 Pa^-1]$. Dans le cas de l'eau, on a $rho_"eau" = #quan[1e3 kg/m^3]$ et $chi_"eau" = #quan[4.5e-10 Pa^-1]$. Dans quel fluide la vitesse de propagation des ondes acoustiques est-elle la plus élevée ?
 ][
     Dans l'eau. Le rapport des deux vitesses au carré est
@@ -28,13 +28,13 @@
     Les vitesses sont $v_"air" approx #qty(v-air, "m/s", chiffres: 2)$ et $v_"eau" approx #qty(v-eau, "m/s", chiffres: 2)$.
 ]
 
-#question[
+#question(réponse: [Par 4])[
     En assimilant l'air à un gaz parfait, on peut montrer que la vitesse de propagation s'exprime $v_f = A sqrt(T)$ où $A$ est une constante et $T$ la température (en kelvins). Par combien faut-il multiplier la température pour que cette vitesse soit multipliée par deux ?
 ][
     Par 4, car $sqrt(4) = 2$.
 ]
 
-#question[
+#question(réponse: [Dans l'acier])[
     Pour l'acier, on a $E_"acier" = #quan[200 GPa]$ et $rho_"acier" = #quan[7.8e3 kg/m^3]$. Les ondes acoustiques vont-elles plus rapidement dans l'eau ou dans l'acier ?
 ][
     Dans l'acier. Le rapport des deux vitesses au carré est

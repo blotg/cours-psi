@@ -52,7 +52,7 @@ Un maitre d'œuvre doit choisir un isolant pour fabriquer un mur avec comme cont
 
 // Cahier : épaisseur de 16 cm pour le polyuréthane (7 × 0,022 = 0,154 m) et
 // déphasage de 19 h 20 pour la vermiculite (19 h 13).
-#question[
+#question(réponse: [Les bottes de paille])[
     Quel isolant choisira-t-il ?
 ][
     Les bottes de paille. L'épaisseur minimale est $e = lambda r$ avec $r = #quan[7.0 m^2 K/W]$ :

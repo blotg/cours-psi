@@ -34,20 +34,20 @@
     [
         On considère un morceau de zinc en présence d'eau aérée. Le processus électrochimique qui a lieu est schématisé ci-contre. Les deux couples rédox intervenant dans la réaction d'oxydoréduction sont #cpl("O2", "HO^-") et #cpl("Zn^2+", "Zn").
 
-        #question[Quelle espèce se corrode ?][Le zinc #ce("Zn"), qui s'oxyde sous l'action du dioxygène.]
+        #question(réponse: [Le zinc #ce("Zn")])[Quelle espèce se corrode ?][Le zinc #ce("Zn"), qui s'oxyde sous l'action du dioxygène.]
 
-        #question[Quelle espèce se réduit ?][Le dioxygène #ce("O2"), qui se réduit en #ce("HO^-").]
+        #question(réponse: [Le dioxygène #ce("O2")])[Quelle espèce se réduit ?][Le dioxygène #ce("O2"), qui se réduit en #ce("HO^-").]
     ],
     processus,
 )
 
-#question[
+#question(réponse: [#ce("2 Zn + O2 + 2 H2O = 2 Zn^2+ + 4 HO^-")])[
     Écrire la réaction d'oxydoréduction se produisant. On choisira comme nombres stœchiométriques les plus petits entiers possibles.
 ][
     On combine #ce("O2 + 2 H2O + 4 e^- = 4 HO^-") et deux fois #ce("Zn = Zn^2+ + 2 e^-") : #ce("2 Zn + O2 + 2 H2O = 2 Zn^2+ + 4 HO^-").
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Au cours de la réaction d'oxydoréduction, comment varie le pH ?
     #choix[Le pH augmente.][Le pH reste constant.][Le pH diminue.]
 ][
@@ -56,7 +56,7 @@
 
 // Cahier : « cet oxyde de zinc » dans l'énoncé et les propositions, alors que
 // Zn(OH)₂ est un hydroxyde.
-#question[
+#question(réponse: [ⓐ])[
     En présence de #ce("HO^-"), les ions #ce("Zn^2+") précipitent sous forme de #ce("Zn(OH)2"). Cet hydroxyde de zinc forme à la surface du zinc une couche imperméable. Quelle phrase est juste ?
     #choix(colonnes: 1)[Le zinc se passive progressivement.][Le zinc s'oxyde toujours même s'il est entièrement recouvert d'hydroxyde de zinc.][La couche d'hydroxyde va se dissoudre progressivement car le milieu devient acide.][Le zinc cesse de s'oxyder mais le dioxygène se réduit toujours.]
 ][

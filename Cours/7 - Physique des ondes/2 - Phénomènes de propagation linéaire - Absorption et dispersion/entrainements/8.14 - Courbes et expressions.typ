@@ -29,19 +29,19 @@
         Dans chaque cas, indiquer la ou les courbes qui correspondent à chaque expression de $va(E)$ fournie.
 
         // Cahier : « La norme de E est une fonction sinusoïdale » ; il s'agit de E_z.
-        #question[
+        #question(réponse: [Courbes 1 et 4])[
             $va(E)(x, t) = E_0 cos(omega t - k x) ez$
         ][
             Courbes 1 et 4. $E$ est une fonction sinusoïdale de $x$ et de $t$.
         ]
 
-        #question[
+        #question(réponse: [Courbes 1 et 2])[
             $va(E)(x, t) = E_0 cos(omega t) exp(-k x) ez$ avec $k > 0$
         ][
             Courbes 1 et 2. $E$ est une fonction sinusoïdale de $t$ et décroit exponentiellement avec $x$.
         ]
 
-        #question[
+        #question(réponse: [Courbes 1 et 3])[
             $va(E)(x, t) = E_0 cos(omega t - k' x) exp(-k'' x) ez$ avec $k'' > 0$
         ][
             Courbes 1 et 3. $E$ est une fonction sinusoïdale de $t$. Elle décroit exponentiellement avec $x$, mais en présentant des oscillations.

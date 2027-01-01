@@ -20,7 +20,7 @@
             )
         $
 
-        #question[
+        #question(réponse: [$T(L) = (T_1 + R_"th" h_2 S T_2)/(1 + R_"th" h_2 S)$])[
             Quelle est l'expression de $T(L)$ ?
         ][
             On élimine $phi$ : $T_1 - T(L) = R_"th" h_2 S (T(L) - T_2)$. On isole $T(L)$ :

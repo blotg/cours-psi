@@ -15,10 +15,13 @@
 // C'est ce qui vidait la liste de matériel et le barème des évaluations des
 // TP, et la double colonne d'hypothèses des points clés. On les rend en
 // grille CSS, en reportant les pistes de colonnes.
-#let _piste(t) = if type(t) == fraction { "minmax(0, " + repr(t) + ")" } else { "auto" }
+//
+// `--piste-min` vaut zéro, sauf dans une grille qui porte des questions : leurs
+// volets ont besoin de place (cf. site.css).
+#let _piste(t) = if type(t) == fraction { "minmax(var(--piste-min), " + repr(t) + ")" } else { "auto" }
 
 #let _colonnes(c) = if type(c) == int {
-    "repeat(" + str(c) + ", minmax(0, 1fr))"
+    "repeat(" + str(c) + ", minmax(var(--piste-min), 1fr))"
 } else if type(c) == array and c.len() > 0 {
     c.map(_piste).join(" ")
 } else {
@@ -43,6 +46,26 @@
         .join()
 }
 
+// Ce contenu porte-t-il l'étiquette `étiquette`, à quelque profondeur ?
+#let _porte(c, étiquette) = type(c) == content and (
+    c.at("label", default: none) == étiquette
+        or c.at("children", default: ()).any(e => _porte(e, étiquette))
+        or ("body", "child").any(k => c.has(k) and _porte(c.at(k), étiquette))
+)
+
+// Une ligne de figures au-dessus d'une ligne de questions (entrainement 3.12) :
+// chaque figure rejoint sa question dans la même cellule. Le site change le
+// nombre de colonnes selon la place, et les en séparerait.
+#let _figures-avec-questions(enfants, colonnes) = {
+    let n = if type(colonnes) == int { colonnes } else { colonnes.len() }
+    let contenu(c) = if c.func() == grid.cell { c.body } else { c }
+    let spéciaux = enfants.any(c => c.func() in (grid.hline, grid.vline, grid.header, grid.footer))
+    if n < 2 or spéciaux or enfants.len() != 2 * n { return enfants }
+    let (hautes, basses) = enfants.chunks(n)
+    if hautes.any(c => _porte(c, <réponse>)) or not basses.all(c => _porte(c, <réponse>)) { return enfants }
+    hautes.zip(basses).map(((h, b)) => contenu(h) + contenu(b))
+}
+
 // Un tracé cetz/zap est de la mise en page : sans `html.frame`, il sort une
 // balise vide. Le frame le rend en SVG, à sa taille naturelle.
 //
@@ -63,11 +86,30 @@
         html.elem(
             "div",
             attrs: (class: "grille", style: "grid-template-columns: " + _colonnes(it.columns)),
-            _cellules(it.children, (grid.vline,)),
+            _cellules(_figures-avec-questions(it.children, it.columns), (grid.vline,)),
+        )
+    } else { it }
+    // Les propositions d'une question à choix : les colonnes du papier quand
+    // elles tiennent, moins sinon (cf. `.choix` dans site.css).
+    show <choix>: it => context if target() == "html" {
+        html.elem(
+            "div",
+            attrs: (class: "choix", style: "--colonnes: " + str(it.columns.len())),
+            _cellules(it.children, ()),
         )
     } else { it }
     show stack: it => context if target() == "html" {
         html.elem("div", attrs: (class: "pile"), _cellules(it.children, (h, v)))
+    } else { it }
+    // `align` est effacé de la même façon : un schéma ou un tableau centré dans
+    // un énoncé disparaissait, et la question renvoyait à une figure absente.
+    show align: it => context if target() == "html" {
+        html.elem("div", attrs: (class: "aligné"), it.body)
+    } else { it }
+    // Un tableau plus large que la page défile dans sa boite, au lieu de sortir
+    // de l'écran.
+    show table: it => context if target() == "html" {
+        html.elem("div", attrs: (class: "tableau"), it)
     } else { it }
     // `underline` et `overline` sont *effacés* à l'export MathML (« underline
     // was ignored during MathML export »), sans laisser la moindre trace : le
@@ -109,7 +151,8 @@
     // restent en place.
     show math.equation: it => context if target() == "html" {
         show box: b => if b.body == none { none } else { b }
-        it
+        // Comme les tableaux : une formule hors texte trop large défile.
+        if it.block { html.elem("div", attrs: (class: "équation"), it) } else { it }
     } else { it }
     doc
 }
@@ -173,19 +216,29 @@
     )
 }
 
-// Le corrigé vient après les coups de pouce — `question()` émet sa métadonnée
-// avant lui exprès — et se mérite trois fois plus longtemps.
-#let corrigé(it) = html.elem("div", attrs: (class: "volets"), _volet("corrige", "Corrigé", it))
+// La réponse seule d'un entrainement, avant son corrigé : de quoi vérifier son
+// résultat sans lire la solution.
+#let réponse(it) = html.elem("div", attrs: (class: "volets"), _volet("reponse", "Réponse", it.value))
+
+// Le corrigé vient après les coups de pouce et la réponse — `question()` émet
+// leurs métadonnées avant lui exprès — et se mérite plus longtemps. Celui d'un
+// entrainement attend davantage encore : la réponse est déjà là.
+#let corrigé(it, entrainements: false) = html.elem(
+    "div",
+    attrs: (class: "volets"),
+    _volet("corrige" + if entrainements { " entrainement" }, "Corrigé", it),
+)
 
 // -- Gabarit de page --------------------------------------------------------
 
-#let page-site(titre: "", description: none, fil: (), corrigés: true, doc) = {
+#let page-site(titre: "", description: none, fil: (), corrigés: true, entrainements: false, doc) = {
     // `description` devient la <meta name="description"> : le résumé que les
     // moteurs de recherche affichent sous le lien.
     set document(title: titre, description: description)
     show: styles-html
     show <coups-de-pouce>: coups-de-pouce
-    show <correction>: it => if corrigés { corrigé(it) } else { none }
+    show <réponse>: it => if corrigés { réponse(it) } else { none }
+    show <correction>: it => if corrigés { corrigé(it, entrainements: entrainements) } else { none }
     // Un cours ou un TP les pose déjà par `init-document`, mais une page
     // d'exercice n'inclut que l'exercice.
     réglages-nombres()

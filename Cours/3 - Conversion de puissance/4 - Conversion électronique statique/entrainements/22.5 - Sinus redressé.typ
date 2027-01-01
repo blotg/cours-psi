@@ -9,19 +9,19 @@
 
 On s'intéresse au signal défini par $u(t) = abs(sin((2 pi)/T t))$.
 
-#question[
+#question(réponse: [$T/2$])[
     Quelle est la période de $u$ ?
 ][
     $u(t + T/2) = abs(sin((2 pi)/T t + pi)) = abs(-sin((2 pi)/T t)) = u(t)$ : la période de $u$ est $T/2$.
 ]
 
-#question[
+#question(réponse: [$[0, T/2]$])[
     Donner un intervalle de largeur $T/2$ sur lequel $abs(sin((2 pi)/T t)) = sin((2 pi)/T t)$.
 ][
     La fonction sinus est positive entre $0$ et $pi$, donc $sin((2 pi)/T t)$ est positif sur $[0, T/2]$.
 ]
 
-#question[
+#question(réponse: [$mean(u(t)) = 2/pi$])[
     Déterminer la valeur moyenne de $u$.
 ][
     On calcule la moyenne sur une période de $u$ :

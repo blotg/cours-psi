@@ -9,7 +9,7 @@
 
 On introduit deux systèmes de coordonnées pour décrire un plan : des coordonnées cartésiennes $(x_1, x_2)$ et des coordonnées polaires $(rho, alpha)$.
 
-#question[
+#question(réponse: [ⓐ])[
     Parmi les formules suivantes de gradient à deux dimensions d'une fonction scalaire $g$ du plan, identifier la seule écriture valable :
     #let (e1, e2, eρ, eα) = ($va(e_x_1)$, $va(e_x_2)$, $va(e_rho)$, $va(e_alpha)$)
     #set par(leading: 0.1em)

@@ -30,10 +30,10 @@
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[$underline(u_"s") = underline(A) thin underline(u_"e")$ et $underline(u_"e") = underline(B) thin underline(u_"s")$][
+            question(réponse: [Vrai])[$underline(u_"s") = underline(A) thin underline(u_"e")$ et $underline(u_"e") = underline(B) thin underline(u_"s")$][
                 Vrai : $underline(A)$ a pour entrée $underline(u_"e")$ et pour sortie $underline(u_"s")$, et inversement pour $underline(B)$.
             ],
-            question[$underline(u_"e") = underline(A) thin underline(u_"s")$ et $underline(u_"s") = underline(B) thin underline(u_"e")$][
+            question(réponse: [Faux])[$underline(u_"e") = underline(A) thin underline(u_"s")$ et $underline(u_"s") = underline(B) thin underline(u_"e")$][
                 Faux : les entrées et les sorties sont échangées.
             ],
         )
@@ -43,7 +43,7 @@
     boucle,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Parmi les propositions suivantes, indiquer celle qui est correcte.
     #choix(colonnes: 2)[$abs(underline(A)) abs(underline(B)) = 0$ et $arg(underline(A)) + arg(underline(B)) equiv 0 med [2 pi]$][$abs(underline(A)) abs(underline(B)) = 1$ et $arg(underline(A)) + arg(underline(B)) equiv 0 med [2 pi]$][$abs(underline(A)) abs(underline(B)) = 1$ et $arg(underline(A)) times arg(underline(B)) equiv 0 med [2 pi]$][$abs(underline(A)) abs(underline(B)) = 0$ et $arg(underline(A)) times arg(underline(B)) equiv 0 med [2 pi]$]
 ][

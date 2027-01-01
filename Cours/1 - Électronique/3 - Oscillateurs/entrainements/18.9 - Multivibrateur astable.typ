@@ -43,7 +43,7 @@
     [
         Dans le circuit ci-contre, l'amplificateur linéaire intégré (ALI) est supposé idéal.
 
-        #question[
+        #question(réponse: [ⓒ])[
             _A priori_, quel est le régime de fonctionnement de l'ALI ?
             #choix[régime linéaire][régime saturé][impossible de répondre]
         ][
@@ -52,19 +52,19 @@
 
         Supposons que l'ALI fonctionne en régime saturé avec, à l'instant initial $t = 0$, $u_"s" = V_"sat"$.
 
-        #question[
+        #question(réponse: [$u_1 = R_1/(R_1 + R_2) V_"sat"$])[
             Exprimer la tension $u_1$ en fonction des résistances $R_1$, $R_2$ et de la tension de saturation $V_"sat"$.
         ][
             L'intensité est nulle à l'entrée non-inverseuse, donc le pont diviseur de tension donne $u_1 = R_1/(R_1 + R_2) u_"s" = R_1/(R_1 + R_2) V_"sat"$.
         ]
 
-        #question[
+        #question(réponse: auto)[
             Écrire la relation entre l'intensité $i$ et la tension $u_C$.
         ][
             $i = C dv(u_C, t)$
         ]
 
-        #question[
+        #question(réponse: [$i = (V_"sat" - u_C)/R$])[
             Écrire la relation entre l'intensité $i$, les tensions $u_C$ et $V_"sat"$ et la résistance $R$.
         ][
             L'intensité est nulle à l'entrée inverseuse, donc $R$ est aussi parcourue par $i$ : $i = (u_"s" - u_C)/R = (V_"sat" - u_C)/R$.
@@ -73,42 +73,42 @@
     montage,
 )
 
-#question[
+#question(réponse: [ⓓ])[
     Déduire des deux relations précédentes l'équation différentielle liant $R$, $C$, $u_C$ et $V_"sat"$.
     #choix[$dv(u_C, t) - u_C/(R C) = V_"sat"/(R C)$][$dv(u_C, t) - u_C/(R C) = -V_"sat"/(R C)$][$dv(u_C, t) + u_C/(R C) = -V_"sat"/(R C)$][$dv(u_C, t) + u_C/(R C) = V_"sat"/(R C)$]
 ][
     Réponse ⓓ. $C dv(u_C, t) = (V_"sat" - u_C)/R$, que l'on divise par $C$.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Quelle est la solution de l'équation homogène (sans second membre), avec $A$ constante ?
     #choix[$u_C = A exp(-R C t)$][$u_C = A exp(R C t)$][$u_C = A exp(-t/(R C))$][$u_C = A exp(t/(R C))$]
 ][
     Réponse ⓒ. Cette fonction vérifie bien $dv(u_C, t) = -u_C/(R C)$.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Que dire de la solution particulière de l'équation ?
     #choix[Elle est nulle.][C'est une constante.][C'est une variable.][On ne peut pas savoir.]
 ][
     Réponse ⓑ. Le second membre étant constant, on cherche une solution particulière constante : $u_C = V_"sat"$.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Supposons qu'à l'instant initial $t = 0$, le condensateur soit déchargé. Indiquer son comportement.
     #choix[Il se charge.][Il se décharge.][Rien ne se passe.]
 ][
     Réponse ⓐ. Le condensateur se charge sous la tension $V_"sat"$ : $u_C$ croît à partir de 0.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Comment évolue l'entrée différentielle $epsilon = V_+ - V_-$ si le condensateur se charge ?
     #choix[Elle n'évolue pas.][Elle augmente.][Elle diminue.]
 ][
     Réponse ⓒ. $V_+ = u_1$ est constant et $V_- = u_C$ augmente, donc $epsilon$ diminue.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Que va-t-il se passer pour l'amplificateur linéaire intégré au bout d'un certain temps ?
     #choix[Il va claquer.][Il va basculer en saturation négative.][Il va passer en fonctionnement linéaire.]
 ][

@@ -10,28 +10,28 @@ Une inhomogénéité spatiale de température $T_1 - T_2$ se traduit par un tran
 
 Le flux thermique $Phi$ est proportionnel à $T_1 - T_2$ en régime stationnaire. En utilisant l'analogie électrique, on peut définir une « résistance thermique ».
 
-#question[
+#question(réponse: [ⓑ])[
     La contrainte imposée au conducteur thermique $T_1 - T_2$ est l'analogue de celle imposée à un conducteur électrique :
     #choix[$gamma$][$V_1 - V_2$][$I$][$R$]
 ][
     Réponse ⓑ. La contrainte est due à l'inhomogénéité spatiale d'une grandeur intensive : la température ou le potentiel.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Quelle grandeur, dans la liste suivante, est l'analogue électrique du flux thermique $Phi$ ?
     #choix[$gamma$][$V_1 - V_2$][$I$][$R$]
 ][
     Réponse ⓒ. La réponse à la contrainte est le flux d'une grandeur, énergie ou charge, qui tend à diminuer l'inhomogénéité.
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     Pour caractériser le conducteur thermique, on introduit une « résistance thermique », analogue de :
     #choix[$gamma$][$V_1 - V_2$][$I$][$R$]
 ][
     Réponse ⓓ. Elle relie la contrainte et la réponse, proportionnelles dans les deux cas : $T_1 - T_2 = R_"th" Phi$ et $V_1 - V_2 = R I$.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Quelle grandeur, dans la liste suivante, est l'analogue électrique de $lambda$ ?
     #choix[$gamma$][$V_1 - V_2$][$I$][$R$]
 ][

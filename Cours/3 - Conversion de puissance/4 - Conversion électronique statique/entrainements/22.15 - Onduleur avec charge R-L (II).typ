@@ -42,13 +42,13 @@
 #grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$u_R$][
+    question(réponse: [ⓐ])[$u_R$][
         Réponse ⓐ. Le courant traversant une bobine est continu, donc $u_R = R i$ l'est également.
     ],
-    question[$u$][
+    question(réponse: [ⓒ])[$u$][
         Réponse ⓒ. La tension $u$ est égale soit à $-E$ ($K_1$ et $K_3$ fermés), soit à $E$ ($K_2$ et $K_4$ fermés).
     ],
-    question[$u_L$][
+    question(réponse: [ⓑ])[$u_L$][
         Réponse ⓑ. $u_L = u - u_R$ est discontinue, comme $u$. Entre deux commutations, elle tend vers $0$.
     ],
 )

@@ -19,20 +19,20 @@
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[Écoulement incompressible][
+            question(réponse: [Oui])[Écoulement incompressible][
                 Oui. Le fluide est un liquide, donc quasiment incompressible : l'écoulement l'est aussi.
             ],
-            question[Écoulement quasi stationnaire][
+            question(réponse: [Oui])[Écoulement quasi stationnaire][
                 Oui. Comme $s << S$, la conservation du débit volumique impose à la surface libre une vitesse très faible devant la vitesse de sortie : le niveau $h(t)$ varie lentement.
             ],
         )
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[Écoulement parfait][
+            question(réponse: [Oui])[Écoulement parfait][
                 Oui. On néglige toute perte de charge, ce qui revient à dire que l'écoulement est parfait.
             ],
-            question[Fluide homogène][
+            question(réponse: [Oui])[Fluide homogène][
                 Oui. L'eau liquide est une phase condensée, que l'on peut considérer comme incompressible et indilatable : sa masse volumique est uniforme.
             ],
         )

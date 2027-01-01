@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Quelle expression est homogène à la norme $B$ d'un champ magnétique si $I$ est une intensité électrique, $mu_0$ la perméabilité magnétique du vide et $R$ un rayon ?
     #choix[$I/(2 pi R)$][$(2 pi R mu_0)/I$][$(mu_0 I)/(2 pi R)$][$(2 pi mu_0)/(I R)$]
 ][

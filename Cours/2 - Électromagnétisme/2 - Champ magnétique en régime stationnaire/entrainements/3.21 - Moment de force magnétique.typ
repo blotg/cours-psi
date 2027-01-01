@@ -78,8 +78,8 @@
     row-gutter: 0.4em,
     align: (x, y) => if y == 0 { center + horizon } else { left },
     spire(25deg), spire(-25deg, B-ancre: "south"), aimant(-60deg, m-ancre: "west"), aimant(60deg),
-    question[][$va(Gamma)$ est selon $-ez$ : on tourne de $va(m)$ vers $va(B)$ dans le sens horaire.],
-    question[][$va(Gamma)$ est selon $+ez$ : on tourne de $va(m)$ vers $va(B)$ dans le sens direct.],
-    question[][$va(Gamma)$ est selon $+ez$ : on tourne dans le sens direct.],
-    question[][$va(Gamma)$ est selon $+ez$ : on tourne dans le sens direct.],
+    question(réponse: [$va(Gamma)$ est selon $-ez$])[][$va(Gamma)$ est selon $-ez$ : on tourne de $va(m)$ vers $va(B)$ dans le sens horaire.],
+    question(réponse: [$va(Gamma)$ est selon $+ez$])[][$va(Gamma)$ est selon $+ez$ : on tourne de $va(m)$ vers $va(B)$ dans le sens direct.],
+    question(réponse: [$va(Gamma)$ est selon $+ez$])[][$va(Gamma)$ est selon $+ez$ : on tourne dans le sens direct.],
+    question(réponse: [$va(Gamma)$ est selon $+ez$])[][$va(Gamma)$ est selon $+ez$ : on tourne dans le sens direct.],
 )

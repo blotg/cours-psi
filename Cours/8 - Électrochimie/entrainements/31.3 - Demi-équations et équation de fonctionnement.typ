@@ -13,23 +13,23 @@ On considère une pile zinc-argent. Le compartiment de gauche correspond à une 
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Écrire la demi-équation électronique associée au couple #cpl("Zn^2+", "Zn").][
+    question(réponse: auto)[Écrire la demi-équation électronique associée au couple #cpl("Zn^2+", "Zn").][
         #ce("Zn^2+ + 2 e^- = Zn")
     ],
-    question[Écrire la demi-équation électronique associée au couple #cpl("Ag+", "Ag").][
+    question(réponse: auto)[Écrire la demi-équation électronique associée au couple #cpl("Ag+", "Ag").][
         #ce("Ag+ + e^- = Ag")
     ],
 )
 #set par(justify: true)
 
-#question[
+#question(réponse: [$ce("Zn(s)") + 2 thin ce("Ag+(aq)") --> ce("Zn^2+(aq)") + 2 thin ce("Ag(s)")$])[
     Sachant que la réaction électrochimique se fait entre le zinc #ce("Zn(s)") et les ions argent #ce("Ag+(aq)"), écrire l'équation de la réaction d'oxydoréduction ayant lieu dans cette pile.
 ][
     Le couple #cpl("Zn^2+", "Zn") échange deux électrons, et #cpl("Ag+", "Ag") un seul : on multiplie par deux la seconde demi-équation. Les réactifs sont #ce("Zn") et #ce("Ag+"), donc
     $ ce("Zn(s)") + 2 thin ce("Ag+(aq)") --> ce("Zn^2+(aq)") + 2 thin ce("Ag(s)") $
 ]
 
-#question[
+#question(réponse: [ⓐ et ⓓ])[
     Quelles sont les propositions correctes ?
     #choix(colonnes: 2)[L'électrode d'argent s'épaissit.][L'électrode de zinc s'épaissit.][L'électrode d'argent s'amincit.][L'électrode de zinc s'amincit.]
 ][

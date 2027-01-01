@@ -94,20 +94,20 @@
     [
         Un individu porte une charge négative, ce qui modifie localement les propriétés du champ électrique. La figure ci-contre représente qualitativement les lignes de champ en trait plein tandis que les (surfaces) équipotentielles sont illustrées en tirets. L'échelle du schéma est : 1 division $<->$ #quan[40 cm].
 
-        #question[
+        #question(réponse: [ⓐ])[
             Comment sont orientées les lignes de champ électrique ?
             #choix[vers l'individu][sortant de l'individu]
         ][
             Réponse ⓐ. Les lignes de champ électrique sont orientées vers les charges négatives.
         ]
 
-        #question[
+        #question(réponse: [Positif])[
             Quel est le signe des valeurs de potentiel électrique des équipotentielles représentées ?
         ][
             Positif. Comme $va(E) = -grad V$, le champ électrique pointe vers les potentiels décroissants : le potentiel augmente quand on s'éloigne de l'individu et du sol, où il est nul.
         ]
 
-        #question[
+        #question(réponse: [Environ $#quan[1e2 V/m]$])[
             Évaluer l'ordre de grandeur du champ en A.
         ][
             En A, le champ est vertical. Les équipotentielles #quan[100 V] et #quan[200 V] y sont séparées d'environ #num("2.5") divisions, soit $#num("2.5") times #quan[40 cm] = #quan[1.0 m]$ :
@@ -117,7 +117,7 @@
     carte,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Indiquer par une analyse de la carte de champ, et sans aucun calcul, laquelle de ces propositions est vraisemblable :
     #choix[$va(E)("B") > va(E)("A")$][$norm(va(E)("B")) > norm(va(E)("A"))$][$va(E)("B") = va(E)("A")$][$norm(va(E)("B")) < norm(va(E)("A"))$]
 ][

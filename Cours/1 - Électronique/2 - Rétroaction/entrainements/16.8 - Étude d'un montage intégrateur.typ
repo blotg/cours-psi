@@ -37,13 +37,13 @@ On considère le montage intégrateur ci-contre. L'ALI est idéal et fonctionne 
     columns: (1fr, auto),
     column-gutter: 1em,
     [
-        #question[
+        #question(réponse: [$V_- = 0$])[
             À l'aide d'une des propriétés de l'ALI idéal en régime linéaire, exprimer le potentiel $V_-$.
         ][
             En régime linéaire, $V_- = V_+$. L'entrée non-inverseuse est reliée à la masse, donc $V_- = 0$.
         ]
 
-        #question[
+        #question(réponse: [$display(underline(u_"e")/R + j C omega underline(u_"s") = 0)$])[
             Exprimer une relation entre $underline(u_"e")$ et $underline(u_"s")$ à l'aide d'une loi des nœuds en notation complexe au point A.
         ][
             La loi des nœuds s'écrit $underline(i_"e") + underline(i_C) = underline(i_-) = 0$, avec $V_"A" = V_- = 0$ :
@@ -51,13 +51,13 @@ On considère le montage intégrateur ci-contre. L'ALI est idéal et fonctionne 
             donc $display(underline(u_"e")/R + j C omega underline(u_"s") = 0)$.
         ]
 
-        #question[
+        #question(réponse: auto)[
             En déduire l'expression de la fonction de transfert du montage $underline(H) = underline(u_"s")/underline(u_"e")$.
         ][
             $ underline(H) = -1/(j R C omega) $
         ]
 
-        #question[
+        #question(réponse: [$u_"e" (t) + R C dv(u_"s", t)(t) = 0$])[
             Donner l'équation différentielle qui relie $u_"e" (t)$ et $u_"s" (t)$.
         ][
             On multiplie la relation de la question b par $R$ et on passe dans le domaine temporel :
@@ -70,7 +70,7 @@ On considère le montage intégrateur ci-contre. L'ALI est idéal et fonctionne 
 #let entrée = créneau(-1, (-1, -0.5, 0, 0.5, 1), ampl: 1.15)
 #let chrono(sortie) = box(baseline: 50%, chronogramme(plein: sortie, interrompu: entrée, x: 1.35cm, y: 0.75cm))
 
-#question[
+#question(réponse: [ⓑ])[
     On envoie un signal créneau (en pointillés) en entrée du montage intégrateur. Parmi les courbes de sortie (en traits pleins) suivantes, laquelle est compatible avec ce montage ? #h(1fr) #légende($u_"e" (t)$, $u_"s" (t)$)
     #choix(
         chrono(créneau(1, (-1, -0.5, 0, 0.5, 1), ampl: 0.75)),
@@ -86,7 +86,7 @@ On considère le montage intégrateur ci-contre. L'ALI est idéal et fonctionne 
     Réponse ⓑ. $dv(u_"s", t) = -u_"e"/(R C)$ : l'intégration d'un signal créneau donne un signal triangulaire, qui décroît quand $u_"e" > 0$ et croît quand $u_"e" < 0$.
 ]
 
-#question[
+#question(réponse: [$underline(Z_"e") = R$])[
     Exprimer l'impédance d'entrée $underline(Z_"e") = underline(u_"e")/underline(i_"e")$ du montage.
 ][
     On a vu que $underline(i_"e") = underline(u_"e")/R$, donc $underline(Z_"e") = R$.

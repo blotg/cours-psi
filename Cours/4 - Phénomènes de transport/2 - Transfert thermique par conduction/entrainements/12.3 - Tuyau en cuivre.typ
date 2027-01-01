@@ -40,27 +40,27 @@
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
     row-gutter: 0.6em,
-    question[
+    question(réponse: [ⓑ])[
         La direction de $va(j)_"th" ("A")$ est :
         #choix[$ez$][$er$][$etheta$]
     ][
         Réponse ⓑ. La température ne dépend spatialement que de $r$, donc $grad T = dv(T, r) er$.
     ],
-    question[
+    question(réponse: [ⓑ])[
         La direction de $va(j)_"th" ("C")$ est :
         #choix[$ez$][$er$][$etheta$]
     ][
         Réponse ⓑ, pour la même raison.
     ],
 
-    question[Donner le sens de $va(j)_"th" ("A")$.][
+    question(réponse: [Dans le sens de $er$])[Donner le sens de $va(j)_"th" ("A")$.][
         $dv(T, r) < 0$, donc $va(j)_"th" dot er = -lambda dv(T, r) > 0$ : $va(j)_"th" ("A")$ est dans le sens de $er$, de l'intérieur chaud vers l'extérieur froid.
     ],
-    question[Donner le sens de $va(j)_"th" ("C")$.][
+    question(réponse: [Dans le sens de $er$])[Donner le sens de $va(j)_"th" ("C")$.][
         De même, $va(j)_"th" ("C")$ est dans le sens de $er$.
     ],
 
-    grid.cell(breakable: false, question[Calculer $norm(va(j)_"th" ("A"))$.][
+    grid.cell(breakable: false, question(réponse: [$norm(va(j)_"th" ("A")) = #qty(jA, "W/m^2", chiffres: 2)$])[Calculer $norm(va(j)_"th" ("A"))$.][
         $dv(T, r) = (T_"C" - T_"A")/ln(c/a) 1/r$, donc
         $
             norm(va(j)_"th" ("A")) & = lambda (T_"A" - T_"C")/ln(c/a) 1/a \
@@ -68,7 +68,7 @@
                                   & = #qty(jA, "W/m^2", chiffres: 2)
         $
     ]),
-    grid.cell(breakable: false, question[Calculer $norm(va(j)_"th" ("C"))$.][
+    grid.cell(breakable: false, question(réponse: [$norm(va(j)_"th" ("C")) = #qty(jA / 2, "W/m^2", chiffres: 2)$])[Calculer $norm(va(j)_"th" ("C"))$.][
         $
             norm(va(j)_"th" ("C")) & = lambda (T_"A" - T_"C")/ln(c/a) 1/c \
                                   & = a/c norm(va(j)_"th" ("A")) \

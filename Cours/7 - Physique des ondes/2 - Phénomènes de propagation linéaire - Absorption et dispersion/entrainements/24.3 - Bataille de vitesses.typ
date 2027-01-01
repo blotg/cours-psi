@@ -13,7 +13,7 @@
 La vitesse du son dans les gaz parfaits s'exprime $c_s = sqrt((gamma R T)/M)$ avec $gamma$ le coefficient adiabatique ($5/3$ pour un gaz monoatomique, $7/5$ pour un gaz diatomique), $M$ la masse molaire, $T$ la température et $R = #quan[8.314 J/mol/K]$ la constante des gaz parfaits. On s'intéresse aux gaz parfaits suivants :
 #choix(colonnes: 2)[Dihydrogène ($M_ce("H2") = #quan[2.0 g/mol]$) à $T = #quan[250 K]$][Argon ($M_ce("Ar") = #quan[0.040 kg/mol]$) à $T = #quan[350 K]$][Dioxygène ($M_ce("O") = #quan[16 g/mol]$) à $T = #quan[293 K]$][Diazote ($M_ce("N") = #quan[14 g/mol]$) à $T = #quan[0 °C]$]
 
-#question[
+#question(réponse: [ⓒ])[
     Dans quelle situation la vitesse est-elle la plus faible ?
 ][
     Réponse ⓒ. On fait l'application numérique dans chaque cas, avec $M$ en #unit("kg/mol") et $T$ en kelvins, sans oublier que les molécules de dioxygène et de diazote ont deux atomes :

@@ -59,7 +59,7 @@
 
         #par(justify: false)[Le champ magnétostatique créé par cette bobine à l'intérieur du tore s'écrit : #box($va(B) = B(r) etheta$).]
 
-        #question[
+        #question(réponse: [ⓑ])[
             Soit un cercle de centre O, de rayon $R - a/2 < r < R + a/2$ et orienté suivant le vecteur $etheta$. Quelle est l'intensité du courant enlacé par ce cercle ?
             #choix[$I$][$N I$][$a/R I$][$a/R N I$]
         ][
@@ -69,7 +69,7 @@
     tore,
 )
 
-#question[
+#question(réponse: [$B(r) = (mu_0 N I)/(2 pi r)$])[
     Le théorème d'Ampère s'écrit $integral.cont va(B) dot va(dd(ell)) = mu_0 I_"enl"$, avec $I_"enl"$ l'intensité du courant enlacé par le contour fermé choisi. En déduire l'expression de la composante $B(r)$ du champ.
 ][
     Sur le cercle, $r$ et $B(r)$ sont constants :
@@ -77,7 +77,7 @@
     D'après le théorème d'Ampère, $2 pi r B(r) = mu_0 N I$, donc $B(r) = (mu_0 N I)/(2 pi r)$.
 ]
 
-#question[
+#question(réponse: [$phi(va(B)) = (mu_0 N I a)/(2 pi) ln((R + a slash 2)/(R - a slash 2))$])[
     Exprimer le flux $phi(va(B)) = integral.double va(B) dot dd(S) etheta$ à travers la surface d'une spire.
 ][
     $ phi(va(B)) = integral_(R - a slash 2)^(R + a slash 2) (mu_0 N I)/(2 pi r) dd(r) times integral_(-a slash 2)^(a slash 2) dd(z) = (mu_0 N I a)/(2 pi) ln((R + a slash 2)/(R - a slash 2)) $

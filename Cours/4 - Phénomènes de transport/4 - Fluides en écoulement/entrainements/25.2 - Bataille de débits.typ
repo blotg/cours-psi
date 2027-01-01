@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Parmi ces trois écoulements, quel est celui dont le débit volumique est le plus grand ?
     #choix[#quan[100 kg] d'eau durant #quan[50 min]][#quan[0.2 mol] d'eau durant #quan[3.0 ms]][#quan[18 m^3] d'eau durant 2 jours]
 ][

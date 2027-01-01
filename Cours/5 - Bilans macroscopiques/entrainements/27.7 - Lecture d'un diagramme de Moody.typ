@@ -78,25 +78,25 @@ On donne ci-dessous le diagramme de Moody d'un fluide en écoulement de pleine s
 // ce chapitre, μ est la masse volumique.
 #align(center, moody)
 
-#question[
+#question(réponse: [$xi = #num("0.05")$])[
     On donne $"Re" = #num("2e4")$ le nombre de Reynolds de l'écoulement, $D = #quan[20 cm]$ le diamètre de la canalisation et $epsilon = #quan[4 mm]$ la rugosité absolue de la conduite. En déduire, par lecture graphique, le coefficient de perte de charge $xi$ dans la canalisation.
 ][
     La rugosité relative vaut $epsilon/D = 4/200 = #num("0.02")$. On suit la courbe correspondante jusqu'à $"Re" = #num("2e4")$ et on lit $xi = #num("0.05")$ sur l'axe des ordonnées.
 ]
 
-#question[
+#question(réponse: [$Delta P = #qty(0.5 * 1e3 * 0.25 * 0.05 * 10 / 0.2, "Pa", chiffres: 2)$])[
     On donne $rho = #quan[1e3 kg/m^3]$ la masse volumique du fluide. Calculer la perte de charge $Delta P = 1/2 rho U^2 xi ell/D$ dans la canalisation pour une vitesse débitante $U = #quan[0.5 m/s]$ et une longueur $ell = #quan[10 m]$.
 ][
     $ Delta P = 1/2 rho U^2 xi ell/D = 1/2 times #num("1e3") times #num("0.5")^2 times #num("0.05") times 10/#num("0.20") = #qty(0.5 * 1e3 * 0.25 * 0.05 * 10 / 0.2, "Pa", chiffres: 2) $
 ]
 
-#question[
+#question(réponse: [$epsilon/D = #num("2e-4")$])[
     Pour un autre écoulement, de nombre de Reynolds $"Re" = #num("8e5")$ et de coefficient de perte de charge $xi = #num("0.015")$, déterminer la rugosité relative $epsilon slash D$ par lecture graphique.
 ][
     Le point de coordonnées $(#num("8e5"), #num("0.015"))$ est sur la courbe $epsilon/D = #num("2e-4")$.
 ]
 
-#question[
+#question(réponse: [$epsilon = #quan[60 um]$])[
     En déduire la rugosité absolue $epsilon$ de la conduite si son diamètre est $D = #quan[30 cm]$.
 ][
     $epsilon = #num("2e-4") times #quan[0.30 m] = #quan[6e-5 m] = #quan[60 um]$

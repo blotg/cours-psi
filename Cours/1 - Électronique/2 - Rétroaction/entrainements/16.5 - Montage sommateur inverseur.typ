@@ -39,14 +39,14 @@
     [
         L'amplificateur linéaire intégré suivant est idéal et fonctionne en régime linéaire.
 
-        #question[
+        #question(réponse: [$i_1 + i_2 = i_3$])[
             Exprimer la loi des nœuds au point A en fonction des intensités $i_1$, $i_2$ et $i_3$.
         ][
             // Cahier : « la loi des nœuds en D ».
             Le courant d'entrée de l'ALI est nul, donc la loi des nœuds en A s'écrit $i_1 + i_2 = i_3$.
         ]
 
-        #question[
+        #question(réponse: [$u_1/R_1 + u_2/R_2 = -u_"s"/R_3$])[
             À l'aide de l'expression précédente, déterminer une relation liant les tensions $u_1$, $u_2$ et $u_"s"$ ainsi que les résistances $R_1$, $R_2$ et $R_3$.
         ][
             L'ALI est idéal et en régime linéaire, donc $V_"A" = V_- = V_+ = 0$. La loi d'Ohm donne

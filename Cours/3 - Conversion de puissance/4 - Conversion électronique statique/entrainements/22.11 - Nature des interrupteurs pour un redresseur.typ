@@ -76,16 +76,16 @@
 #grid(
     columns: (1fr,) * 4,
     column-gutter: 0.8em,
-    question[Interrupteur 1][
+    question(réponse: [ⓐ])[Interrupteur 1][
         Réponse ⓐ. $u_1 <= 0$ et #box($i_1 >= 0$) en convention récepteur : c'est une diode (en convention directe).
     ],
-    question[Interrupteur 2][
+    question(réponse: [ⓐ])[Interrupteur 2][
         Réponse ⓐ. Attention, $u_2$ et $i_2$ ne sont pas en convention récepteur. On pose $u'_2 = -u_2$ : on a $u'_2 <= 0$ et $i_2 >= 0$, c'est une diode (en convention directe).
     ],
-    question[Interrupteur 3][
+    question(réponse: [ⓐ])[Interrupteur 3][
         Réponse ⓐ. Attention, $u_3$ et $i_3$ ne sont pas en convention récepteur. On pose $u'_3 = -u_3$ : on a $u'_3 >= 0$ et $i_3 <= 0$, c'est une diode (en convention inverse).
     ],
-    question[Interrupteur 4][
+    question(réponse: [ⓐ])[Interrupteur 4][
         Réponse ⓐ. $u_4 >= 0$ et #box($i_4 <= 0$) en convention récepteur : c'est une diode (en convention inverse).
     ],
 )

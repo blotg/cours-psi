@@ -58,14 +58,14 @@
     [
         Soit un câble cylindrique d'axe $(O z)$, de hauteur $h$ et de rayon $R$, doté d'une densité volumique de charge $rho$.
 
-        #question[
+        #question(réponse: [ⓑ])[
             Laquelle de ces formules permet de calculer l'aire de la surface latérale du cylindre ?
             #choix[$pi R^2 h$][$2 pi R h$][$4 pi R^2 h$][$4 pi R h$]
         ][
             Réponse ⓑ. Déroulée, la surface latérale est un rectangle de côtés $2 pi R$ et $h$.
         ]
 
-        #question[
+        #question(réponse: [ⓑ])[
             Sans négliger les effets de bord, déterminer les invariances de cette distribution de charge si, pour $0 <= z <= h$, $rho = rho_0 (r slash R)^3$, avec $rho_0$ une constante homogène à une densité volumique de charge.
             #choix(
                 colonnes: 1,
@@ -81,12 +81,12 @@
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [ⓓ])[
         Même question si, pour $0 <= z <= h$, #box[$rho = rho_0 (r slash R)^3 sin(theta slash 2)$.]
     ][
         Réponse ⓓ. $rho$ dépend désormais de $theta$.
     ],
-    question[
+    question(réponse: [ⓑ et ⓒ])[
         Même question si le cylindre est de hauteur infinie avec #box[$rho = rho_0 (r slash R)^3$].
     ][
         Réponses ⓑ et ⓒ. Le cylindre étant infini, la distribution devient aussi invariante par translation parallèlement à $ez$.

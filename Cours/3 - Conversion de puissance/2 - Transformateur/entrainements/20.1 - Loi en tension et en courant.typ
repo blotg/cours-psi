@@ -35,14 +35,14 @@
 #grid(
     columns: (1fr, 1.2fr, 1.2fr),
     column-gutter: 1.5em,
-    question[$u_2 (t)$][
+    question(réponse: [$u_2 (t) = m E cos(2 pi f t)$])[$u_2 (t)$][
         La loi des tensions donne $(u_2 (t))/(e(t)) = m$, donc $u_2 (t) = m E cos(2 pi f t)$.
     ],
-    question[$i_2 (t)$][
+    question(réponse: [$i_2 (t) = -(m E)/R cos(2 pi f t)$])[$i_2 (t)$][
         Pour la résistance, $u_2$ et $i_2$ sont en convention générateur :
         $ i_2 (t) = -(u_2 (t))/R = -(m E)/R cos(2 pi f t) $
     ],
-    question[$i_1 (t)$][
+    question(réponse: [$i_1 (t) = (m^2 E)/R cos(2 pi f t)$])[$i_1 (t)$][
         La loi des courants donne $(i_2 (t))/(i_1 (t)) = -1/m$, donc
         $ i_1 (t) = -m i_2 (t) = (m^2 E)/R cos(2 pi f t) $
     ],

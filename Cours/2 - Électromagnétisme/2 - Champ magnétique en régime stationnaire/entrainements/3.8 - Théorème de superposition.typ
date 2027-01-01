@@ -32,7 +32,7 @@
         // coefficient α, ajouté ici et dans les propositions.
         Deux solénoïdes longs, de même rayon, parcourus par des courants stationnaires d'intensités $I_1$ et $I_2$, sont positionnés perpendiculairement entre eux et à égale distance d'un point O. En ce point, à l'extérieur des solénoïdes, le champ magnétostatique produit par le solénoïde (1) s'écrit $va(B_1)("O") = alpha mu_0 n_1 I_1 ex$, avec $n_1$ le nombre de spires par unité de longueur du solénoïde (1) et $alpha$ un coefficient positif qui ne dépend que du rayon et de la distance à O.
 
-        #question[
+        #question(réponse: [$va(B_2)("O") = -alpha mu_0 n_2 I_2 ey$])[
             Par analogie avec l'expression fournie pour le solénoïde (1), écrire le champ magnétostatique produit par le solénoïde (2) au point O.
         ][
             Les deux solénoïdes ont le même rayon et sont à la même distance de O, donc $alpha$ est le même. D'après la règle de la main droite, le champ créé par le solénoïde (2) sur son axe est dirigé vers le bas :
@@ -40,7 +40,7 @@
             où $n_2$ est le nombre de spires par unité de longueur du solénoïde (2).
         ]
 
-        #question[
+        #question(réponse: [ⓓ])[
             D'après le théorème de superposition, comment s'écrit alors le champ total produit au point O ?
             #choix(colonnes: 2)[$va(B)("O") = alpha mu_0 (n_1 I_1 + n_2 I_2) ez$][$va(B)("O") = alpha mu_0 (n_1 I_1 - n_2 I_2) ez$][$va(B)("O") = alpha mu_0 (n_1 I_1 - n_2 I_2) (ex + ey)$][$va(B)("O") = alpha mu_0 (n_1 I_1 ex - n_2 I_2 ey)$]
         ][

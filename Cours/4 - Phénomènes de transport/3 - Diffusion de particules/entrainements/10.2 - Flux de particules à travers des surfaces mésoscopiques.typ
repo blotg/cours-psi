@@ -20,28 +20,28 @@
     tranche,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Exprimer le transfert de particules algébriquement reçu par la tranche en $x$ entre $t$ et $t+dd(t)$.
     #choix[$j(x, t) S dd(t)$][$-j(x, t) S dd(t)$][$0$]
 ][
     Réponse ⓐ. La durée $dd(t)$ est assez courte pour considérer $va(j)$ constant entre $t$ et $t+dd(t)$. Des particules qui vont dans le sens de $ex$ entrent dans la tranche en $x$ : elles sont comptées positivement.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Exprimer le transfert de particules algébriquement reçu par la tranche en $x+dd(x)$ entre $t$ et $t+dd(t)$.
     #choix[$j(x+dd(x), t) S dd(t)$][$-j(x+dd(x), t) S dd(t)$][$0$]
 ][
     Réponse ⓑ. On compte positivement les particules entrant dans le système et négativement celles qui en sortent.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Exprimer le transfert de particules algébriquement reçu par la tranche au niveau de la paroi latérale entre $t$ et $t+dd(t)$. On notera $ell$ le périmètre de la section.
     #choix[$j(x) ell dd(x) dd(t)$][$-j(x) ell dd(x) dd(t)$][$0$][$j(x+dd(x)) ell dd(x) dd(t)$][$-j(x+dd(x)) ell dd(x) dd(t)$]
 ][
     Réponse ⓒ. La diffusion a lieu suivant l'axe $(O x)$ : en tout point de la paroi latérale, $va(j)$ est orthogonal à $va(dd(S))$, donc aucune particule ne la traverse.
 ]
 
-#question[
+#question(réponse: [$delta N = -pdv(j, x) S dd(x) dd(t)$])[
     En déduire le transfert de particules total algébriquement reçu par la tranche.
 ][
     $ delta N = (j(x, t) - j(x+dd(x), t)) S dd(t) = -pdv(j, x) S dd(x) dd(t) $

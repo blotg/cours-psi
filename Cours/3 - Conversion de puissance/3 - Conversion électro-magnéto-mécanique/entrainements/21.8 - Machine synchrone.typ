@@ -19,13 +19,13 @@ Le rotor tourne à la vitesse angulaire $Omega$ : on a $theta_r = Omega t - alph
 #grid(
     columns: (0.9fr, 1.1fr, 1.1fr),
     column-gutter: 1em,
-    question[Déterminer le couple $Gamma$.][
+    question(réponse: [$Gamma = (sqrt(2) k k' pi I I_e V)/mu_0 sin(omega t - theta_r)$])[Déterminer le couple $Gamma$.][
         $ Gamma & = lr(pdv(cal(E)_"mag", theta_r) \))_i \ & = (sqrt(2) k k' pi I I_e V)/mu_0 sin(omega t - theta_r) $
     ],
-    question[À quelle condition sur $omega$, $mean(Gamma)$ est-il non nul ?][
+    question(réponse: [$omega = Omega$])[À quelle condition sur $omega$, $mean(Gamma)$ est-il non nul ?][
         $omega t - theta_r = (omega - Omega) t + alpha$. La valeur moyenne d'un sinus est nulle si celui-ci n'est pas constant : il faut $omega = Omega$.
     ],
-    question[Déterminer $mean(Gamma)$ dans le cas de la question précédente.][
+    question(réponse: [$mean(Gamma) = (sqrt(2) k k' pi I I_e V)/mu_0 sin(alpha)$])[Déterminer $mean(Gamma)$ dans le cas de la question précédente.][
         Dans ce cas, $Gamma$ est constant :
         $ mean(Gamma) = Gamma = (sqrt(2) k k' pi I I_e V)/mu_0 sin(alpha) $
     ],

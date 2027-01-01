@@ -1,4 +1,4 @@
-// Volets à découvrir (coups de pouce, corrigés) : cf. gabarits/site.typ.
+// Volets à découvrir (coups de pouce, réponses, corrigés) : cf. gabarits/site.typ.
 // Copié tel quel dans site/volets.js, chargé par toutes les pages.
 //
 // Sans JavaScript, c'est site.css qui fait le travail : le texte est dans la

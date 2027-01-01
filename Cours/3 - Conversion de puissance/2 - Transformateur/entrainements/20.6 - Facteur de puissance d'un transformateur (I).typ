@@ -35,10 +35,10 @@
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    question[Exprimer l'impédance complexe du secondaire ramenée au primaire en fonction de $L$, $R$, $m$ et $omega$.][
+    question(réponse: [$underline(Z)_1 = R/m^2 + (j L omega)/m^2$])[Exprimer l'impédance complexe du secondaire ramenée au primaire en fonction de $L$, $R$, $m$ et $omega$.][
         On divise l'impédance par $m^2$ : $underline(Z)_1 = R/m^2 + (j L omega)/m^2$.
     ],
-    question[Calculer la valeur numérique du facteur de puissance de cette impédance.][
+    question(réponse: [$cos(phi) = #num(calc.round(R / calc.norm(R, X), digits: 2))$])[Calculer la valeur numérique du facteur de puissance de cette impédance.][
         L'argument de $underline(Z)_1$ est celui de $R + j L omega$ :
         $ cos(phi) = R/sqrt(R^2 + L^2 omega^2) = 100/sqrt(100^2 + (#num("0.30") times 2 pi times 50)^2) = #num(calc.round(R / calc.norm(R, X), digits: 2)) $
     ],
@@ -55,7 +55,7 @@
 })
 // Cahier : rien ne prévient que les diagrammes ne sont pas à l'échelle, alors
 // que R₀ i vaut quatre fois R i/m².
-#question[
+#question(réponse: [ⓑ])[
     Parmi les diagrammes de Fresnel ci-dessous, lequel représente correctement les tensions du circuit ? _On précise que $i$ désigne le courant du primaire. Les diagrammes ne sont pas à l'échelle._
     #choix(
         diagramme($va(E)$, $va(U)_"e"$, $va(U)_R$, $R/m^2 va(I)$, $(L omega)/m^2 va(I)$),
@@ -66,7 +66,7 @@
     Réponse ⓑ. La loi des mailles donne $underline(e) = underline(u)_R_0 + underline(u)_"e" = R_0 underline(i) + R/m^2 underline(i) + (j L omega)/m^2 underline(i)$. Les deux premiers termes sont en phase avec $underline(i)$, le troisième est en avance de $pi/2$.
 ]
 
-#question[
+#question(réponse: [$cos(phi_"tot") = #num(calc.round((R0 + R / m / m) / calc.norm(R0 + R / m / m, X / m / m), digits: 2))$])[
     Calculer la valeur numérique du facteur de puissance du générateur. _On pourra s'appuyer sur le diagramme trouvé à la question précédente._
 ][
     Le déphasage entre $e$ et $i$ est l'angle entre $va(E)$ et $va(I)$. D'après le diagramme :

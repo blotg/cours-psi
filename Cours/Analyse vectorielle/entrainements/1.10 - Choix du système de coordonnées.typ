@@ -15,10 +15,10 @@ $ div(va(A)) = 1/r^2 pdv((r^2 A_r), r) + 1/(r sin(theta)) pdv((sin(theta) A_thet
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[$div(x ex + y ey + z ez)$][
+    question(réponse: [$3$])[$div(x ex + y ey + z ez)$][
         $ 1 + 1 + 1 = 3 $
     ],
-    question[$div(r er)$][
+    question(réponse: [$3$])[$div(r er)$][
         $ 1/r^2 pdv((r^2 times r), r) = (3 r^2)/r^2 = 3 $
         C'est le même champ : on retrouve la même valeur.
     ],
@@ -26,7 +26,7 @@ $ div(va(A)) = 1/r^2 pdv((r^2 A_r), r) + 1/(r sin(theta)) pdv((sin(theta) A_thet
 
 On munit l'espace de dimension 2 d'un système de coordonnées polaires $(r, theta)$. On s'intéresse au champ vectoriel $va("OM") = x ex + y ey = r er$.
 
-#question[
+#question(réponse: [ⓑ])[
     La divergence de ce champ (définie dans l'entrainement *1.8*), en tout point, vaut :
     #choix[1][2][3][4]
 ][

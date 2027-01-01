@@ -14,7 +14,7 @@ Dans un milieu homogène où la densité de bactéries est indépendante de la p
 $ dv(n, t) = n/T_1 - n^2/(n_c T_2) $
 où $n_c$ est une constante.
 
-#question[
+#question(réponse: [$n = n_c T_2/T_1$])[
     Quelle est la densité (non nulle) de bactéries en régime stationnaire ?
 ][
     En régime stationnaire, $dv(n, t) = 0$, donc $n/T_1 = n^2/(n_c T_2)$. La solution non nulle est $n = n_c T_2/T_1$.

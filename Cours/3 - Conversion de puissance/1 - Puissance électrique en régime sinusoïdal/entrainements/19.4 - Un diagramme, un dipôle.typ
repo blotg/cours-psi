@@ -71,18 +71,18 @@ On considère les quatre dipôles donnés ci-dessous.
 #grid(
     columns: (1fr, 1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[#diagramme(1, $va(U)$, $va(U)_1$, $va(U)_2$)][
+    question(réponse: [Dipôle (2)])[#diagramme(1, $va(U)$, $va(U)_1$, $va(U)_2$)][
         Dipôle (2). $va(U)_1$ est en phase avec $va(I)$ : c'est la tension aux bornes d'une résistance. $va(U)_2$ fait un angle $+pi/2$ avec $va(I)$ : c'est la tension aux bornes d'une bobine.
     ],
-    question[#diagramme(-1, $va(U)$, $va(U)_1$, $va(U)_2$)][
+    question(réponse: [Dipôle (1)])[#diagramme(-1, $va(U)$, $va(U)_1$, $va(U)_2$)][
         // Cahier : U₁ et U₂ échangées (« La tension U₂ est proportionnelle à i »).
         Dipôle (1). $va(U)_1$ est en phase avec $va(I)$ : c'est la tension aux bornes d'une résistance. $va(U)_2$ fait un angle $-pi/2$ avec $va(I)$ : c'est la tension aux bornes d'un condensateur.
     ],
-    question[#diagramme(1, $va(I)$, $va(I)_2$, $va(I)_1$)][
+    question(réponse: [Dipôle (3)])[#diagramme(1, $va(I)$, $va(I)_2$, $va(I)_1$)][
         // Cahier : « I₁ fait un angle -π/2 avec U […] dans une bobine ».
         Dipôle (3). $va(I)_2$ est en phase avec $va(U)$ : c'est le courant dans une résistance. $va(I)_1$ fait un angle $+pi/2$ avec $va(U)$ : c'est le courant dans un condensateur.
     ],
-    question[#diagramme(-1, $va(I)$, $va(I)_1$, $va(I)_2$)][
+    question(réponse: [Dipôle (4)])[#diagramme(-1, $va(I)$, $va(I)_1$, $va(I)_2$)][
         // Cahier : « I₂ fait un angle +π/2 avec U […] dans un condensateur ».
         Dipôle (4). $va(I)_1$ est en phase avec $va(U)$ : c'est le courant dans une résistance. $va(I)_2$ fait un angle $-pi/2$ avec $va(U)$ : c'est le courant dans une bobine.
     ],

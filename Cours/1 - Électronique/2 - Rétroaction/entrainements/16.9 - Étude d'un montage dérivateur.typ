@@ -38,13 +38,13 @@ On considère le montage dérivateur ci-contre. L'ALI est idéal et fonctionne e
     columns: (1fr, auto),
     column-gutter: 1em,
     [
-        #question[
+        #question(réponse: [$V_- = 0$])[
             À l'aide des propriétés de l'ALI idéal en régime linéaire, exprimer le potentiel $V_-$.
         ][
             Le courant d'entrée $i_+$ est nul, donc la tension aux bornes de $R$ aussi, d'après la loi d'Ohm : $V_+ = 0$. En régime linéaire, $V_- = V_+ = 0$.
         ]
 
-        #question[
+        #question(réponse: [$display(j C omega underline(u_"e") + underline(u_"s")/(j L omega) = 0)$])[
             Exprimer une relation entre $underline(u_"e")$ et $underline(u_"s")$ à l'aide d'une loi des nœuds en notation complexe au point A.
         ][
             La loi des nœuds s'écrit $underline(i_"e") + underline(i_L) = underline(i_-) = 0$, avec $V_"A" = V_- = 0$ :
@@ -52,13 +52,13 @@ On considère le montage dérivateur ci-contre. L'ALI est idéal et fonctionne e
             donc $display(j C omega underline(u_"e") + underline(u_"s")/(j L omega) = 0)$.
         ]
 
-        #question[
+        #question(réponse: [$underline(H) = L C omega^2$])[
             En déduire l'expression de la fonction de transfert du montage $underline(H) = underline(u_"s")/underline(u_"e")$.
         ][
             $ underline(H) = -j C omega times j L omega = L C omega^2 $
         ]
 
-        #question[
+        #question(réponse: [$u_"s" (t) = -L C dv(u_"e", t, 2)$])[
             Exprimer l'équation différentielle qui relie $u_"e" (t)$ et $u_"s" (t)$.
         ][
             $underline(u_"s") = -L C (j omega)^2 underline(u_"e")$. On passe dans le domaine temporel :
@@ -71,7 +71,7 @@ On considère le montage dérivateur ci-contre. L'ALI est idéal et fonctionne e
 #let triangle(a) = ((-1.25, 0), (-1, a), (-0.5, -a), (0, a), (0.5, -a), (1, a), (1.25, 0))
 #let chrono(sortie) = box(baseline: 50%, chronogramme(plein: sortie, interrompu: triangle(1.15), x: 1.35cm, y: 0.75cm))
 
-#question[
+#question(réponse: [ⓒ])[
     On envoie un signal triangulaire (en pointillés) en entrée du montage dérivateur. Parmi les courbes de sortie (en traits pleins) suivantes, laquelle est compatible avec ce montage ? #h(1fr) #légende($u_"e" (t)$, $u_"s" (t)$)
     #choix(
         chrono(créneau(-1, (-1, -0.5, 0, 0.5, 1), ampl: 0.85)),
@@ -87,7 +87,7 @@ On considère le montage dérivateur ci-contre. L'ALI est idéal et fonctionne e
     Réponse ⓒ. Le montage est un double dérivateur. La dérivée d'un signal triangulaire est un signal créneau. La dérivée d'un créneau est nulle, sauf à ses fronts, où elle présente des pics.
 ]
 
-#question[
+#question(réponse: [$display(underline(Z_"e") = 1/(j C omega))$])[
     Exprimer l'impédance d'entrée $underline(Z_"e") = underline(u_"e")/underline(i_"e")$ du montage.
 ][
     On a vu que $underline(i_"e") = j C omega underline(u_"e")$, donc $display(underline(Z_"e") = 1/(j C omega))$.

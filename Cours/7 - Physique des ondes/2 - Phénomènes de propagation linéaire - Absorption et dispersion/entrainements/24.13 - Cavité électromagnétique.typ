@@ -8,7 +8,7 @@
 
 On envisage la propagation d'une onde électromagnétique entre deux plans conducteurs parfaits placés en $z = 0$ et $z = L$. L'onde est stationnaire dans la direction $(O z)$ et reste transverse dans la cavité supposée vide. On recherche donc son champ électrique de la forme $va(E) = E(z) cos(omega t - k x) ey$. On rappelle l'équation de d'Alembert : $va(Delta) va(E) - 1/c^2 pdv(va(E), t, 2) = va(0)$.
 
-#question[
+#question(réponse: [$dv(E, z, 2) = (k^2 - omega^2/c^2) E(z)$])[
     Établir l'équation différentielle vérifiée par $E(z)$.
 ][
     On projette sur $ey$ :
@@ -18,14 +18,14 @@ On envisage la propagation d'une onde électromagnétique entre deux plans condu
 
 Les conditions aux limites $E(z = 0) = 0$ et $E(z = L) = 0$, issues de la continuité de la composante tangentielle du champ électrique aux interfaces, imposent la solution $E(z) = E_0 sin(K z)$ où $E_0 in RR$ avec $K^2 = omega^2/c^2 - k^2$.
 
-#question[
+#question(réponse: [$K = (p pi)/L$ avec $p in NN^*$])[
     Établir les expressions de $K$ en fonction de $L$.
 ][
     // Cahier : p ∈ ℤ ; p = 0 donne un champ nul, et −p le même mode que p.
     $E(z = L) = 0$, donc $sin(K L) = 0$ et $K = (p pi)/L$ avec $p in NN^*$ (pour $p = 0$, le champ est nul).
 ]
 
-#question[
+#question(réponse: auto)[
     Établir la forme définitive du champ électrique $va(E)$.
 ][
     $va(E) = E_0 sin((p pi)/L z) cos(omega t - k x) ey$
@@ -34,7 +34,7 @@ Les conditions aux limites $E(z = 0) = 0$ et $E(z = L) = 0$, issues de la contin
 La pulsation de coupure $omega_c$ de la cavité est donnée par la relation $k^2 = (omega^2 - omega_c^2)/c^2$. On appelle $f_(c 1)$ la fréquence de coupure du mode propre de rang $p = 1$ de cette onde transverse électrique si $L = #quan[3 cm]$.
 
 #let (c, L) = (3e8, 3e-2)
-#question[
+#question(réponse: [$f_(c 1) = #qty(c / (2 * L) / 1e9, "GHz", chiffres: 1)$])[
     Calculer la fréquence $f_(c 1)$.
 ][
     Pour $p = 1$, $k^2 = omega^2/c^2 - K^2 = omega^2/c^2 - pi^2/L^2$. Par identification, $omega_(c 1) = (pi c)/L$. Or $omega_(c 1) = 2 pi f_(c 1)$, donc

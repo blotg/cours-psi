@@ -150,13 +150,13 @@ Attribuer un des spectres proposés ci-dessus à chaque signal :
 #grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$u_2 (t)$][
+    question(réponse: [Spectre B])[$u_2 (t)$][
         Spectre B. Le pré-amplificateur multiplie toutes les amplitudes par 10 sans changer les fréquences.
     ],
-    question[$u_3 (t)$][
+    question(réponse: [Spectre A])[$u_3 (t)$][
         Spectre A. Le filtre passe-bande ne garde que $f_"p" - f_"m"$, $f_"p"$ et $f_"p" + f_"m"$, soit 190, 200 et #quan[210 kHz].
     ],
-    question[$u'_3 (t)$][
+    question(réponse: [Spectre C])[$u'_3 (t)$][
         Spectre C. C'est une sinusoïde de fréquence $f_"p" = #quan[200 kHz]$ : une seule raie.
     ],
 )
@@ -164,13 +164,13 @@ Attribuer un des spectres proposés ci-dessus à chaque signal :
     columns: (2fr, 1fr),
     column-gutter: 1em,
     // Cahier : les bandes latérales donnent « 2 f_p + f_m » dans les deux cas, au lieu de 2 f_p ± f_m.
-    question[$u_4 (t)$][
+    question(réponse: [Spectre E])[$u_4 (t)$][
         Spectre E. Une composante d'amplitude $a$ et de fréquence $f$ de $u_3$ donne en sortie du mélangeur
         $ k a cos(2 pi f t) times U_"p" cos(2 pi f_"p" t) = (k a U_"p")/2 (cos(2 pi (f - f_"p") t) + cos(2 pi (f + f_"p") t)) $
         - $f = f_"p"$ donne une composante continue et une composante à $2 f_"p" = #quan[400 kHz]$, d'amplitude $1/2 times #num("0.1") times 100 times 10 = 50$ ;
         - $f = f_"p" plus.minus f_"m"$ donnent toutes deux une composante à $f_"m" = #quan[10 kHz]$, et une autre à #box($2 f_"p" plus.minus f_"m"$).
     ],
-    question[$u_5 (t)$][
+    question(réponse: [Spectre D])[$u_5 (t)$][
         Spectre D. Le filtre passe-bas ne garde que les fréquences inférieures à #quan[60 kHz] : la composante continue et celle à $f_"m"$, la fréquence du signal à transmettre.
     ],
 )

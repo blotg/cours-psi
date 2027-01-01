@@ -16,14 +16,14 @@ où $omega$ et $k$ sont respectivement la pulsation et le nombre d'onde. Déterm
 #grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[Le cylindre est ouvert aux deux extrémités.][
+    question(réponse: [$phi = pi/2$ et $k = (n pi)/L$ avec $n in NN^*$])[Le cylindre est ouvert aux deux extrémités.][
         // Cahier : « cos(kL + π/2) = sin(kL) » ; il manque le signe −.
         À tout instant, $p(0, t) = 0$, donc $cos(phi) = 0$ : $phi = pi/2$ convient. De plus, $p(L, t) = 0$, donc $cos(k L + pi/2) = -sin(k L) = 0$ : $k = (n pi)/L$ avec $n in NN^*$.
     ],
-    question[Le cylindre est ouvert en $x = 0$ et fermé en $x = L$.][
+    question(réponse: [$phi = pi/2$ et $k = (2 n + 1) pi/(2 L)$ avec $n in NN$])[Le cylindre est ouvert en $x = 0$ et fermé en $x = L$.][
         À tout instant, $p(0, t) = 0$ : $phi = pi/2$ convient. De plus, $v(L, t) = 0$, donc $sin(k L + pi/2) = cos(k L) = 0$ : #box[$k = (2 n + 1) pi/(2 L)$] avec $n in NN$.
     ],
-    question[Le cylindre est fermé aux deux extrémités.][
+    question(réponse: [$phi = 0$ et $k = (n pi)/L$ avec $n in NN^*$])[Le cylindre est fermé aux deux extrémités.][
         À tout instant, $v(0, t) = 0$, donc $sin(phi) = 0$ : $phi = 0$ convient. De plus, $v(L, t) = 0$, donc $sin(k L) = 0$ : $k = (n pi)/L$ avec $n in NN^*$.
     ],
 )

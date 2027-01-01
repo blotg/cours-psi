@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Quel est le champ dont la divergence au point $"A"(-1, -1, 1)$ est maximale ?
     #choix[$x^2 ex + y^2 ey + z^2 ez$][$y^2 ex + x^2 ey + z^2 ez$][$z^2 ex + x^2 ey + y^2 ez$][$y^2 ex + x^2 ez + z^2 ey$]
 ][

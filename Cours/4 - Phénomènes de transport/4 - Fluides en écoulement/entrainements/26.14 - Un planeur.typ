@@ -77,7 +77,7 @@ On étudie un planeur, ou un avion en panne moteur. La norme de sa vitesse est n
     planeur,
 )
 
-#question[
+#question(réponse: [$va(F)_"p" + va(F)_"t" + va(P) = va(0)$])[
     Quelle équation relie les différentes forces, lors du mouvement rectiligne uniforme descendant ?
 ][
     L'accélération est nulle, donc la loi de la quantité de mouvement donne $va(F)_"p" + va(F)_"t" + va(P) = va(0)$.
@@ -87,13 +87,13 @@ On étudie un planeur, ou un avion en panne moteur. La norme de sa vitesse est n
 #grid(
     columns: (1fr, 1.15fr, 0.75fr),
     column-gutter: 1em,
-    question[Projeter ces forces selon l'axe du mouvement. En déduire l'expression de $F_"t"$ en fonction de $m$, $g$ et $alpha_0$.][
+    question(réponse: [$F_"t" = m g sin(alpha_0)$])[Projeter ces forces selon l'axe du mouvement. En déduire l'expression de $F_"t"$ en fonction de $m$, $g$ et $alpha_0$.][
         Dans le sens de $va(v)$ : $m g sin(alpha_0) - F_"t" = 0$, donc $F_"t" = m g sin(alpha_0)$.
     ],
-    question[Projeter ces forces selon un axe perpendiculaire au mouvement. En déduire l'expression de $F_"p"$ en fonction de $m$, $g$ et $alpha_0$.][
+    question(réponse: [$F_"p" = m g cos(alpha_0)$])[Projeter ces forces selon un axe perpendiculaire au mouvement. En déduire l'expression de $F_"p"$ en fonction de $m$, $g$ et $alpha_0$.][
         Dans le sens de $va(F)_"p"$ : $F_"p" - m g cos(alpha_0) = 0$, donc $F_"p" = m g cos(alpha_0)$.
     ],
-    question[En déduire une relation entre $tan alpha_0$ et le rapport $C_"t"/C_"p"$.][
+    question(réponse: [$tan alpha_0 = C_"t"/C_"p"$])[En déduire une relation entre $tan alpha_0$ et le rapport $C_"t"/C_"p"$.][
         $tan alpha_0 = F_"t"/F_"p" = C_"t"/C_"p"$
     ],
 )
@@ -104,7 +104,7 @@ On étudie un planeur, ou un avion en panne moteur. La norme de sa vitesse est n
     [
         En réalité, $C_"t"$ et $C_"p"$ dépendent de l'orientation de l'aile dans l'écoulement d'air, _via_ un angle, noté $i$ et appelé _incidence_. On donne ci-contre l'allure du graphe $C_"p" = f(C_"t")$, appelé _polaire Eiffel_. L'incidence varie lorsque l'on se déplace sur ce graphe. Les points A, B, C et D correspondent donc à des incidences différentes.
 
-        #question[
+        #question(réponse: [Le point C])[
             En quel point de cette polaire doit-on se placer afin de planer le plus loin possible, c'est-à-dire d'avoir un angle $alpha_0$ le plus petit possible ?
         ][
             #grid(

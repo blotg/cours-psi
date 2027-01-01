@@ -39,7 +39,7 @@
     [
         Une tige conductrice cylindrique de rayon $a$, de section $S = pi a^2$, de longueur $L >> a$, de conductivité thermique $lambda$, est en contact en $x = 0$ avec un corps solide de température $T_0$ stationnaire. Cette tige est en contact avec l'air de température $T_a$ stationnaire.
 
-        #question[
+        #question(réponse: [ⓒ])[
             L'élément de volume $S dd(x)$ de la tige situé entre $x$ et $x+dd(x)$ reçoit une puissance de la part de l'air égale à :
             #choix(colonnes: 2)[$h (T_a - T(x)) S$][$h (T(x) - T_a) S$][$h (T_a - T(x)) 2 pi a dd(x)$][$h (T(x) - T_a) 2 pi a dd(x)$]
         ][
@@ -49,7 +49,7 @@
     ailette,
 )
 
-#question[
+#question(réponse: [$P_0 = lambda (pi a^2)/b (T_0 - T_a)$])[
     En posant $b = sqrt((lambda a)/(2 h))$, on montre que $T(x) = T_a + (T_0 - T_a) "e"^(-x slash b)$. Exprimer la puissance thermique $P_0$ reçue par la tige en $x = 0^+$ en fonction de $lambda$, $a$, $b$, $T_0$ et $T_a$.
 ][
     $P_0 = -lambda dv(T, x)(0) times pi a^2$ avec $dv(T, x)(0) = -(T_0 - T_a)/b$, donc

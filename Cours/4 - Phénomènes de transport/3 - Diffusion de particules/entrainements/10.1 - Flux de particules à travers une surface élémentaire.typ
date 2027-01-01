@@ -47,14 +47,14 @@
     [
         On considère des particules de vitesse $va(v)$ traversant un élément de surface $va(dd(S))$ faisant un angle $theta$ avec $va(v)$. Le nombre de particules par unité de volume est noté $n("M", t)$. On souhaite évaluer le nombre (algébrique) de particules traversant la surface $va(dd(S))$ orientée.
 
-        #question[
+        #question(réponse: [$dd(tau) = va(v) dot va(dd(S)) dd(t)$])[
             Exprimer, en fonction de $va(dd(S))$, $va(v)$ et $dd(t)$, le volume élémentaire $dd(tau)$ où se situaient initialement les particules traversant la surface considérée entre $t$ et $t+dd(t)$.
         ][
             C'est un cylindre oblique de base $dd(S)$ et de hauteur $v dd(t) cos theta$, donc
             $ dd(tau) = dd(S) times v dd(t) times cos theta = va(v) dot va(dd(S)) dd(t) $
         ]
 
-        #question[
+        #question(réponse: [$dd(N, 2) = n va(v) dot va(dd(S)) dd(t)$])[
             En déduire le nombre $dd(N, 2)$ de particules traversant la surface considérée entre $t$ et $t+dd(t)$, en fonction de $n$, $va(dd(S))$, $va(v)$ et $dd(t)$.
         ][
             $dd(N, 2) = n dd(tau) = n va(v) dot va(dd(S)) dd(t)$
@@ -65,7 +65,7 @@
 
 Le flux de particules à travers une surface orientée donnée est le nombre algébrique de particules traversant cette surface par unité de temps.
 
-#question[
+#question(réponse: [$dd(Phi) = n va(v) dot va(dd(S))$])[
     En déduire le flux élémentaire $dd(Phi)$ de particules à travers $va(dd(S))$.
 ][
     Par définition, $dd(N, 2) = dd(Phi) dd(t)$, donc $dd(Phi) = n va(v) dot va(dd(S))$.
@@ -73,13 +73,13 @@ Le flux de particules à travers une surface orientée donnée est le nombre alg
 
 Le vecteur densité de courant de particules $va(j)$ est défini par $dd(Phi) = va(j) dot va(dd(S))$.
 
-#question[
+#question(réponse: [$va(j)("M", t) = n("M", t) va(v)("M", t)$])[
     Déduire des questions précédentes l'expression de $va(j)$.
 ][
     Par identification, $va(j)("M", t) = n("M", t) va(v)("M", t)$.
 ]
 
-#question[
+#question(réponse: [#unit("/m^2/s")])[
     Quelle est l'unité de la norme de $va(j)$ ?
 ][
     $n$ se mesure en #unit("/m^3") et $v$ en #unit("m/s"), donc $j$ se mesure en #unit("/m^2/s").

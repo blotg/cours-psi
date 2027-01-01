@@ -122,7 +122,7 @@
 Les lignes de champ « tournent » autour des courants et sont guidées par les matériaux ferromagnétiques. Dessiner l'allure des lignes de champ pour les machines ci-dessous en les orientant de manière cohérente avec le choix d'orientation du courant (dans le sens de la main droite).
 
 #set par(justify: false)
-#let cas(schéma, corrigé) = question[#box(baseline: 100% - 1em, schéma())][
+#let cas(schéma, corrigé) = question(réponse: schéma(lignes: true))[#box(baseline: 100% - 1em, schéma())][
     #schéma(lignes: true)
 
     #corrigé

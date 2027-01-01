@@ -38,13 +38,13 @@
 
         On rappelle qu'en tout point d'un plan de symétrie (resp. antisymétrie) de la distribution, le champ électrique appartient (resp. est perpendiculaire) à ce plan.
 
-        #question[
+        #question(réponse: [$ey$])[
             Quel vecteur unitaire est normal au plan $(Pi_1)$ ?
         ][
             $(Pi_1)$ est le plan $(O x z)$ : le vecteur normal est $ey$.
         ]
 
-        #question[
+        #question(réponse: [$ez$])[
             Quel vecteur unitaire est normal au plan $(Pi_2)$ ?
         ][
             $(Pi_2)$ est le plan $(O x y)$ : le vecteur normal est $ez$.
@@ -53,7 +53,7 @@
     distribution,
 )
 
-#question[
+#question(réponse: [ⓓ])[
     En un point $"M"(x, 0, 0)$ de l'axe $(O x)$, identifier l'expression correcte parmi celles proposées.
     #choix[$va(E)("M") = va(0)$][$va(E)("M") = E("M") ex$][$va(E)("M") = E("M") ey$][$va(E)("M") = E("M") ez$]
 ][

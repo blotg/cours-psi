@@ -72,28 +72,28 @@
     tore,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Quelle sera la surface élémentaire $dd(S)$ à utiliser pour le calcul du flux $Phi = integral.double_S va(B) dot dd(S) etheta$ ?
     #choix[$dd(S) = dd(r) dd(z)$][$dd(S) = r dd(theta) dd(r)$][$dd(S) = r dd(theta) dd(z)$][$dd(S) = dd(theta) dd(z)$]
 ][
     Réponse ⓐ. La spire est dans un plan vertical contenant l'axe : $theta$ y est constant, seuls $r$ et $z$ varient.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Quelle sera l'expression du flux à travers une spire ?
     #choix[$Phi = integral_(r=d)^(a+d) integral_(z=0)^a (mu_0 N I)/(2 pi r) dd(r) dd(z)$][$Phi = integral_(r=0)^a integral_(z=0)^a (mu_0 N I)/(2 pi r) dd(r) dd(z)$][$Phi = integral_(theta=0)^(2 pi) integral_(z=0)^a (mu_0 N I)/(2 pi r) r dd(theta) dd(z)$][$Phi = integral_(r=d)^(a+d) integral_(z=0)^a (mu_0 N I)/(2 pi r) r dd(theta) dd(z)$]
 ][
     Réponse ⓐ. Sur la spire, $r$ varie de $d$ à $d + a$ et $z$ de 0 à $a$.
 ]
 
-#question[
+#question(réponse: [$Phi = (mu_0 N I a)/(2 pi) ln((d + a)/d)$])[
     En réalisant le calcul intégral, calculer $Phi$.
 ][
     $ Phi = (mu_0 N I)/(2 pi) integral_d^(d+a) dd(r)/r times integral_0^a dd(z) = (mu_0 N I a)/(2 pi) ln((d + a)/d) $
 ]
 
 // Cahier : « coefficient d'auto-induction », inductance propre dans le cours.
-#question[
+#question(réponse: [$L = (mu_0 N^2 a)/(2 pi) ln((d + a)/d)$])[
     En déduire l'expression de l'inductance propre $L$ définie par $Phi_"tore" = L I$, où $Phi_"tore"$ désigne le flux du champ créé par le tore à travers ses $N$ spires (aussi appelé _flux propre_).
 ][
     Les $N$ spires sont traversées par le même flux : $Phi_"tore" = N Phi = (mu_0 N^2 I a)/(2 pi) ln((d + a)/d)$, donc $L = (mu_0 N^2 a)/(2 pi) ln((d + a)/d)$.

@@ -10,20 +10,20 @@ Pour un milieu linéaire, homogène et isotrope (MLHI), l'aimantation est propor
 
 On rappelle que $va(B) = mu_0 (va(H) + va(M))$ et que l'énergie potentielle volumique d'interaction $e_p$ entre le MLHI caractérisé par son aimantation $va(M)$ (que l'on peut considérer comme un moment magnétique volumique) et le champ $va(B)$ vaut $e_p = -va(M) dot va(B)$.
 
-#question[
+#question(réponse: [ⓑ])[
     Quelle est la relation entre $va(B)$ et $va(H)$ ?
     #choix[$va(H) = mu_0 (1 + chi_m) va(B)$][$va(B) = mu_0 (1 + chi_m) va(H)$][$va(B) = chi_m (1 + mu_0) va(H)$][$va(B) = mu_0 chi_m va(H)$]
 ][
     Réponse ⓑ. $va(B) = mu_0 (va(H) + va(M)) = mu_0 (va(H) + chi_m va(H)) = mu_0 (1 + chi_m) va(H)$.
 ]
 
-#question[
+#question(réponse: [$e_p = -chi_m B^2/(mu_0 (1 + chi_m))$])[
     Exprimer $e_p$ en fonction de $chi_m$, $mu_0$ et $B$.
 ][
     $e_p = -va(M) dot va(B) = -chi_m va(H) dot va(B)$, avec $va(H) = va(B)/(mu_0 (1 + chi_m))$, donc $e_p = -chi_m B^2/(mu_0 (1 + chi_m))$.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Pour un milieu diamagnétique, on a $chi_m < 0$ et $abs(chi_m) << 1$. Un tel matériau est-il attiré vers les zones :
     #choix[de fort champ magnétique ?][de faible champ magnétique ?]
 ][

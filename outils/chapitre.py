@@ -404,9 +404,8 @@ _SOURCE_QUADRILLAGE = """
 """
 
 
-def chapitres(racine: Path | str) -> list[Chapitre]:
-    """Tous les dossiers sous `racine` qui portent un poly.typ."""
-    return sorted(
-        (Chapitre(p.parent) for p in Path(racine).rglob("poly.typ")),
-        key=lambda c: str(c.chemin),
-    )
+def chapitres(racine: Path | str, *autres_documents: str) -> list[Chapitre]:
+    """Tous les dossiers sous `racine` qui portent un poly.typ, ou l'un des
+    `autres_documents` (Électronique 4 n'a que des entrainements)."""
+    dossiers = {p.parent for nom in ("poly.typ", *autres_documents) for p in Path(racine).rglob(nom)}
+    return sorted(map(Chapitre, dossiers), key=lambda c: str(c.chemin))

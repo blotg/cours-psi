@@ -18,18 +18,18 @@ Nous plaçons un aimant de moment magnétique $va(cal(M)) = cal(M) ex$ ($cal(M) 
 #block(breakable: false, grid(
     columns: (1fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[$B(x) = a x$][
+    question(réponse: [$va(F) = cal(M) a ex$])[$B(x) = a x$][
         L'opérateur $va(cal(M)) dot grad$ s'écrit $cal(M) pdv(, x)$, donc $va(F) = cal(M) dv(B, x) ex = cal(M) a ex$.
     ],
-    question[$B(x) = b x^2$][
+    question(réponse: [$va(F) = 2 cal(M) b x ex$])[$B(x) = b x^2$][
         $dv(B, x) = 2 b x$, donc $va(F) = 2 cal(M) b x ex$.
     ],
-    question[$B(x) = c ln(x/x_0)$][
+    question(réponse: [$va(F) = c/x cal(M) ex$])[$B(x) = c ln(x/x_0)$][
         $dv(B, x) = c/x$, donc $va(F) = c/x cal(M) ex$.
     ],
 ))
 
-#question[
+#question(réponse: [ⓐ])[
     Pour un champ magnétique non uniforme, la force tend-elle à déplacer l'aimant de moment magnétique $va(cal(M)) = cal(M) ex$ vers les zones :
     #choix[de fort champ magnétique ?][de faible champ magnétique ?]
 ][

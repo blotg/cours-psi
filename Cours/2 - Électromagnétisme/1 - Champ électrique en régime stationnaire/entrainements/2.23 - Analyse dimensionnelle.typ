@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Laquelle de ces expressions n'est pas homogène à un potentiel électrique $V$ (ou une tension $U$) si $C$ est une capacité de condensateur, $q$ une charge électrique, $T$ une température, $R$ la constante des gaz parfaits, $Na$ la constante d'Avogadro, $E_z$ un champ électrique et $d$ une distance ?
     #choix[$U = C q$][$V = (R T)/(q Na)$][$U = E_z d$]
 ][

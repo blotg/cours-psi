@@ -37,13 +37,13 @@
     [
         On considère maintenant le montage déphaseur suivant où l'ALI est toujours considéré idéal et fonctionne en régime linéaire.
 
-        #question[
+        #question(réponse: [$v_"s" = v_"e"$])[
             En modélisant le condensateur par un interrupteur ouvert ou fermé, quelle relation lie $v_"s"$ et $v_"e"$ à basses fréquences ?
         ][
             $C$ est équivalent à un interrupteur ouvert. Aucun courant ne parcourt la résistance reliée à B, donc $V_"B" = v_"e"$. L'ALI est idéal et en régime linéaire, donc $V_"A" = V_"B" = v_"e"$ : les courants dans les deux autres résistances sont nuls et $v_"s" = v_"e"$.
         ]
 
-        #question[
+        #question(réponse: [$v_"s" = -v_"e"$])[
             En modélisant le condensateur par un interrupteur ouvert ou fermé, quelle relation lie $v_"s"$ et $v_"e"$ à hautes fréquences ?
         ][
             $C$ est équivalent à un fil, donc $V_"B" = 0$ et $V_"A" = V_"B" = 0$. Les deux résistances du haut sont parcourues par le même courant : $v_"e"/R = -v_"s"/R$, donc $v_"s" = -v_"e"$.

@@ -16,19 +16,19 @@ $ div(va(A)) = 1/r^2 pdv((r^2 A_r), r) + 1/(r sin(theta)) pdv((sin(theta) A_thet
 #grid(
     columns: (1fr, 1.3fr, 0.6fr),
     column-gutter: 1em,
-    question[$div(r er + 2 a sin(theta) etheta + (6 a)/phi ephi)$][
+    question(réponse: [$3 + (4 a cos(theta))/r - (6 a)/(r sin(theta) phi^2)$])[$div(r er + 2 a sin(theta) etheta + (6 a)/phi ephi)$][
         $
             (3 r^2)/r^2 & + (2 a times 2 sin(theta) cos(theta))/(r sin(theta)) - (6 a)/(r sin(theta) phi^2) \
                         & = 3 + (4 a cos(theta))/r - (6 a)/(r sin(theta) phi^2)
         $
     ],
-    question[$div(r^2 sin(theta) sqrt(phi) (er + etheta + ephi))$][
+    question(réponse: [$4 r sin(theta) sqrt(phi) + 2 r cos(theta) sqrt(phi) + r/(2 sqrt(phi))$])[$div(r^2 sin(theta) sqrt(phi) (er + etheta + ephi))$][
         $
             (4 r^3)/r^2 sin(theta) sqrt(phi) & + (r^2 sqrt(phi) times 2 sin(theta) cos(theta))/(r sin(theta)) + (r^2 sin(theta))/(r sin(theta) times 2 sqrt(phi)) \
                                              & = 4 r sin(theta) sqrt(phi) + 2 r cos(theta) sqrt(phi) + r/(2 sqrt(phi))
         $
     ],
-    question[$div(r etheta)$][
+    question(réponse: [$1/tan(theta)$])[$div(r etheta)$][
         $ (r cos(theta))/(r sin(theta)) = 1/tan(theta) $
     ],
 )

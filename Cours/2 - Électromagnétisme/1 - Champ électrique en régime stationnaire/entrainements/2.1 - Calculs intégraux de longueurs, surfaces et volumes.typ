@@ -12,25 +12,25 @@ On rappelle les déplacements élémentaires dans chacun des trois systèmes de 
 - en coordonnées cylindriques (ou cylindro-polaires) : $va(dd(ell)) = dd(r) er + r dd(theta) etheta + dd(z) ez$ ;
 - en coordonnées sphériques : $va(dd(ell)) = dd(r) er + r dd(theta) etheta + r sin(theta) dd(phi) ephi$.
 
-#question[
+#question(réponse: [$dd(cal(C)) = R dd(theta)$])[
     Exprimer l'élément de circonférence $dd(cal(C))$ d'un disque de rayon $R$.
 ][
     En coordonnées cylindriques, $r = R$ et $z$ sont constants le long du cercle : $dd(r)$ et $dd(z)$ sont nuls, donc $dd(cal(C)) = R dd(theta)$.
 ]
 
-#question[
+#question(réponse: [$cal(C) = 2 pi R$])[
     Grâce à un calcul intégral, retrouver la circonférence d'un cercle de rayon $R$.
 ][
     $ cal(C) = integral_0^(2 pi) R dd(theta) = R [theta]_0^(2 pi) = 2 pi R $
 ]
 
-#question[
+#question(réponse: [$dd(cal(S)) = r dd(r) dd(theta)$])[
     En coordonnées cylindriques, exprimer l'aire $dd(cal(S))$ de l'élément de surface orthogonal à $ez$.
 ][
     $z$ est constant. On multiplie les déplacements élémentaires suivant $er$ et $etheta$ : $dd(cal(S)) = r dd(r) dd(theta)$.
 ]
 
-#question[
+#question(réponse: [$cal(S) = pi R^2$])[
     Grâce à un calcul d'intégrale, retrouver la surface d'un disque de rayon $R$.
 ][
     $
@@ -38,7 +38,7 @@ On rappelle les déplacements élémentaires dans chacun des trois systèmes de 
     $
 ]
 
-#question[
+#question(réponse: [$cal(V) = 4/3 pi R^3$])[
     Grâce à un calcul d'intégrale, retrouver le volume d'une boule de rayon $R$.
 ][
     En coordonnées sphériques, le volume élémentaire est le produit des trois déplacements élémentaires :

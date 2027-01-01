@@ -71,14 +71,14 @@
     circuit-eau,
 )
 
-#question[
+#question(réponse: [$U_1 = U_2 = #qty(U, "m/s", chiffres: 2)$])[
     Le débit volumique voulu est de #quan[0.25 L/s]. Calculer les vitesses $U_1$ et $U_2$.
 ][
     Le diamètre est le même dans tout le circuit, donc les vitesses sont égales :
     $ U_1 = U_2 = D_v/S = (4 D_v)/(pi D^2) = #qty(U, "m/s", chiffres: 2) $
 ]
 
-#question[
+#question(réponse: [$P_i = #quan[3.0 bar]$])[
     Quelle pression $P_i$ faut-il imposer en amont du circuit d'eau, sachant que $P_0 = #quan[1.0 bar]$ ?
 ][
     On applique la relation de Bernoulli généralisée, multipliée par $mu$, entre le bas du tuyau vertical et un point en aval du robinet. Il n'y a pas de pompe ($w_u = 0$) et la vitesse $U$ est la même aux deux points :

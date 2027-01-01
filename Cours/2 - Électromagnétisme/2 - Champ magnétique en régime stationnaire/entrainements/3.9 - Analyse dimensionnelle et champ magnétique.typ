@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓓ])[
     Sachant que la force magnétique s'exprime comme $va(F) = q va(v) and va(B)$, avec $va(v)$ une vitesse, $q$ une charge électrique et $va(B)$ un champ magnétique, déterminer laquelle des expressions ci-dessous est homogène à la norme $B$ d'un champ magnétique si $m$ est une masse et $R$ un rayon.
     #choix[$(q v)/(m R)$][$(m R)/(q v)$][$(q R)/(m v)$][$(m v)/(q R)$]
 ][

@@ -72,16 +72,16 @@ Pour les calculs numériques, on prendra : $1/root(3, pi) approx #num("0.7")$ et
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[quel doit être le rayon de l'igloo cylindrique ?][
+    question(réponse: [$R_"cyl" approx #quan[0.7 m]$])[quel doit être le rayon de l'igloo cylindrique ?][
         $V = pi R_"cyl"^2 times R_"cyl" = pi R_"cyl"^3$, donc $R_"cyl" = root(3, V/pi) approx #quan[0.7 m]$.
     ],
-    question[quel doit être le rayon de l'igloo hémisphérique ?][
+    question(réponse: [$R_"sph" approx #quan[0.8 m]$])[quel doit être le rayon de l'igloo hémisphérique ?][
         $V = 2/3 pi R_"sph"^3$, donc $R_"sph" = root(3, (3 V)/(2 pi)) approx #quan[0.8 m]$.
     ],
 )
 
 #let I(a, b, α) = $integral_#num(a)^#num(b) dd(r)/(#α lambda r^2)$
-#question[
+#question(réponse: [Cubique : ⓒ ; cylindrique : ⓐ ; hémisphérique : ⓑ])[
     On souhaite déterminer la résistance thermique de chaque igloo. Associer à chaque igloo l'expression de sa résistance thermique.
     #choix(I("0.7", "0.8", $3 pi$), I("0.8", "0.9", $2 pi$), I("1", "1.1", $5$))
 ][
@@ -101,7 +101,7 @@ Pour les calculs numériques, on prendra : $1/root(3, pi) approx #num("0.7")$ et
 #let dixième(x) = num(calc.round(x, digits: 1), digits: 1)
 #let G-sph = G(2 * calc.pi, 0.8)
 // Cahier : 1/10,4 et 1/8,9 K/W, avec π ≈ 3,1.
-#question[
+#question(réponse: [L'igloo hémisphérique])[
     Après avoir calculé chacune des intégrales précédentes, quel igloo présente une résistance thermique approximative de $1/#num("8.9") thin #unit("K/W")$ ?
 ][
     Toutes les résistances thermiques sont de la forme
@@ -109,7 +109,7 @@ Pour les calculs numériques, on prendra : $1/root(3, pi) approx #num("0.7")$ et
     On trouve $1/#dixième(G(5, 1)) thin #unit("K/W")$ pour le cube, $1/#dixième(G(3 * calc.pi, 0.7)) thin #unit("K/W")$ pour le cylindre et $1/#dixième(G-sph) thin #unit("K/W")$ pour l'hémisphère. C'est l'igloo hémisphérique, le mieux isolé des trois.
 ]
 
-#question[
+#question(réponse: [#quan[11 °C]])[
     L'alpiniste dégage une puissance thermique de $phi = #quan[100 W]$. En déduire la différence de température entre l'intérieur de l'igloo hémisphérique et l'extérieur en régime stationnaire.
 ][
     $Delta T = R_"th" phi = #qty(calc.round(1 / G-sph, digits: 2), "K/W") times #quan[100 W] = #qty(calc.round(100 / G-sph), "K")$, soit un écart de #quan[11 °C].

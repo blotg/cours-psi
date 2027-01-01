@@ -15,7 +15,7 @@ Pour chacun des signaux $T$-périodiques suivants, tracer le chronogramme puis e
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[
+    question(réponse: [$mean(u(t)) = alpha E_1 + (1 - alpha) E_2$])[
         $display(u(t) = cases(E_1 & "si" 0 <= t < alpha T, E_2 & "si" alpha T <= t < T))$
     ][
         #chronogramme(
@@ -24,7 +24,7 @@ Pour chacun des signaux $T$-périodiques suivants, tracer le chronogramme puis e
         )
         $ mean(u(t)) = (E_1 alpha T + E_2 (T - alpha T))/T = alpha E_1 + (1 - alpha) E_2 $
     ],
-    question[
+    question(réponse: [$mean(i(t)) = I/2$])[
         $display(i(t) = cases(t/(alpha T) I & "si" 0 <= t < alpha T, (t - T)/(alpha T - T) I & "si" alpha T <= t < T))$
     ][
         #chronogramme(

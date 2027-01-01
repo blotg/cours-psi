@@ -35,11 +35,11 @@
     [
         La courbe intensité-potentiel du couple #cpl("Fe^2+", "Fe") est donnée ci-contre. La partie anodique de la courbe $i(E)$ est la portion de courbe pour laquelle l'intensité du courant arrivant au niveau de l'électrode de travail est positive. Dans ces conditions, l'électrode de travail se comporte en anode.
 
-        #question[Quelle réaction se produit sur l'électrode de travail lorsque le courant est positif ?][
+        #question(réponse: [#ce("Fe -> Fe^2+ + 2 e^-")])[Quelle réaction se produit sur l'électrode de travail lorsque le courant est positif ?][
             Une anode est le siège d'une oxydation : #ce("Fe -> Fe^2+ + 2 e^-").
         ]
 
-        #question[
+        #question(réponse: [ⓐ])[
             En #rond(1), nous devons placer une flèche indiquant le sens de la réaction se produisant. Laquelle choisir ?
             #choix[$-->$][$<--$]
         ][
@@ -51,11 +51,11 @@
 
 La partie cathodique de la courbe $i(E)$ est la portion de courbe pour laquelle l'intensité du courant arrivant au niveau de l'électrode de travail est négative. Dans ces conditions, l'électrode de travail se comporte en cathode.
 
-#question[Quelle réaction se produit sur l'électrode de travail lorsque le courant est négatif ?][
+#question(réponse: [#ce("Fe^2+ + 2 e^- -> Fe")])[Quelle réaction se produit sur l'électrode de travail lorsque le courant est négatif ?][
     Une cathode est le siège d'une réduction : #ce("Fe^2+ + 2 e^- -> Fe").
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     En #rond(2), nous devons placer une flèche indiquant le sens de la réaction se produisant. Laquelle choisir ?
     #choix[$-->$][$<--$]
 ][

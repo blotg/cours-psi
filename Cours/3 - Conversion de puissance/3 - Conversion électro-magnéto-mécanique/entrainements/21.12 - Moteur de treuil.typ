@@ -43,33 +43,33 @@
     schéma,
 )
 
-#question[
+#question(réponse: [$Omega = 1/Phi_0 (U - r i - L dv(i, t))$])[
     Grâce à une loi des mailles, exprimer $Omega$ en fonction de $U$, $r$, $L$, $i$ et $Phi_0$.
 ][
     La loi des mailles s'écrit $U = r i + L dv(i, t) + E_"cem"$ avec $E_"cem" = Phi_0 Omega$. On isole $Omega$ :
     $ Omega = 1/Phi_0 (U - r i - L dv(i, t)) $
 ]
 
-#question[
+#question(réponse: [$Omega = U/Phi_0 - r Gamma/Phi_0^2 - L/Phi_0^2 dv(Gamma, t)$])[
     Exprimer $Omega$ en fonction de $U$, $r$, $L$, $Gamma$ et $Phi_0$.
 ][
     On a $Gamma = Phi_0 i$, donc $i = Gamma/Phi_0$, d'où
     $ Omega = U/Phi_0 - r Gamma/Phi_0^2 - L/Phi_0^2 dv(Gamma, t) $
 ]
 
-#question[
+#question(réponse: [$v = rho Omega$])[
     Relier la vitesse $v$ à $Omega$.
 ][
     La corde ne glisse pas sur la poulie, donc $v = rho Omega$.
 ]
 
-#question[
+#question(réponse: [$F = Gamma/rho$])[
     Relier la force $F$ exercée par la poulie sur la masse au couple $Gamma$ exercé par le moteur.
 ][
     Le bras de levier de la force est $rho$ et le moment d'inertie de la poulie est négligé, donc $F = Gamma/rho$.
 ]
 
-#question[
+#question(réponse: [$v = (rho U)/Phi_0 - (r rho^2)/Phi_0^2 F - (L rho^2)/Phi_0^2 dv(F, t)$])[
     // Cahier : ρ manque dans la liste.
     Exprimer $v$ en fonction de $U$, $r$, $L$, $F$, $rho$ et $Phi_0$.
 ][
@@ -79,13 +79,13 @@
     $ v = (rho U)/Phi_0 - (r rho^2)/Phi_0^2 F - (L rho^2)/Phi_0^2 dv(F, t) $
 ]
 
-#question[
+#question(réponse: [$F = m dv(v, t) + m g$])[
     En appliquant le théorème de la résultante cinétique à la masse, exprimer $F$ en fonction de $v$, $m$ et l'accélération gravitationnelle $g$.
 ][
     En projection sur $ez$, $m dv(v, t) = F - m g$, d'où $F = m dv(v, t) + m g$.
 ]
 
-#question[
+#question(réponse: [$(m L rho^2)/Phi_0^2 dv(v, t, 2) + (m r rho^2)/Phi_0^2 dv(v, t) + v = (rho U)/Phi_0 - (m r rho^2 g)/Phi_0^2$])[
     En déduire l'équation différentielle vérifiée par $v$ en fonction de $r$, $L$, $rho$, $Phi_0$, $U$, $m$ et $g$. _On ne cherchera pas à la résoudre._
 ][
     On remplace $F$ dans l'équation de la question e) :

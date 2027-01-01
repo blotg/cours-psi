@@ -179,33 +179,33 @@ Indiquer pour quel(s) circuit(s) les relations ci-dessous sont vraies.
     ..questions
 ))
 #ligne(
-    question[$integral.cont_Gamma va(H) dot va(dd(ell)) = N_1 i_1 + N_2 i_2$][
+    question(réponse: [(2) et (3)])[$integral.cont_Gamma va(H) dot va(dd(ell)) = N_1 i_1 + N_2 i_2$][
         (2) et (3). D'après la règle de la main droite, les deux courants y créent une excitation dans le sens de $Gamma$. Dans le circuit (1), $i_1$ crée une excitation dans l'autre sens.
     ],
-    question[$integral.cont_Gamma va(H) dot va(dd(ell)) = N_1 i_1 - N_2 i_2$][
+    question(réponse: [Aucun])[$integral.cont_Gamma va(H) dot va(dd(ell)) = N_1 i_1 - N_2 i_2$][
         Aucun. Pour le circuit (1), on a $integral.cont_Gamma va(H) dot va(dd(ell)) = -N_1 i_1 + N_2 i_2$.
     ],
-    question[$Phi_1 = N_1 S/2 B_1$][
+    question(réponse: [(2)])[$Phi_1 = N_1 S/2 B_1$][
         // Cahier : « Seul le circuit (2) obéit à cette relation car le flux magnétique
         // dans le primaire a deux composantes ».
         (2). La section du primaire y est $S\/2$. Dans le circuit (1) aussi, mais $Phi_1 = -N_1 B_1 S\/2$ car $i_1$ oriente les spires dans le sens opposé à $Gamma$. Dans le circuit (3), $Phi_1 = N_1 S B_1$.
     ],
-    question[$Phi_2 = N_2 S B_2$][
+    question(réponse: [(1), (2) et (3)])[$Phi_2 = N_2 S B_2$][
         (1), (2) et (3). Tous les secondaires ont $N_2$ spires de section $S$, que $i_2$ oriente dans le sens de $Gamma$.
     ],
 )
 #ligne(
-    question[$B_1 S/2 = B_2 S$][
+    question(réponse: [(1)])[$B_1 S/2 = B_2 S$][
         (1). Toutes les lignes de champ du primaire passent au secondaire, et seulement elles : le flux est le même dans les sections $S\/2$ et $S$.
     ],
-    question[$B_1 S = B_2 S$][
+    question(réponse: [(2) et (3)])[$B_1 S = B_2 S$][
         // Cahier : « On a donc B₂ S/2 = B₁ S/2 », sans le bilan de flux.
         (2) et (3). Dans le circuit (2), le noyau central reçoit le flux des deux primaires : $B_2 S = 2 times B_1 S\/2$. Dans le circuit (3), les deux bobines sont sur le même noyau.
     ],
-    question[$display(u_2/u_1 = (2 N_2)/N_1)$][
+    question(réponse: [(2)])[$display(u_2/u_1 = (2 N_2)/N_1)$][
         (2). En convention récepteur, $u_1 = dv(Phi_1, t)$ et $u_2 = dv(Phi_2, t)$, avec $Phi_1 = N_1 B_1 S\/2$, $Phi_2 = N_2 B_2 S$ et $B_1 = B_2$.
     ],
-    question[$display(u_2/u_1 = N_2/N_1)$][
+    question(réponse: [(3)])[$display(u_2/u_1 = N_2/N_1)$][
         // Cahier : pour le circuit (1), « e₁ = -dΦ₁/dt = -N₁ dB₁S/dt » : il y manque le
         // facteur 1/2 et le signe de Φ₁.
         (3), car $Phi_1 = N_1 S B_1$ et $Phi_2 = N_2 S B_1$. Pour le circuit (1), $Phi_1 = -N_1 B_1 S\/2$ et $Phi_2 = N_2 B_1 S\/2$, donc $u_2\/u_1 = -N_2\/N_1$.

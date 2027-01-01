@@ -10,7 +10,7 @@
 Le gradient est un opérateur vectoriel qui s'applique à des fonctions scalaires. Pour un système de coordonnées cartésiennes $(x, y, z)$ décrivant l'espace, la définition du gradient d'une fonction $f(x, y, z)$ est :
 $ grad (f) = va(nabla)(f) = vec(gap: #0.5em, pdv(f, x), pdv(f, y), pdv(f, z)) = pdv(f, x) ex + pdv(f, y) ey + pdv(f, z) ez $
 
-#question[
+#question(réponse: [ⓓ])[
     On considère la fonction $V(x, y, z) = x y z$. Quelle est la bonne expression du gradient de $V$ ?
     #set math.vec(gap: 0.3em)
     #set par(leading: 0.2em)

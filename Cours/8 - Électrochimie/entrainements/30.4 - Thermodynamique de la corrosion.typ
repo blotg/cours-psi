@@ -45,7 +45,7 @@
     [
         On représente ci-contre le diagramme potentiel-pH de corrosion de l'aluminium, en traits pleins, auquel est superposé celui de l'eau, en traits pointillés. _Certaines questions peuvent admettre plusieurs réponses._
 
-        #question[
+        #question(réponse: [ⓑ])[
             L'aluminium est-il stable dans l'eau du point de vue thermodynamique ?
             #choix(colonnes: 2)[Oui, toujours][Non, jamais][Cela dépend de la teneur en dioxygène.][Cela dépend du pH.]
         ][
@@ -55,21 +55,21 @@
     diagramme,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     On dit qu'un métal se passive lorsque son oxydation forme un solide à sa surface. L'aluminium peut-il se passiver dans l'eau ?
     #choix[Oui, sous forme de #ce("Al^3+")][Oui, sous forme de #ce("Al2O3")][Oui, sous forme de #ce("AlO2^-")][Non]
 ][
     Réponse ⓑ. Seul l'oxyde solide #ce("Al2O3") peut protéger le métal. Les ions passent en solution : ils ne restent pas accrochés à la surface.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     On laisse une plaque d'aluminium dans une solution maintenue à $"pH" = 3$. Si l'on attend suffisamment longtemps, que va-t-il se passer ?
     #choix(colonnes: 1)[La plaque va rester stable sans modification.][L'épaisseur de la plaque va diminuer, mais elle ne disparaitra jamais complètement.][La plaque va totalement se dissoudre.][Un dépôt solide va se former à la surface de la plaque.]
 ][
     Réponse ⓒ. À ce pH, l'espèce stable est l'ion #ce("Al^3+") : l'aluminium passe en solution et la plaque se dissout progressivement.
 ]
 
-#question[
+#question(réponse: [ⓑ et ⓓ])[
     Même question, avec les mêmes propositions, pour l'eau du robinet. On rappelle que l'eau du robinet vérifie $"pH" approx #num("7.5")$ et contient du dioxygène dissous.
 ][
     Réponses ⓑ et ⓓ. À ce pH, l'espèce stable est le solide #ce("Al2O3"), qui reste accroché à la surface et protège la plaque : c'est la passivation. Une partie de l'aluminium est néanmoins consommée pour former l'oxyde.

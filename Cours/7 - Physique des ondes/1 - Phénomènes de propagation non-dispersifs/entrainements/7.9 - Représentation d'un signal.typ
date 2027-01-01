@@ -42,13 +42,13 @@
         - signal n° 3 : $E(x_0, t) = #num("0.5") cos(2 pi t/T_3 + pi/2)$ avec $T_3 = #quan[2.5 s]$.
         On donne ci-contre leurs représentations graphiques (à $x_0$ fixé, en fonction du temps).
 
-        #question[À quel signal la courbe en trait plein est-elle associée ?][
+        #question(réponse: [Signal n° 1])[À quel signal la courbe en trait plein est-elle associée ?][
             Au signal n° 1 : c'est le seul dont la valeur moyenne n'est pas nulle.
         ]
-        #question[À quel signal la courbe en tirets est-elle associée ?][
+        #question(réponse: [Signal n° 2])[À quel signal la courbe en tirets est-elle associée ?][
             Au signal n° 2 : sa période est de #quan[4 s].
         ]
-        #question[À quel signal la courbe en pointillés est-elle associée ?][
+        #question(réponse: [Signal n° 3])[À quel signal la courbe en pointillés est-elle associée ?][
             Au signal n° 3 : sa période est de #quan[2.5 s].
         ]
     ],

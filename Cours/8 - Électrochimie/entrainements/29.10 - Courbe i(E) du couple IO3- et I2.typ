@@ -40,34 +40,34 @@
 La courbe $i$–$E$ du couple #cpl("IO3^-", "I2") en milieu aqueux, obtenue avec des électrodes de platine #ce("Pt"), est donnée ci-dessous. Dans les conditions expérimentales du tracé, on a $E(cpl("IO3^-", "I2")) = E^circ (cpl("IO3^-", "I2")) = #quan[1.19 V]$.
 #align(center, courbe)
 
-#question[Écrire la demi-équation rédox associée au couple #cpl("IO3^-", "I2").][
+#question(réponse: auto)[Écrire la demi-équation rédox associée au couple #cpl("IO3^-", "I2").][
     #ce("2 IO3^- + 12 H+ + 10 e^- = I2 + 6 H2O")
 ]
 
-#question[Sur quelle partie de la courbe doit-on écrire $ce("IO3^-") --> ce("I2")$ ?][
+#question(réponse: [La partie #rond(3)])[Sur quelle partie de la courbe doit-on écrire $ce("IO3^-") --> ce("I2")$ ?][
     La réduction de #ce("IO3^-") en #ce("I2") a lieu dans la partie cathodique ($i < 0$). En partant du potentiel d'équilibre #quan[1.19 V] et en diminuant $E$, le courant devient non nul pour $E < #quan[0.93 V]$ : c'est la partie #rond(3).
 ]
 
-#question[Sur quelle partie de la courbe doit-on écrire $ce("I2") --> ce("IO3^-")$ ?][
+#question(réponse: [La partie #rond(6)])[Sur quelle partie de la courbe doit-on écrire $ce("I2") --> ce("IO3^-")$ ?][
     L'oxydation de #ce("I2") en #ce("IO3^-") a lieu dans la partie anodique ($i > 0$). En partant de #quan[1.19 V] et en augmentant $E$, le courant devient non nul pour $E > #quan[1.34 V]$ : c'est la partie #rond(6).
 ]
 
-#question[Sur quelle(s) partie(s) de la courbe se manifeste le phénomène de diffusion ?][
+#question(réponse: [Les parties #rond(2) et #rond(7)])[Sur quelle(s) partie(s) de la courbe se manifeste le phénomène de diffusion ?][
     Le courant est constant et non nul sur les parties #rond(2) et #rond(7) : ce sont les paliers de diffusion.
 ]
 
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Estimer le surpotentiel à $i = 0$ anodique.][
+    question(réponse: [$eta_a = #quan[0.15 V]$])[Estimer le surpotentiel à $i = 0$ anodique.][
         $eta_a = #num("1.34") - #num("1.19") = #quan[0.15 V]$
     ],
-    question[Estimer le surpotentiel à $i = 0$ cathodique.][
+    question(réponse: [$eta_c = #quan[-0.26 V]$])[Estimer le surpotentiel à $i = 0$ cathodique.][
         $eta_c = #num("0.93") - #num("1.19") = #quan[-0.26 V]$
     ],
 )
 
-#question[
+#question(réponse: [ⓐ et ⓒ])[
     Comment appelle-t-on les parties #rond(1) et #rond(8) ?
     #choix[mur de l'eau][palier de diffusion][front du solvant][surpotentiel à $i != 0$]
 ][

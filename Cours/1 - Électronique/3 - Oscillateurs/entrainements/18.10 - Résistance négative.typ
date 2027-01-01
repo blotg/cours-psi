@@ -59,25 +59,25 @@
     [
         On utilise le dipôle ci-contre dans lequel l'amplificateur linéaire intégré est idéal.
 
-        #question[
+        #question(réponse: [$u_"e"/u_"s" = R_0/(R_0 + R_2)$])[
             En supposant le régime linéaire, déterminer le rapport $u_"e"/u_"s"$ en fonction des résistances $R_0$ et $R_2$.
         ][
             En régime linéaire, $V_+ = V_- = u_"e"$. L'intensité est nulle à l'entrée non-inverseuse, donc le pont diviseur de tension du bas donne $V_+ = R_0/(R_0 + R_2) u_"s"$. Ainsi, $u_"e"/u_"s" = R_0/(R_0 + R_2)$.
         ]
 
-        #question[
+        #question(réponse: [$u_"e" - u_"s" = R_1 i_"e"$])[
             Donner la relation entre $u_"e"$, $u_"s"$ et $i_"e"$.
         ][
             L'intensité est nulle à l'entrée inverseuse, donc $R_1$ est parcourue par $i_"e"$. La loi d'Ohm donne $u_"e" - u_"s" = R_1 i_"e"$.
         ]
 
-        #question[
+        #question(réponse: [$u_"e" = -R_0 R_1/R_2 i_"e"$])[
             En supposant le régime linéaire, en déduire l'expression de $u_"e"$ en fonction de $i_"e"$, ainsi que des résistances $R_0$, $R_1$ et $R_2$.
         ][
             On remplace $u_"s"$ par $(R_0 + R_2)/R_0 u_"e"$ : $R_1 i_"e" = (1 - (R_0 + R_2)/R_0) u_"e" = -R_2/R_0 u_"e"$, donc $u_"e" = -R_0 R_1/R_2 i_"e"$.
         ]
 
-        #question[
+        #question(réponse: [ⓐ])[
             À quelle condition le régime reste-t-il linéaire ?
             #choix[$abs(u_"s") < V_"sat"$][$abs(u_"s") > V_"sat"$][$abs(u_"e") < V_"sat"$][$abs(u_"e") > V_"sat"$]
         ][
@@ -85,7 +85,7 @@
         ]
 
         // Cahier : « |u_e| = u_s R0/(R0+R2) », sans la valeur absolue de u_s.
-        #question[
+        #question(réponse: [ⓑ])[
             Supposons que le régime est linéaire tant que $abs(u_"s") < V_"sat"$. Que peut-on en déduire ?
             #choix[$abs(u_"e") > R_0/(R_0 + R_2) V_"sat"$][$abs(u_"e") < R_0/(R_0 + R_2) V_"sat"$]
         ][
@@ -95,7 +95,7 @@
     dipôle,
 )
 
-#question[
+#question(réponse: [$u_"e" = R_1 i_"e" + V_"sat"$])[
     En supposant le régime en saturation haute, déterminer $u_"e"$ en fonction de $i_"e"$, $R_1$ et $V_"sat"$.
 ][
     La relation $u_"e" - u_"s" = R_1 i_"e"$ reste vraie. Avec $u_"s" = +V_"sat"$, on obtient $u_"e" = R_1 i_"e" + V_"sat"$.
@@ -110,7 +110,7 @@
         // Cahier : « Sachant que, même en régime de saturation, |u_e| < R0/(R0+R2) V_sat »,
         // ce qui est faux : chaque saturation ne borne u_e que d'un côté. Et, dans le
         // corrigé, pente « −R0 R1/(d R2) », avec un d de trop.
-        #question[
+        #question(réponse: [ⓐ])[
             Sachant que $u_"e" < R_0/(R_0 + R_2) V_"sat"$ en saturation haute et que $u_"e" > -R_0/(R_0 + R_2) V_"sat"$ en saturation basse, indiquer celle qui correspond au dipôle précédent.
         ][
             Réponse ⓐ.
@@ -128,7 +128,7 @@
     [
         On donne les caractéristiques $i_"e" = g(u_"e")$ ci-contre.
 
-        #question[
+        #question(réponse: [ⓒ])[
             Indiquer celle qui correspond au dipôle précédent.
         ][
             Réponse ⓒ. On échange les deux axes de la caractéristique ⓐ de la question précédente, par une symétrie par rapport à la première bissectrice.
@@ -139,7 +139,7 @@
     trio($u_"e"$, $i_"e"$, (-0.55, 0.69), (-0.9, 0.52), (-0.9, 0.69), (-0.21, 0.87)),
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Dans quel intervalle de tension ce dipôle se comporte-t-il comme une résistance négative ?
     #choix[$u_"e" < -R_0/(R_0 + R_2) V_"sat"$][$u_"e" > R_0/(R_0 + R_2) V_"sat"$][$abs(u_"e") < R_0/(R_0 + R_2) V_"sat"$][$abs(u_"e") > R_0/(R_0 + R_2) V_"sat"$]
 ][

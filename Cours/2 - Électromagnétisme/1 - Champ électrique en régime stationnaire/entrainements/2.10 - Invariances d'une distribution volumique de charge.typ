@@ -45,7 +45,7 @@ La grille infinie représentée ci-dessous est constituée de tiges infinies sel
 
 Soit M un point de l'espace repéré par $(x, y, z)$.
 
-#question[
+#question(réponse: [ⓑ et ⓓ])[
     Sachant que les composantes du champ électrique $va(E)$ possèdent les mêmes invariances que celles de la distribution de charge, lesquelles de ces expressions sont valides si l'étude des symétries a déjà été menée ?
     #choix(
         colonnes: 2,

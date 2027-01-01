@@ -20,12 +20,17 @@
     --fond-bandeau: #e5e5e5;
     /* black.lighten(90%) : corps des points clés. */
     --fond-encadré: #e6e6e6;
+    /* Le fond sur lequel on se trouve, pour les caches de défilement. */
+    --fond-ici: var(--fond);
     --largeur: 44rem;
 
     /* Combien de temps attendre pour lire : après l'appui sur le bouton, ou
        en tenant le survol quand JavaScript manque (cf. gabarits/volets.js). */
     --délai-pouce: 5s;
     --délai-corrigé: 15s;
+    /* Les entrainements : la réponse seule, puis le corrigé. */
+    --délai-réponse: 5s;
+    --délai-corrigé-entrainement: 30s;
     /* Après une révélation, combien de temps avant d'en lancer une autre
        (avec JavaScript seulement : sans lui, le survol ne se compte pas). */
     --attente-entre-volets: 60s;
@@ -109,15 +114,54 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
 /* `grid` et `stack` disparaissent à l'export HTML : gabarits/site.typ les
    rejoue en balises, la mise en colonnes se fait ici. */
 
-.grille { display: grid; gap: 0.4rem 1.2rem; align-items: start; }
+.grille { --piste-min: 0px; display: grid; gap: 0.4rem 1.2rem; align-items: start; }
+/* Une question, une formule ou un tableau dans une colonne : celle du texte ne
+   descend ni sous 18rem ni sous sa formule la plus longue, et c'est la figure
+   ou le tableau d'à côté qui cède. Les volets ne comptent pas dans ce calcul :
+   les ouvrir ne doit pas écraser la figure. */
+.grille:has(> div > :is(.volets, .équation, .tableau)) { --piste-min: min-content; }
+.grille:has(> div > :is(.volets, .équation, .tableau)) > div { min-width: 0; }
+.grille > div:has(> :is(.volets, .équation, p)):has(~ div, .volets) { min-width: 18rem; }
+.grille .volet-texte { contain: inline-size; }
+/* Des questions côte à côte : autant par ligne qu'il en tient à cette largeur,
+   et non autant que sur le papier, où il n'y a pas de volets à loger. Là, le
+   volet compte : une réponse trop longue pour sa colonne prend toute la ligne,
+   plutôt que de se montrer amputée de son dernier terme. */
+.grille:has(> div:nth-child(1) > .volets):has(> div:nth-child(2) > .volets) { display: flex; flex-wrap: wrap; }
+.grille:has(> div:nth-child(1) > .volets):has(> div:nth-child(2) > .volets) > div {
+    flex: 1 1 18rem;
+    min-width: min-content;
+}
+.grille:has(> div:nth-child(1) > .volets):has(> div:nth-child(2) > .volets) > div > .volets .volet-texte {
+    contain: none;
+    /* `min-width` l'emporte sur `max-width` : c'est le volet qu'on borne, à la
+       largeur de la page moins ses marges. Au-delà, il défile. */
+    max-width: calc(min(100vw, var(--largeur)) - 5.5rem);
+}
 /* Le trait d'un grid.hline : il court sur toutes les colonnes (le total d'un
    barème s'en détache). */
 .filet-grille { grid-column: 1 / -1; border-top: 1px solid var(--filet); margin: 0.15rem 0; }
 .pile { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: baseline; }
+/* Le contenu d'un `align` : toujours centré, c'est le seul usage du cours. */
+.aligné { text-align: center; margin: 1rem 0; }
+.aligné > .grille { text-align: left; }
+.aligné > .tableau > table { margin-left: auto; margin-right: auto; }
+/* Les propositions d'une question à choix : autant de colonnes que sur le
+   papier, mais aucune plus étroite que son contenu — ce qui ne tient plus sur
+   la ligne passe à la suivante, au lieu de se couper ou de déborder. */
+.choix { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1.5rem; margin: 0.7rem 0; }
+.choix > div { flex: 0 1 calc(100% / var(--colonnes) - 1.5rem); min-width: fit-content; }
 /* Sur un écran étroit, deux colonnes de texte ne tiennent pas. Le
    grid-template-columns venant d'un attribut style, il faut ce !important. */
 @media (max-width: 34rem) {
-    .grille { grid-template-columns: 1fr !important; }
+    .grille { grid-template-columns: minmax(0, 1fr) !important; }
+    .grille > div { min-width: 0 !important; }
+    .choix > div { flex-basis: auto; min-width: 0; max-width: 100%; }
+}
+/* Dès que la page est plus étroite que la largeur de lecture, une formule
+   d'énoncé qui n'y tient plus défile avec son paragraphe. */
+@media (max-width: 44rem) {
+    p, div:has(+ .volets), .choix > div, .grille > div:has(> math) { overflow-x: auto; overflow-y: hidden; }
 }
 /* En dessous, une ligne justifiée ne tient plus assez de mots : les blancs
    s'ouvrent. Le poly, lui, garde ses 19 cm de justification. */
@@ -144,11 +188,11 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
 .bloc-bandeau.noir { background: var(--texte); color: var(--fond); }
 .bloc-bandeau.noir a { color: var(--fond); }
 .bloc-corps { padding: 0.6rem 0.85em; }
-.bloc[data-genre="encadré"] .bloc-corps { background: var(--fond-encadré); }
+.bloc[data-genre="encadré"] .bloc-corps { --fond-ici: var(--fond-encadré); background: var(--fond-encadré); }
 .bloc > .bloc-corps > :first-child { margin-top: 0; }
 .bloc > .bloc-corps > :last-child { margin-bottom: 0; }
 
-/* -- Volets à découvrir (coups de pouce, corrigés) ------------------------ */
+/* -- Volets à découvrir (coups de pouce, réponses, corrigés) -------------- */
 /* Deux régimes. Avec JavaScript (gabarits/volets.js), le texte n'est pas dans
    la page : un bouton l'y remet au bout du délai, et il y reste. Le volet
    porte alors la classe `dynamique`.
@@ -157,8 +201,8 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
    ne garde pas un texte lisible après avoir quitté. */
 
 .volets { margin: 0.7rem 0 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
-/* Coups de pouce et corrigé sont deux .volets qui se suivent : ils forment un
-   seul groupe sous la question, pas deux. */
+/* Coups de pouce (ou réponse) et corrigé sont deux .volets qui se suivent : ils
+   forment un seul groupe sous la question, pas deux. */
 .volets + .volets { margin-top: -0.8rem; }
 
 .volet {
@@ -170,6 +214,8 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
 }
 .volet.pouce { --délai: var(--délai-pouce); }
 .volet.corrige { --délai: var(--délai-corrigé); }
+.volet.reponse { --délai: var(--délai-réponse); }
+.volet.corrige.entrainement { --délai: var(--délai-corrigé-entrainement); }
 
 .volet-titre {
     font-size: 0.78rem;
@@ -224,6 +270,22 @@ h1 + p.présentation { margin: -1rem 0 2rem; }
 .volet.dynamique.en-cours::after { animation: jauge-volet var(--délai) linear forwards; }
 
 .volet.dynamique .volet-texte:focus { outline: none; }
+
+/* Une formule plus large que le volet défile au lieu d'être coupée. */
+.volet-texte { overflow-x: auto; overflow-y: hidden; padding-bottom: 0.15rem; }
+
+/* Ce qui défile le montre : une ombre au bord où il reste à lire, faute de
+   quoi une formule arrêtée juste avant un « + » passe pour complète (les
+   barres de défilement ne se voient ni sur un téléphone ni sur un Mac). Deux
+   caches de la couleur du fond suivent le contenu et recouvrent l'ombre quand
+   on est au bout. */
+.équation, .tableau, .volet-texte {
+    background:
+        linear-gradient(to right, var(--fond-ici) 40%, transparent) left / 2.5rem calc(100% + 2px) no-repeat local,
+        linear-gradient(to left, var(--fond-ici) 40%, transparent) right / 2.5rem calc(100% + 2px) no-repeat local,
+        linear-gradient(to right, rgb(0 0 0 / 0.28), transparent) left / 0.8rem 100% no-repeat scroll,
+        linear-gradient(to left, rgb(0 0 0 / 0.28), transparent) right / 0.8rem 100% no-repeat scroll;
+}
 
 /* - Sans JavaScript - */
 
@@ -288,7 +350,8 @@ math {
 /* Surtout pas de `display: block` ici : un élément <math> a le mode de rendu
    `block math`, et le remplacer par `block` fait retomber ses enfants en
    boîtes ordinaires — l'équation part en morceaux. */
-math[display="block"] { margin: 1rem 0; }
+math[display="block"] { margin: 0; }
+.équation { margin: 1rem 0; padding: 0.15rem 0; overflow-x: auto; overflow-y: hidden; }
 
 /* Le trait des grandeurs complexes ($underline(Z)$) et celui des longueurs
    algébriques ($overline(A B)$). typst les efface à l'export MathML : c'est
@@ -335,7 +398,8 @@ pre {
     overflow-x: auto;
 }
 
-table { border-collapse: collapse; margin: 1.25rem 0; }
+table { border-collapse: collapse; }
+.tableau { margin: 1.25rem 0; overflow-x: auto; }
 table td, table th { border: 1px solid var(--filet); padding: 0.3rem 0.6rem; text-align: left; }
 
 ul, ol { padding-left: 1.4em; }
@@ -392,4 +456,5 @@ footer {
     .volet-texte { filter: none; opacity: 1; }
     .volet::after { display: none; }
     .bloc, .volet, figure, pre { break-inside: avoid; }
+    .équation, .tableau, .volet-texte { overflow: visible; background: none; }
 }

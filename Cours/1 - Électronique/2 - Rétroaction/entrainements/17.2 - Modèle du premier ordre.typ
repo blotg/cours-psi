@@ -27,7 +27,7 @@
         Pour étudier la stabilité d'un montage à ALI, il faut passer par son modèle du premier ordre. On donne l'équation différentielle reliant le potentiel de sortie $s$ à ceux des deux entrées $v_+$ et $v_-$ :
         $ tau dv(s, t) + s = mu_0 (v_+ - v_-) $
 
-        #question[
+        #question(réponse: [$display(underline(mu) = mu_0/(1 + j omega tau))$])[
             Écrire la fonction de transfert définie en régime harmonique par $underline(mu) = underline(s)/(underline(v_+) - underline(v_-))$.
         ][
             En régime harmonique, l'équation devient $(1 + j omega tau) underline(s) = mu_0 (underline(v_+) - underline(v_-))$, donc $display(underline(mu) = mu_0/(1 + j omega tau))$.
@@ -36,7 +36,7 @@
     ALI,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Identifier le type de filtre associé ; c'est un filtre…
     #choix[passe-bas][passe-haut][passe-bande][coupe-bande]
 ][
@@ -49,16 +49,16 @@
         columns: (1fr, 1fr),
         column-gutter: 1em,
         row-gutter: 0.75em,
-        question[Quelle est l'expression de la pulsation de coupure de ce filtre $omega_c$ ?][
+        question(réponse: [$omega_c = 1/tau$])[Quelle est l'expression de la pulsation de coupure de ce filtre $omega_c$ ?][
             Par identification, $omega_c = 1/tau$.
         ],
-        question[Quelle est l'expression du gain statique de ce filtre $H_0$ ?][
+        question(réponse: [$H_0 = mu_0$])[Quelle est l'expression du gain statique de ce filtre $H_0$ ?][
             Par identification, $H_0 = mu_0$.
         ],
-        question[Quelle est la fonction de transfert équivalente du filtre à basse fréquence ?][
+        question(réponse: [$underline(mu)_"BF" = mu_0$])[Quelle est la fonction de transfert équivalente du filtre à basse fréquence ?][
             $omega << omega_c$, donc $underline(mu)_"BF" = mu_0$.
         ],
-        question[Quelle est la fonction de transfert équivalente du filtre à haute fréquence ?][
+        question(réponse: [$display(underline(mu)_"HF" = -j mu_0 omega_c/omega)$])[Quelle est la fonction de transfert équivalente du filtre à haute fréquence ?][
             $omega >> omega_c$, donc $display(underline(mu)_"HF" = mu_0/(j omega/omega_c) = -j mu_0 omega_c/omega)$.
         ],
     )
@@ -90,7 +90,7 @@
 })
 #let somme(x) = calc.log(1 + calc.pow(10, 2 * x))
 
-#question[
+#question(réponse: [Diagramme (1)])[
     Parmi les diagrammes de Bode suivants, lequel correspond à celui de $underline(mu)$ ? _On a noté $x = omega/omega_c$._ #h(1fr) #légende[asymptotique][réel]
     #grid(
         columns: (auto,) * 3,

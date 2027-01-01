@@ -41,7 +41,7 @@
 
 La force de pression $va(F_P)$ s'exerçant sur une surface $cal(S)$ à la frontière d'un volume $cal(V)$ s'exprime $va(F_P) = -integral.double_cal(S) P va(dd(S))$, où $P$ est la pression et $va(dd(S))$ un vecteur surface dirigé de l'intérieur du volume vers l'extérieur. On rappelle que la pression en un point M s'exprime $P("M", t) = P_0 + p("M", t)$ où $P_0$ est la pression du fluide au repos.
 
-#question[
+#question(réponse: [ⓐ])[
     Comment s'exprime la force de pression s'exerçant à gauche du piston ?
     #choix(colonnes: 2)[$(P_0 + p_(i 0) cos(omega t) + p_(r 0) cos(omega t + phi_r)) S ex$][$-(P_0 + p_(i 0) cos(omega t) + p_(r 0) cos(omega t + phi_r)) S ex$][$(P_0 + p_(i 0) cos(omega t) - p_(r 0) cos(omega t + phi_r)) S ex$][$-(P_0 + p_(i 0) cos(omega t) - p_(r 0) cos(omega t + phi_r)) S ex$]
 ][
@@ -49,7 +49,7 @@ La force de pression $va(F_P)$ s'exerçant sur une surface $cal(S)$ à la fronti
     $ va(F)_(P, g) = -integral.double_cal(S) P(0^-, t) va(dd(S)_g) = integral.double_cal(S) P(0^-, t) dd(S) ex = (P_0 + p_(i 0) cos(omega t) + p_(r 0) cos(omega t + phi_r)) S ex $
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Comment s'exprime la force de pression à droite du piston ?
     #choix(colonnes: 2)[$(P_0 + p_(t 0) cos(omega t + phi_t)) S ex$][$-(P_0 + p_(t 0) cos(omega t + phi_t)) S ex$]
 ][

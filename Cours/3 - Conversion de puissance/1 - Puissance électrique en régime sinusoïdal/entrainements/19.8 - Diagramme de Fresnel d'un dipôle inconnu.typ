@@ -27,7 +27,7 @@
     [
         On cherche à caractériser une installation industrielle. Parmi les informations dont on dispose, se trouve le diagramme de Fresnel ci-contre décrivant la tension aux bornes de cette installation modélisée par un dipôle d'impédance $underline(Z)$. On l'alimente avec une tension de valeur efficace #quan[100 V] et on mesure une pulsation $omega = #quan[1.0e4 rad/s]$ ainsi qu'une intensité de valeur efficace #quan[2.0 A].
 
-        #question[
+        #question(réponse: [ⓑ])[
             Quelle association le diagramme ci-contre décrit-il ?
             #choix[$R$ et $C$ en série][$R$ et $L$ en série][$L$ et $C$ en série][$R$ et $C$ en parallèle]
         ][
@@ -41,17 +41,17 @@
 #grid(
     columns: (0.9fr, 1.1fr, 1fr, 1.1fr),
     column-gutter: 1.2em,
-    question[Calculer le module de l'impédance $underline(Z)$.][
+    question(réponse: [$abs(underline(Z)) = #quan[50 Ω]$])[Calculer le module de l'impédance $underline(Z)$.][
         $abs(underline(Z)) = U_"eff"/I_"eff" = #quan[100 V]/#quan[2.0 A] = #quan[50 Ω]$
     ],
-    question[Mesurer le facteur de puissance du dipôle inconnu en exploitant le diagramme donné ci-dessus.][
+    question(réponse: [$cos(phi) = #num(calc.round(facteur, digits: 2))$])[Mesurer le facteur de puissance du dipôle inconnu en exploitant le diagramme donné ci-dessus.][
         On projette $va(U)$ sur l'horizontale : $cos(phi) = #num(Ux)/sqrt(#num(Ux)^2 + #Uy^2) = #num(calc.round(facteur, digits: 2))$.
     ],
-    question[Calculer la résistance de l'association identifiée plus tôt.][
+    question(réponse: [$R = #qty(calc.round(R), "Ω")$])[Calculer la résistance de l'association identifiée plus tôt.][
         // Cahier : « cos(φ) = 43 Ω ».
         $cos(phi) = R/abs(underline(Z))$, donc $R = abs(underline(Z)) cos(phi) = #qty(calc.round(R), "Ω")$.
     ],
-    question[Calculer l'inductance de la bobine de l'association identifiée plus tôt.][
+    question(réponse: [$L = #qty(calc.sqrt(Z * Z - R * R) / 1e4 * 1e3, "mH", chiffres: 2)$])[Calculer l'inductance de la bobine de l'association identifiée plus tôt.][
         $abs(underline(Z)) = sqrt(R^2 + L^2 omega^2)$, donc $L = sqrt(abs(underline(Z))^2 - R^2)/omega = #qty(calc.sqrt(Z * Z - R * R) / 1e4 * 1e3, "mH", chiffres: 2)$.
     ],
 )

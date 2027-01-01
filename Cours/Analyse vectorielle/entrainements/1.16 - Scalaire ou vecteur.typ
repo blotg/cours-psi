@@ -14,27 +14,27 @@ Les différents opérateurs rencontrés peuvent être des opérateurs :
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Quel cas correspond à l'opérateur « gradient » ?][
+    question(réponse: [ⓒ])[Quel cas correspond à l'opérateur « gradient » ?][
         Réponse ⓒ. Il ne faut pas oublier d'indiquer qu'il s'agit d'un opérateur vectoriel : $grad f$, avec une flèche.
     ],
-    question[Quel cas correspond à l'opérateur « divergence » ?][
+    question(réponse: [ⓑ])[Quel cas correspond à l'opérateur « divergence » ?][
         Réponse ⓑ. $div va(A)$ est un scalaire, sans flèche, et son argument est un vecteur.
     ],
 )
 
-#question[
+#question(réponse: [ⓓ])[
     Quel cas correspond à l'opérateur « rotationnel » ?
 ][
     Réponse ⓓ. Là encore, l'opérateur porte une flèche : $rot va(A)$.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Quel cas correspond à l'opérateur « laplacien » appliqué à un champ scalaire ?
 ][
     Réponse ⓐ. $Delta f = div(grad f)$ est la divergence d'un vecteur, donc un scalaire.
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     Quel cas correspond à l'opérateur « laplacien » appliqué à un champ vectoriel ?
 ][
     Réponse ⓓ. Ses composantes cartésiennes sont les laplaciens scalaires de celles du champ. Cela fait neuf dérivées secondes à calculer, dont beaucoup sont souvent nulles du fait des symétries et des invariances.

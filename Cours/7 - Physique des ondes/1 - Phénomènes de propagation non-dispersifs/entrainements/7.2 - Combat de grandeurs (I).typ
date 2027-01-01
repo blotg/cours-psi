@@ -18,7 +18,7 @@ avec $E_0 = #quan[1.0 kV/m]$, et une ampoule classique à filament de puissance 
 #let P = E0 * E0 * S / (2 * μ0 * c)
 
 // Cahier : « la puissance moyenne surfacique » ; ⟨P⟩ est bien une puissance.
-#question[
+#question(réponse: [$mean(P) = (E_0^2 S)/(2 mu_0 c)$])[
     Expliciter la puissance moyenne $mean(P) = mean(integral.double va(Pi) dot va(dd(S)))$, avec $va(Pi) = (va(E) and va(B))/mu_0$. _On rappelle que $mean(cos^2(alpha)) = 1 slash 2$ si $alpha$ dépend du temps._
 ][
     Le vecteur de Poynting vaut
@@ -30,12 +30,12 @@ avec $E_0 = #quan[1.0 kV/m]$, et une ampoule classique à filament de puissance 
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Calculer numériquement la puissance moyenne du laser.][
+    question(réponse: [$mean(P) approx #qty(P, "W", chiffres: 1)$])[Calculer numériquement la puissance moyenne du laser.][
         // Cahier : « 1×10² V²·m⁻¹ × 1×10⁻⁶ mm² […] = 10⁻⁴/750 = 1×10⁻⁵ W » : E₀ n'est
         // pas élevé au carré, et 10⁻⁴/750 ne vaut pas 10⁻⁵.
         $ mean(P) = ((#quan[1.0e3 V/m])^2 times #quan[1.0e-6 m^2])/(2 times 4 pi times 10^(-7) #unit("H/m") times #quan[3.00e8 m/s]) approx #qty(P, "W", chiffres: 1) $
     ],
-    question[Qui de l'ampoule classique ou du laser est le plus puissant en moyenne ?][
+    question(réponse: [L'ampoule classique])[Qui de l'ampoule classique ou du laser est le plus puissant en moyenne ?][
         Contrairement à ce que l'on pourrait penser, c'est l'ampoule classique à filament. Mais la puissance du laser est concentrée sur une très petite surface : environ #qty(calc.round(P / S / 1e3), "kW/m^2").
     ],
 )

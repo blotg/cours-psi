@@ -47,7 +47,7 @@ On sait que le flux $phi = integral.double va(B) dot va(dd(S))$ du champ magnét
 ))
 ]
 
-#question[
+#question(réponse: [ⓐ et ⓔ])[
     Quels sont les cas pour lesquels $phi > 0$ ?
 ][
     Les cas ⓐ et ⓔ. Le flux est positif si $va(B)$ et $va(dd(S))$ forment un angle aigu. La règle de la main droite donne le sens de $va(dd(S))$.
@@ -55,7 +55,7 @@ On sait que le flux $phi = integral.double va(B) dot va(dd(S))$ du champ magnét
     - ⓒ, ⓔ et ⓕ : $va(dd(S))$ est vers le bas. Le champ pointe vers le haut en ⓒ et ⓕ, donc $phi < 0$ ; il pointe vers le bas en ⓔ, donc $phi > 0$.
 ]
 
-#question[
+#question(réponse: [$phi = 0$])[
     Que vaut $phi$ dans le cas ⓓ ?
 ][
     $phi = 0$ : le champ est horizontal et $va(dd(S))$ est vertical, donc $va(B) dot va(dd(S)) = 0$. Aucune ligne de champ ne traverse la surface.

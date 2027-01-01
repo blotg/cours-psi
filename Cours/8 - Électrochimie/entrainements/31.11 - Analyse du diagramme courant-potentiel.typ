@@ -14,14 +14,14 @@
 On réalise l'électrolyse d'une solution contenant des ions cuivre #ce("Cu^2+"), argent #ce("Ag+") et plomb #ce("Pb^2+") entre deux électrodes inertes. La figure ci-dessous donne l'allure schématique des courbes courant-potentiel relatives à l'expérience. L'échelle n'est pas respectée sur l'axe des abscisses. Les valeurs indiquées correspondent aux potentiels d'équilibre calculés à partir de la loi de Nernst. Dans les conditions de l'expérience, les surpotentiels des couples de l'eau valent respectivement #quan[0.70 V] en oxydation et #quan[-0.30 V] en réduction. _Cette introduction concerne aussi les deux entrainements suivants._
 #align(center, courbes-électrolyse())
 
-#question[
+#question(réponse: [ⓒ])[
     Que vaut le potentiel au point A indiqué à gauche du diagramme courant-potentiel ?
     #choix[#quan[-0.90 V]][#quan[-0.70 V]][#quan[-0.50 V]][#quan[-0.30 V]]
 ][
     Réponse ⓒ. C'est une branche de réduction : le surpotentiel de #quan[-0.30 V] s'ajoute au potentiel d'équilibre de #quan[-0.20 V], ce qui décale la branche vers la gauche.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Pourquoi représenter la branche anodique $ce("Ag") --> ce("Ag+")$ n'est-il pas nécessaire dans ce contexte ?
     #choix(colonnes: 1)[Il n'y a pas d'argent métallique qui puisse s'oxyder dans le système.][L'argent est un métal noble, inattaquable chimiquement.][L'oxydation de l'argent est thermodynamiquement impossible.][Cette branche est confondue avec la branche cathodique $ce("Ag+") --> ce("Ag")$.]
 ][

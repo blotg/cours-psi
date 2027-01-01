@@ -20,19 +20,19 @@
     aimant(-24deg),
 )
 
-#question[
+#question(réponse: [$E_p = -cal(M) B_"ext" cos alpha$])[
     Quelle est l'expression de l'énergie potentielle en fonction de $cal(M)$, $B_"ext"$ et $alpha$ ?
 ][
     Par définition du produit scalaire, $E_p = -cal(M) B_"ext" cos alpha$.
 ]
 
-#question[
+#question(réponse: [$alpha = 0$])[
     Déterminer la valeur de $alpha$ (connaissant son domaine de définition) correspondant à la position d'équilibre stable de l'aimant.
 ][
     Le système est conservatif, donc la position d'équilibre stable est un minimum d'énergie potentielle : $cos alpha = 1$, donc $alpha = 0$. Le moment magnétique a même direction et même sens que le champ magnétique extérieur.
 ]
 
-#question[
+#question(réponse: [$alpha = pi$])[
     Déterminer la valeur de $alpha$ (connaissant son domaine de définition) correspondant à la position d'équilibre instable de l'aimant.
 ][
     La position d'équilibre instable est un maximum d'énergie potentielle : $cos alpha = -1$, donc $alpha = pi$. Le moment magnétique a même direction que le champ magnétique extérieur, mais est de sens opposé.

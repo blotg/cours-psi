@@ -52,14 +52,14 @@
     [
         Sur le schéma ci-contre figurent, en $"M"_1$ et $"M"_2$, les champs électriques $va(E)_1$ et $va(E)_2$ respectivement générés par les deux charges $q_1 = +e$ et $q_2 = +e$. Un carreau correspond à une unité de champ (arbitraire) et les composantes sont arrondies à la demi-unité.
 
-        #question[
+        #question(réponse: [$va(E)("M"_1) = -2 ex + 8 ey$])[
             Exprimer le champ électrique total $va(E)$ au point $"M"_1$ en fonction des vecteurs de la base.
         ][
             D'après le théorème de superposition, c'est la somme des champs produits par les deux sources :
             $ va(E)("M"_1) = 6 ey + (-2 ex + 2 ey) = -2 ex + 8 ey $
         ]
 
-        #question[
+        #question(réponse: [$va(E)("M"_2) = 5 ey$])[
             Exprimer le champ électrique total $va(E)$ au point $"M"_2$ en fonction des vecteurs de la base.
         ][
             $ va(E)("M"_2) = (ex + #num("2.5") ey) + (-ex + #num("2.5") ey) = 5 ey $
@@ -67,7 +67,7 @@
 
         Le plan $("M"_2, ey, ez)$, nommé $cal(P)$, est un plan de symétrie de la distribution de charge.
 
-        #question[
+        #question(réponse: [ⓑ et ⓒ])[
             Quelles propositions sont correctes ?
             #choix(
                 colonnes: 2,

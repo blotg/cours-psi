@@ -12,16 +12,16 @@ On donne la relation de dispersion $underline(k)(omega)$ reliant le nombre d'ond
 #grid(
     columns: (0.8fr, 1fr, 1fr, 1.2fr),
     column-gutter: 1em,
-    question[$underline(k) = k = omega/c$][
+    question(réponse: [Ni dispersion ni absorption])[$underline(k) = k = omega/c$][
         Ni dispersion ni absorption. C'est la relation de dispersion de l'équation de d'Alembert : la propagation est idéale.
     ],
-    question[$underline(k) tilde.eq omega/c - 1/2 j h/(mu c)$][
+    question(réponse: [Absorption sans dispersion])[$underline(k) tilde.eq omega/c - 1/2 j h/(mu c)$][
         Absorption sans dispersion. La partie imaginaire de $underline(k)$ n'est pas nulle et sa partie réelle est proportionnelle à $omega$.
     ],
-    question[$underline(k) = k tilde.eq omega/c - 1/2 (gamma omega^3)/(T_0 c^3)$][
+    question(réponse: [Dispersion sans absorption])[$underline(k) = k tilde.eq omega/c - 1/2 (gamma omega^3)/(T_0 c^3)$][
         Dispersion sans absorption. $underline(k)$ est réel et n'est pas proportionnel à $omega$.
     ],
-    question[$underline(k) tilde.eq omega/c - 1/2 (gamma omega^3)/(T_0 c^3) - 1/2 j h/(mu c)$][
+    question(réponse: [Absorption et dispersion])[$underline(k) tilde.eq omega/c - 1/2 (gamma omega^3)/(T_0 c^3) - 1/2 j h/(mu c)$][
         Absorption et dispersion. La partie imaginaire de $underline(k)$ n'est pas nulle et sa partie réelle n'est pas proportionnelle à $omega$.
     ],
 )

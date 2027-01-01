@@ -36,25 +36,25 @@
     conduite,
 )
 
-#question[
+#question(réponse: [$delta m_x = rho S v(x, t) dd(t)$])[
     Exprimer la masse de fluide traversant $S_x$ entre $t$ et $t + dd(t)$.
 ][
     $delta m_x = D_(m,x) dd(t) = rho S v(x, t) dd(t)$
 ]
 
-#question[
+#question(réponse: [$delta m_(x + dd(x)) = rho S v(x + dd(x), t) dd(t)$])[
     Exprimer la masse de fluide traversant $S_(x + dd(x))$ entre $t$ et $t + dd(t)$.
 ][
     $delta m_(x + dd(x)) = D_(m,x+dd(x)) dd(t) = rho S v(x + dd(x), t) dd(t)$
 ]
 
-#question[
+#question(réponse: [$delta m = -rho S (v(x + dd(x), t) - v(x, t)) dd(t)$])[
     En déduire l'expression de la masse $delta m$ de fluide entrant dans le volume entre $t$ et $t + dd(t)$.
 ][
     Le fluide entre en $x$ et sort en $x + dd(x)$ : $delta m = delta m_x - delta m_(x + dd(x)) = -rho S (v(x + dd(x), t) - v(x, t)) dd(t)$.
 ]
 
-#question[
+#question(réponse: [$delta m = -rho S pdv(v, x) dd(x) dd(t)$])[
     Il est possible d'écrire, pour une fonction $f$, au premier ordre en $dd(x)$ : $f(x + dd(x), y) - f(x, y) approx pdv(f, x) dd(x)$. Exprimer $delta m$ en faisant en particulier apparaitre $pdv(v, x)$.
 ][
     $delta m = -rho S pdv(v, x) dd(x) dd(t)$. C'est la variation, pendant $dd(t)$, de la masse contenue dans le volume $S dd(x)$ : on retrouve la conservation de la masse linéarisée $pdv(rho_1, t) = -rho pdv(v, x)$, où $rho_1$ est la sur-masse volumique.

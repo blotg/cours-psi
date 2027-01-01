@@ -10,7 +10,7 @@ La charge totale d'une distribution occupant un volume $V$ s'exprime comme $Q = 
 
 Déterminer la charge totale et la densité volumique de charge moyenne $rho_"m" = Q slash V$ des distributions ci-dessous. _On notera que $rho_0$ est une constante homogène à une densité volumique de charge._
 
-#question[
+#question(réponse: [$rho_"m" = 2/3 rho_0$])[
     Un pavé, d'épaisseur $2 H$ selon la direction $ez$ ($-H <= z <= +H$) et de base d'aire $cal(A)$, a une densité volumique de charge $rho(x, y, z) = rho_0 (1 - z^2/H^2)$.
 ][
     On sépare les variables :
@@ -18,7 +18,7 @@ Déterminer la charge totale et la densité volumique de charge moyenne $rho_"m"
     Le volume du pavé est $2 H cal(A)$, donc $rho_"m" = 2/3 rho_0$.
 ]
 
-#question[
+#question(réponse: [$rho_"m" = rho_0/2$])[
     Un cylindre, de rayon $R$ et de hauteur $H$, a une densité volumique de charge $rho(r, theta, z) = rho_0 (1 - r^2/R^2)$.
 ][
     // Cahier : crochet [r/2 − r⁴/(4R²)] ; la primitive de r est r²/2.
@@ -29,7 +29,7 @@ Déterminer la charge totale et la densité volumique de charge moyenne $rho_"m"
     Le volume du cylindre est $pi R^2 H$, donc $rho_"m" = rho_0/2$.
 ]
 
-#question[
+#question(réponse: [$rho_"m" = 0$])[
     L'espace (infini) a une densité volumique de charge $rho(r, theta, phi) = rho_0 R^2/r^2 exp(-r/R)$ où $R$ est une constante homogène à une distance.
 ][
     On sépare les variables :

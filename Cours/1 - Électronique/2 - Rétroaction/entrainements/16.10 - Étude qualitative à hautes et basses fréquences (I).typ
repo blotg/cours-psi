@@ -11,13 +11,13 @@ On considère le même montage que dans l'entrainement *16.7*, où l'ALI est con
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    question[
+    question(réponse: [ⓑ])[
         En modélisant le condensateur par un interrupteur ouvert ou fermé, à quel dipôle le montage est-il équivalent à basses fréquences ?
         #choix[$R_1$][$R_2$][$C_1$]
     ][
         Réponse ⓑ. À basses fréquences, le condensateur est équivalent à un interrupteur ouvert, donc $i_C = i_1 = 0$ et, d'après la loi d'Ohm, $V_"C" = 0$. L'ALI est idéal et en régime linéaire, donc $V_"B" = V_"C" = 0$. $R_2$ est alors parcourue par $i_"e"$ et soumise à la tension $v_"e"$ : le montage est équivalent à $R_2$.
     ],
-    question[
+    question(réponse: [ⓐ])[
         En modélisant le condensateur par un interrupteur ouvert ou fermé, à quel dipôle le montage est-il équivalent à hautes fréquences ?
         #choix[$R_1$][$R_2$][$C_1$]
     ][

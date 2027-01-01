@@ -46,23 +46,23 @@ Associer chacun des énoncés suivants au diagramme de Fresnel correspondant.
 #choix(colonnes: 1)[Un dipôle d'impédance quelconque est alimenté par une machine synchrone en fonctionnement générateur.][Une génératrice synchrone est reliée à une charge résistive $R$.][Un moteur synchrone est alimenté par un générateur idéal.][L'arbre d'une machine synchrone est entrainé, son induit étant laissé en circuit ouvert.][L'induit d'une machine synchrone en fonctionnement générateur est court-circuité.]
 
 #set par(justify: false)
-#let cas(schéma, corrigé) = question[#box(baseline: 100% - 1em, schéma)][#corrigé]
+#let cas(schéma, réponse, corrigé) = question(réponse: réponse)[#box(baseline: 100% - 1em, schéma)][#corrigé]
 #grid(
     columns: (0.8fr, 1.15fr, 1.05fr, 0.8fr, 1.05fr),
     column-gutter: 0.5em,
-    cas(fresnel-ouvert)[
+    cas(fresnel-ouvert)[ⓓ][
         Réponse ⓓ. La loi des mailles s'écrit $#Eem = #U + r #I + j L omega #I$, soit $#Eem = #U$ car $#I = 0$.
     ],
-    cas(fresnel(V: (1.75, 0), tension: U))[
+    cas(fresnel(V: (1.75, 0), tension: U))[ⓑ][
         Réponse ⓑ. $#Eem = #U + r #I + j L omega #I$. De plus $#U = R #I$, donc $#U$ et $#I$ sont colinéaires.
     ],
-    cas(fresnel(V: (1.5, 0.87), tension: U))[
+    cas(fresnel(V: (1.5, 0.87), tension: U))[ⓐ][
         Réponse ⓐ. $#Eem = #U + r #I + j L omega #I$, avec $#U$ et $#I$ déphasés.
     ],
-    cas(fresnel())[
+    cas(fresnel())[ⓔ][
         Réponse ⓔ. $#U = 0$, donc $#Eem = r #I + j L omega #I$.
     ],
-    cas(fresnel(V: (1.5, 0.87), tension: Ecem, somme: U))[
+    cas(fresnel(V: (1.5, 0.87), tension: Ecem, somme: U))[ⓒ][
         // Cahier : E_em au lieu de E_cem dans les deux égalités.
         Réponse ⓒ. La loi des mailles s'écrit $#U = #Ecem + r #I + j L omega #I$.
     ],

@@ -23,14 +23,14 @@
 
         Donnée : $M_ce("Zn") = #quan[65.4 g/mol]$.
 
-        #question[
+        #question(réponse: [ⓑ])[
             Dans quel sens circulent les électrons ?
             #choix(colonnes: 1)[de l'électrode de cuivre vers celle de zinc][de l'électrode de zinc vers celle de cuivre]
         ][
             Réponse ⓑ. Dans la résistance, le courant va de l'électrode de cuivre vers celle de zinc ; les électrons se déplacent en sens inverse. Ils sont libérés à l'électrode de zinc et consommés à celle de cuivre.
         ]
 
-        #question[
+        #question(réponse: [ⓑ])[
             Quelle électrode joue le rôle de cathode ?
             #choix[celle de zinc][celle de cuivre]
         ][
@@ -40,7 +40,7 @@
     daniell,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Quel métal est oxydé ?
     #choix(colonnes: 4)[le zinc][le cuivre]
 ][
@@ -48,13 +48,13 @@
 ]
 
 #let Q = 100e-6 * 600
-#question[
+#question(réponse: [$Q = #quan[60 mC]$])[
     Déterminer la quantité d'électricité (en #unit("mC")) échangée entre les deux couples en une durée $tau = #quan[10 min]$.
 ][
     $Q = I tau = #num("100e-6") times 10 times 60 = #quan[60 mC]$
 ]
 
-#question[
+#question(réponse: [$m = #qty(calc.round(65.4 * Q / (2 * 96500) * 1e6), "ug")$])[
     En déduire la masse (en #unit("ug")) de zinc oxydée pendant la durée $tau$.
 ][
     L'oxydation d'une mole de zinc libère deux moles d'électrons. Or $Q/cal(F)$ moles d'électrons sont échangées, donc

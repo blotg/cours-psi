@@ -54,18 +54,18 @@
         #grid(
             columns: (0.8fr, 1fr, 1fr, 1.2fr),
             column-gutter: 0.8em,
-            question[$x_"c" < 0$][
+            question(réponse: [$Phi = 0$])[$x_"c" < 0$][
                 $Phi = 0$ : le circuit est hors de la zone.
             ],
-            question[$0 < x_"c" < ell$][
+            question(réponse: [$Phi = -B x_"c" ell$])[$0 < x_"c" < ell$][
                 $Phi = -B x_"c" ell$
                 #dessin(0.45, complet: false, échelle: 0.6cm)
             ],
-            question[$ell < x_"c" < a$][
+            question(réponse: [$Phi = -B ell^2$])[$ell < x_"c" < a$][
                 $Phi = -B ell^2$
                 #dessin(1.6, complet: false, échelle: 0.6cm)
             ],
-            question[$a < x_"c" < a + ell$][
+            question(réponse: [$Phi = -B (a - (x_"c" - ell)) ell$])[$a < x_"c" < a + ell$][
                 $Phi = -B (a - (x_"c" - ell)) ell$
                 #dessin(2.4, complet: false, échelle: 0.6cm)
             ],
@@ -74,12 +74,12 @@
         #grid(
             columns: (0.8fr, 1fr, 1fr, 1.2fr),
             column-gutter: 0.8em,
-            question[$x_"c" < 0$][$dv(Phi, t) = 0$],
-            question[$0 < x_"c" < ell$][
+            question(réponse: auto)[$x_"c" < 0$][$dv(Phi, t) = 0$],
+            question(réponse: [$dv(Phi, t) = -B v ell$])[$0 < x_"c" < ell$][
                 $dv(x_"c", t) = v$, donc $dv(Phi, t) = -B v ell$.
             ],
-            question[$ell < x_"c" < a$][$dv(Phi, t) = 0$],
-            question[$a < x_"c" < a + ell$][$dv(Phi, t) = B v ell$],
+            question(réponse: auto)[$ell < x_"c" < a$][$dv(Phi, t) = 0$],
+            question(réponse: auto)[$a < x_"c" < a + ell$][$dv(Phi, t) = B v ell$],
         )
     ],
     dessin(-1.45),

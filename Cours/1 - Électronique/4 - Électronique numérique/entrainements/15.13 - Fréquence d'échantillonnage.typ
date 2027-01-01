@@ -74,7 +74,7 @@
         // Cahier : la durée est notée t_max dans le texte et T_max sous les spectres.
         L'acquisition du signal $s(t)$ ci-contre est effectuée en l'échantillonnant en $N$ points équidistants répartis sur un intervalle $[0, t_"max"]$.
 
-        #question[
+        #question(réponse: [$f = #quan[1.0 Hz]$])[
             Quelle est la fréquence $f$ du signal ?
         ][
             Le motif se répète au bout de #quan[1.0 s] (par exemple, d'un minimum profond au suivant), donc $f = #quan[1.0 Hz]$.
@@ -108,28 +108,28 @@ Quelle est la fréquence d'échantillonnage $f_"e" = N/t_"max"$ dans les conditi
 #grid(
     columns: (1.5fr, 1fr, 1fr),
     column-gutter: 1em,
-    question[ⓐ ?][
+    question(réponse: [$f_"e" = #quan[16.7 Hz]$])[ⓐ ?][
         La période d'échantillonnage $T_"e"$ est la durée entre deux points d'acquisition successifs, donc
         $ f_"e" = 1/T_"e" = N/t_"max" = 500/#quan[30.0 s] = #quan[16.7 Hz] $
     ],
-    question[ⓑ ?][
+    question(réponse: [$f_"e" = #quan[12.5 Hz]$])[ⓑ ?][
         $ f_"e" = 500/#quan[40.0 s] = #quan[12.5 Hz] $
     ],
     // Cahier : 9,61 Hz.
-    question[ⓒ ?][
+    question(réponse: [$f_"e" = #quan[9.62 Hz]$])[ⓒ ?][
         $ f_"e" = 500/#quan[52.0 s] = #quan[9.62 Hz] $
     ],
 )
 
 D'après l'analyse de Fourier, un signal périodique se décompose en une somme de signaux sinusoïdaux dont les fréquences sont des multiples de la fréquence du fondamental, fréquence du signal.
 
-#question[
+#question(réponse: [ⓐ])[
     Lequel des spectres (ⓐ, ⓑ ou ⓒ) vérifie cette propriété ?
 ][
     Réponse ⓐ. Tous ses pics sont à des multiples de $f = #quan[1.0 Hz]$, de #quan[1.0 Hz] à #quan[7.0 Hz]. Les autres font apparaitre des pics « fantômes », car $f_"e"/2$ y est inférieure à la fréquence de certaines harmoniques. Une harmonique de fréquence $n f > f_"e"/2$ apparait à $f_"e" - n f$ : celle à #quan[7.0 Hz] est vue à #qty(N / 40 - 7, "Hz", chiffres: 2) dans ⓑ et à #qty(N / 52 - 7, "Hz", chiffres: 2) dans ⓒ.
 ]
 
-#question[
+#question(réponse: auto)[
     Comment s'appelle l'effet responsable des différences entre ces spectres ?
 ][
     Le repliement de spectre.
@@ -138,7 +138,7 @@ D'après l'analyse de Fourier, un signal périodique se décompose en une somme 
 // Cahier : fe ⩾ …, et n est « l'harmonique qu'on souhaite observer ». Or ce sont les
 // harmoniques les plus élevées du signal qui se replient, qu'on souhaite les observer ou
 // non, et à fe = 2nf exactement une sinusoïde échantillonnée sur ses zéros est perdue.
-#question[
+#question(réponse: [ⓓ])[
     Quelle condition doit être remplie pour ne pas observer ce phénomène ?
     #choix(colonnes: 2)[$f_"e" > f$][$f_"e" > 2 f$][$f_"e" > n f$, où $n$ est le rang maximal des harmoniques][$f_"e" > 2 n f$, où $n$ est le rang maximal des harmoniques]
 ][

@@ -25,7 +25,7 @@ Dans chaque cas, dire si l'onde représentée est progressive (c'est-à-dire de 
 #grid(
     columns: (1fr, 2fr, 1fr),
     column-gutter: 1.5em,
-    question[
+    question(réponse: [Progressive, non harmonique])[
         #planche(
             profil($E(x, t_0)$, paquet.with(u0: 0.25)),
             profil($E(x, t_0 + Delta t)$, paquet.with(u0: 0.6)),
@@ -33,7 +33,7 @@ Dans chaque cas, dire si l'onde représentée est progressive (c'est-à-dire de 
     ][
         Progressive : le signal s'est translaté sans se déformer. Elle n'est pas harmonique : en un point donné, le champ n'est non nul que pendant le passage du signal.
     ],
-    question[
+    question(réponse: [Stationnaire et harmonique])[
         #planche(
             colonnes: 2,
             ..($E(x, t_0)$, $E(x, t_0 + Delta t)$, $E(x, t_0 + 2 Delta t)$, $E(x, t_0 + 3 Delta t)$)
@@ -43,7 +43,7 @@ Dans chaque cas, dire si l'onde représentée est progressive (c'est-à-dire de 
     ][
         Stationnaire, donc non progressive : les nœuds et les ventres restent aux mêmes positions, seule l'amplitude change. Harmonique : le champ s'écrit $E_0 cos(k x) cos(omega (t - t_0))$, avec ici $omega Delta t = pi\/4$ (les amplitudes successives sont $E_0$, $E_0\/sqrt(2)$, $0$ et $-E_0\/sqrt(2)$).
     ],
-    question[
+    question(réponse: [Progressive et harmonique])[
         #planche(
             profil($E(x, t_0)$, sinusoïde(0), couleur: vert),
             profil($E(x, t_0 + Delta t)$, sinusoïde(calc.pi / 2), couleur: vert),

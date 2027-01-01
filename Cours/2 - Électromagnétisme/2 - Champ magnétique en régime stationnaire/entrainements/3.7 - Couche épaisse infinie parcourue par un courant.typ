@@ -64,20 +64,20 @@ Soit une couche infinie suivant les axes $(O x)$ et $(O y)$, située entre les p
 ))
 ]
 
-#question[
+#question(réponse: [$I = 4 j_0 ell d$])[
     Exprimer l'intensité $I$ du courant qui traverse la surface $Sigma$ orientée suivant $ex$.
 ][
     $ I = integral.double_Sigma va(j) dot va(dd(S)) = integral.double_Sigma j_0 ex dot dd(y) dd(z) ex = j_0 times 2 ell times 2 d = 4 j_0 ell d $
 ]
 
-#question[
+#question(réponse: [ⓐ et ⓒ])[
     Quelles sont les invariances de cette distribution de courant ?
     #choix(colonnes: 2)[invariance par translation parallèlement à l'axe $(O x)$][invariance par rotation autour de l'axe $(O z)$][invariance par translation parallèlement à l'axe $(O y)$][aucune invariance]
 ][
     Réponses ⓐ et ⓒ. La couche est infinie suivant $(O x)$ et $(O y)$, et $va(j)$ y est uniforme. Elle n'est pas invariante par rotation autour de $(O z)$, car $va(j)$ est porté par $ex$ : la rotation change sa direction.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Le champ magnétostatique au point M est suivant le vecteur $ey$. Sachant que les composantes du champ magnétostatique possèdent les mêmes invariances que la distribution, déterminer l'expression correcte.
     #choix[$va(B)("M") = B_y (y) ey$][$va(B)("M") = B_y (z) ey$][$va(B)("M") = B_y (y, z) ey$]
 ][

@@ -27,7 +27,7 @@ où $C_(P,m,k)^circ$ est la capacité thermique molaire standard de l'espèce $k
 )
 Quelques capacités thermiques molaires standard, considérées indépendantes de la température, sont données ci-dessus. L'enthalpie standard de formation de l'eau #ce("H2O(l)") à #quan[298 K] vaut #quan[-285 kJ/mol].
 
-#question[
+#question(réponse: [ⓔ])[
     Indiquer la valeur correcte de l'enthalpie standard de la réaction de synthèse de l'eau à #quan[298 K], en #unit("kJ/mol").
     #choix[#num("-285")][#num("285")][#num("-142.5")][#num("142.5")][#num("-570")][#num("570")]
 ][
@@ -35,7 +35,7 @@ Quelques capacités thermiques molaires standard, considérées indépendantes d
     Réponse ⓔ. L'équation de la réaction forme deux moles d'eau à partir des corps simples : $Delta_r H^circ = 2 Delta_f H^circ (ce("H2O(l)")) = 2 times (-285) = #quan[-570 kJ/mol]$.
 ]
 
-#question[
+#question(réponse: [$Delta_r H^circ (#quan[323 K]) = #quan[-568 kJ/mol]$])[
     Calculer $Delta_r H^circ$ à #quan[323 K] pour la synthèse de l'eau, en #unit("kJ/mol"), à l'aide de la loi de Kirchhoff.
 ][
     Les capacités thermiques sont indépendantes de la température, donc

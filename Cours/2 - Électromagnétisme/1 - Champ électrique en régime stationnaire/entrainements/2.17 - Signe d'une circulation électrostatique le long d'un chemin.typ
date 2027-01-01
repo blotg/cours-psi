@@ -41,10 +41,10 @@
         #grid(
             columns: (1fr, 1fr, 1fr, 1fr),
             column-gutter: 0.8em,
-            question[$"A" -> "B"$][Nulle : le chemin est orthogonal à $va(E)$.],
-            question[$"B" -> "C"$][Négative : le chemin s'éloigne de $q$, dans le sens opposé à $va(E)$.],
-            question[$"C" -> "D"$][Nulle : le chemin est orthogonal à $va(E)$.],
-            question[$"D" -> "A"$][Positive : le chemin se rapproche de $q$, comme $va(E)$.],
+            question(réponse: [Nulle])[$"A" -> "B"$][Nulle : le chemin est orthogonal à $va(E)$.],
+            question(réponse: [Négative])[$"B" -> "C"$][Négative : le chemin s'éloigne de $q$, dans le sens opposé à $va(E)$.],
+            question(réponse: [Nulle])[$"C" -> "D"$][Nulle : le chemin est orthogonal à $va(E)$.],
+            question(réponse: [Positive])[$"D" -> "A"$][Positive : le chemin se rapproche de $q$, comme $va(E)$.],
         )
     ],
     chemins,

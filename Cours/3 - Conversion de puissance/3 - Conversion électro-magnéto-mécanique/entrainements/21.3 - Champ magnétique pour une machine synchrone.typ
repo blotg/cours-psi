@@ -65,19 +65,19 @@
 
         On rappelle que les plans de symétrie (respectivement d'antisymétrie) de la distribution de courant sont des plans d'antisymétrie (respectivement de symétrie) du champ magnétique.
 
-        #question[
+        #question(réponse: [Plan de symétrie])[
             Le plan $(O x z)$ est-il un plan de symétrie ou d'antisymétrie pour $va(B)$ ?
         ][
             Le plan $(O x z)$ est un plan d'antisymétrie de la distribution de courant. C'est donc un plan de symétrie du champ $va(B)$.
         ]
 
-        #question[
+        #question(réponse: [Plan d'antisymétrie])[
             Le plan $(O y z)$ est-il un plan de symétrie ou d'antisymétrie pour $va(B)$ ?
         ][
             Le plan $(O y z)$ est un plan de symétrie de la distribution de courant. C'est donc un plan d'antisymétrie du champ $va(B)$.
         ]
 
-        #question[
+        #question(réponse: [$B(r, -theta) = B(r, theta)$])[
             Exprimer $B(r, -theta)$ en fonction de $B(r, theta)$.
         ][
             #symétries
@@ -85,13 +85,13 @@
             $(O x z)$ est un plan de symétrie de $va(B)$, donc $B(r, -theta) = B(r, theta)$.
         ]
 
-        #question[
+        #question(réponse: [$B(r, pi - theta) = -B(r, theta)$])[
             Exprimer $B(r, pi - theta)$ en fonction de $B(r, theta)$.
         ][
             $(O y z)$ est un plan d'antisymétrie de $va(B)$, donc $B(r, pi - theta) = -B(r, theta)$.
         ]
 
-        #question[
+        #question(réponse: [$H_"ferro" = 0$])[
             Que vaut $H$ dans le matériau ferromagnétique ?
         ][
             $H_"ferro" = B_"ferro"/mu = 0$ car $B_"ferro"$ est fini et $mu$ infini.
@@ -100,7 +100,7 @@
     schéma,
 )
 
-#question[
+#question(réponse: [$H_"entrefer" (theta) = I/(2 e)$])[
     Appliquer le théorème d'Ampère sur la ligne de champ représentée et déterminer $H$ dans l'entrefer pour $theta in [-pi/2, pi/2]$.
 ][
     // Cahier : H_entrefer(π − θ) = B_entrefer(π − θ)/µ ; dans l'air, c'est µ₀.
@@ -113,11 +113,11 @@
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Exprimer $B$ dans l'entrefer pour $theta in [-pi/2, pi/2]$.][
+    question(réponse: [$B = (mu_0 I)/(2 e)$])[Exprimer $B$ dans l'entrefer pour $theta in [-pi/2, pi/2]$.][
         L'entrefer est constitué d'air, donc
         $ B = mu_0 H = (mu_0 I)/(2 e) $
     ],
-    question[Exprimer $B$ dans l'entrefer pour $theta in [pi/2, (3 pi)/2]$.][
+    question(réponse: [$B(theta) = -(mu_0 I)/(2 e)$])[Exprimer $B$ dans l'entrefer pour $theta in [pi/2, (3 pi)/2]$.][
         Dans ce cas, $pi - theta in [-pi/2, pi/2]$, donc, d'après d) et g),
         $ B(theta) = -B(pi - theta) = -(mu_0 I)/(2 e) $
     ],

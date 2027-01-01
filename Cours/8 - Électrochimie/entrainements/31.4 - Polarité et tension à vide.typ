@@ -19,11 +19,11 @@ avec $n$ le nombre d'électrons échangés. Si $T = #quan[298 K]$ (#quan[25 °C]
 
 On rappelle également que la relation entre $Delta_r G$, l'enthalpie libre de la réaction de fonctionnement d'une pile, et la tension à vide $U_"co"$ (en circuit ouvert) est $Delta_r G = -n cal(F) U_"co"$.
 
-#question[Calculer le potentiel de Nernst du couple #cpl("Zn^2+", "Zn") à #quan[25 °C].][
+#question(réponse: [$E_ce("Zn") = #qty(calc.round(E-Zn, digits: 2), "V")$])[Calculer le potentiel de Nernst du couple #cpl("Zn^2+", "Zn") à #quan[25 °C].][
     $E_ce("Zn") = E^circ (cpl("Zn^2+", "Zn")) + #num("0.059")/2 log(["Zn"^(2+)]/C^circ) = #num("-0.76") + #num("0.059")/2 log(#num("0.1")) = #qty(calc.round(E-Zn, digits: 2), "V")$
 ]
 
-#question[Calculer le potentiel de Nernst du couple #cpl("Cu^2+", "Cu") à #quan[25 °C].][
+#question(réponse: [$E_ce("Cu") = #qty(calc.round(E-Cu, digits: 2), "V")$])[Calculer le potentiel de Nernst du couple #cpl("Cu^2+", "Cu") à #quan[25 °C].][
     $E_ce("Cu") = E^circ (cpl("Cu^2+", "Cu")) + #num("0.059")/2 log(["Cu"^(2+)]/C^circ) = #num("0.34") + #num("0.059")/2 log(#num("0.25")) = #qty(calc.round(E-Cu, digits: 2), "V")$
 ]
 
@@ -31,27 +31,27 @@ On rappelle également que la relation entre $Delta_r G$, l'enthalpie libre de l
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Indiquer la polarité ($+$ ou $-$) de chaque demi-pile.][
+    question(réponse: [Pôle $+$ à droite (cuivre), pôle $-$ à gauche (zinc)])[Indiquer la polarité ($+$ ou $-$) de chaque demi-pile.][
         $E_ce("Cu") > E_ce("Zn")$ : le pôle $+$ est à droite (cuivre) et le pôle $-$ à gauche (zinc).
     ],
-    question[Identifier alors l'anode et la cathode.][
+    question(réponse: [Cathode : cuivre ; anode : zinc])[Identifier alors l'anode et la cathode.][
         Le pôle $+$ (cuivre) est la cathode, siège de la réduction. Le pôle $-$ (zinc) est l'anode, siège de l'oxydation.
     ],
 )
 #set par(justify: true)
 
-#question[
+#question(réponse: [ⓒ et ⓓ])[
     Quelles propositions indiquent correctement le sens de déplacement des porteurs de charge ?
     #choix(colonnes: 1)[Dans les fils, les électrons se déplacent de la cathode vers l'anode.][Dans le pont salin, les anions se déplacent du compartiment de gauche vers celui de droite.][Dans les fils, les électrons se déplacent de l'anode vers la cathode.][Dans le pont salin, les cations se déplacent du compartiment de gauche vers celui de droite.]
 ][
     Réponses ⓒ et ⓓ. Dans les fils, les électrons vont de l'électrode de zinc (anode) vers celle de cuivre (cathode). Dans le pont salin, les cations vont vers le compartiment de droite, où des ions #ce("Cu^2+") sont consommés, et les anions vers celui de gauche, où des ions #ce("Zn^2+") sont formés : les solutions restent neutres.
 ]
 
-#question[Calculer la tension à vide $U_"co"$ de la pile (différence de potentiel à ses bornes).][
+#question(réponse: [$U_"co" = #qty(calc.round(U, digits: 2), "V")$])[Calculer la tension à vide $U_"co"$ de la pile (différence de potentiel à ses bornes).][
     $U_"co" = E_ce("Cu") - E_ce("Zn") = #num(calc.round(E-Cu, digits: 2)) - (#num(calc.round(E-Zn, digits: 2))) = #qty(calc.round(U, digits: 2), "V")$
 ]
 
 // Cahier : −2,12·10² kJ/mol dans la table des réponses et « −eF U » dans le corrigé.
-#question[Calculer l'enthalpie libre de réaction à #quan[25 °C].][
+#question(réponse: [$Delta_r G = #quan[-214 kJ/mol]$])[Calculer l'enthalpie libre de réaction à #quan[25 °C].][
     Deux électrons sont échangés : $Delta_r G = -2 cal(F) U_"co" = -2 times #num("96500") times #num("1.11") = #quan[-214 kJ/mol]$.
 ]

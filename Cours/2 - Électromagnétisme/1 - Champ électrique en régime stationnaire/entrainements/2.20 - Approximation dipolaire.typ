@@ -43,7 +43,7 @@
 )
 
 // Cahier : « en fonction de a et θ ».
-#question[
+#question(réponse: [ⓒ])[
     Laquelle de ces propositions donne l'expression de $"AM" = norm(arrow("AM"))$ au carré en fonction de $a$, $r$ et $theta$ ?
     #choix[$"AM"^2 = r^2 + (a/2)^2 - a r sin(theta)$][$"AM"^2 = r^2 + (a/2)^2 + a r cos(theta)$][$"AM"^2 = r^2 + (a/2)^2 - a r cos(theta)$]
 ][
@@ -52,20 +52,20 @@
 
 On se place dans l'approximation dipolaire, c'est-à-dire loin du doublet de charges : $r >> a$.
 
-#question[
+#question(réponse: [$1/"AM" approx 1/r (1 + (a cos(theta))/(2 r))$])[
     Réaliser un développement limité de $1/"AM"$ à l'ordre 1 en $a slash r$.
 ][
     $1/"AM" = 1/r (1 - (a cos(theta))/r + (a/(2 r))^2)^(-1 slash 2)$. Le terme $(a/(2 r))^2$ est d'ordre 2 : on le néglige. Avec $(1 + epsilon)^alpha approx 1 + alpha epsilon$ quand $epsilon -> 0$,
     $ 1/"AM" approx 1/r (1 + (a cos(theta))/(2 r)) $
 ]
 
-#question[
+#question(réponse: [$1/"BM" approx 1/r (1 - (a cos(theta))/(2 r))$])[
     Même question pour $1/"BM"$.
 ][
     De même, $"BM"^2 = r^2 + (a/2)^2 + a r cos(theta)$, donc $1/"BM" approx 1/r (1 - (a cos(theta))/(2 r))$.
 ]
 
-#question[
+#question(réponse: [$V("M") = (q a cos(theta))/(4 pi epsilon_0 r^2)$])[
     En déduire l'expression du potentiel $V("M")$ dans l'approximation dipolaire.
 ][
     $

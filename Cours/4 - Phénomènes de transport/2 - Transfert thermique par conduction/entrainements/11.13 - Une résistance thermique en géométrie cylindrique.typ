@@ -75,7 +75,7 @@
     température("G2", 4.4, quan[20 °C])
 })
 
-#question[
+#question(réponse: [ⓐ])[
     Parmi les deux montages électriques ci-dessous, lequel correspond au système étudié ?
     #align(center, grid(
         columns: 2,
@@ -91,7 +91,7 @@
 
 #let ratio = 3 / (1.21 - 1)
 // Cahier : « 30,2 °C » figure deux fois, en b et en c.
-#question[
+#question(réponse: [ⓐ])[
     Quelle est la température à l'interface entre les deux isolants ? On prendra $ln(7)/ln(5) approx #num("1.21")$.
     #choix[#quan[25.2 °C]][#quan[30.2 °C]][#quan[35.2 °C]][#quan[40.2 °C]]
 ][

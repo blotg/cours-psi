@@ -11,7 +11,7 @@ $ dv(n, t) = n/T - n^2/(n_c T) $
 où $n_c$ et $T$ sont des constantes strictement positives. Initialement, on a $n(t=0) = n_0$ avec $0 < n_0 < n_c$. Dans ces conditions, à tout instant, on a $n(t) < n_c$. Par ailleurs, la séparation des variables permet d'écrire :
 $ integral_0^t dd(t)/T = t/T = integral_(n_0)^(n(t)) (n_c dd(n))/(n(n_c - n)) $
 
-#question[
+#question(réponse: [$(A, B) = (1, 1)$])[
     Déterminer le couple $(A, B)$ assurant l'égalité $n_c/(n(n_c - n)) = A/n + B/(n_c - n)$.
 ][
     On met les deux termes au même dénominateur :
@@ -19,7 +19,7 @@ $ integral_0^t dd(t)/T = t/T = integral_(n_0)^(n(t)) (n_c dd(n))/(n(n_c - n)) $
     L'égalité est vérifiée pour tout $n$ si $A = 1$ et $B - A = 0$, donc $(A, B) = (1, 1)$.
 ]
 
-#question[
+#question(réponse: [$n(t) = n_c/(1 + (n_c/n_0 - 1) exp(-t/T))$])[
     En déduire l'expression de $n(t)$.
 ][
     $

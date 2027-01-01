@@ -37,7 +37,7 @@
 
         On rappelle qu'en tout point d'un plan de symétrie (respectivement d'antisymétrie) de la distribution, le champ magnétostatique est perpendiculaire (respectivement appartient) à ce plan.
 
-        #question[
+        #question(réponse: [ⓐ, ⓒ et ⓓ])[
             Le plan $(x O y)$ est un plan d'antisymétrie pour la distribution. Quelles sont les propositions correctes ?
             #choix(colonnes: 1)[Le vecteur $ez$ est normal à ce plan.][Au point O, le champ $va(B)$ est selon $plus.minus ez$.][Au point P#sub[1], le champ $va(B)$ appartient à ce plan.][Au point P#sub[3], le champ $va(B)$ appartient à ce plan.]
         ][
@@ -47,14 +47,14 @@
     schéma,
 )
 
-#question[
+#question(réponse: [ⓑ, ⓒ et ⓓ])[
     Le plan $(y O z)$ est un plan de symétrie pour la distribution. Quelles sont les propositions incorrectes ?
     #choix(colonnes: 2)[Le vecteur $ex$ est normal à ce plan.][$va(B)("P"_4) = B_y ("P"_4) ey + B_z ("P"_4) ez$][Au point P#sub[2], le champ $va(B)$ est selon $plus.minus ey$.][$va(B)("O") = B("O") ez$]
 ][
     Réponses ⓑ, ⓒ et ⓓ. En tout point M du plan $(y O z)$, le champ est perpendiculaire à ce plan : $va(B)("M") = B_x ("M") ex$. C'est le cas en O, donc ⓓ est incorrecte. Les points P#sub[2] et P#sub[4] n'appartiennent pas à ce plan : la composante $B_x$ n'y est pas nulle, donc ⓑ et ⓒ sont incorrectes.
 ]
 
-#question[
+#question(réponse: [ⓐ, ⓒ et ⓓ])[
     Quelles sont les propositions incomplètes ou incorrectes ?
     #choix(colonnes: 2)[Le plan $(x O z)$ est un plan d'antisymétrie pour la distribution.][$va(B)("O") = va(0)$][Le champ $va(B)$ est toujours perpendiculaire au plan $(x O z)$.][$va(B)("P"_2) = -va(B)("P"_1)$]
 ][

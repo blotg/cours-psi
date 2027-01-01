@@ -22,13 +22,13 @@
     [
         On considère la distribution de charge ci-contre.
 
-        #question[
+        #question(réponse: [$(O, ex + ey, ez)$, $(O, ex - ey, ez)$ et $(O, ex, ey)$])[
             Quels sont les trois plans de symétrie de la distribution ?
         ][
             Les deux plans contenant une diagonale du carré et l'axe $(O z)$, qui échangent ou conservent des charges de même signe, et le plan qui contient les quatre charges : $(O, ex + ey, ez)$, $(O, ex - ey, ez)$ et $(O, ex, ey)$.
         ]
 
-        #question[
+        #question(réponse: [$(O, ex, ez)$ et $(O, ey, ez)$])[
             Quels sont les deux plans d'antisymétrie de la distribution ?
         ][
             Les deux plans médiateurs des côtés, qui échangent des charges opposées : $(O, ex, ez)$ et $(O, ey, ez)$.

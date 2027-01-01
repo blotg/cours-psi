@@ -46,13 +46,13 @@
         #grid(
             columns: (1fr, 1.2fr, 1fr),
             column-gutter: 1em,
-            question[Pour $x < 0$][
+            question(réponse: [$phi = 0$])[Pour $x < 0$][
                 La spire est hors de la zone de champ : #box($phi = 0$).
             ],
-            question[Pour $x in [0, a]$][
+            question(réponse: [$phi = -B a x$])[Pour $x in [0, a]$][
                 $va(B)$ et $va(n)$ sont de sens opposés, et la partie de la spire où règne le champ a pour aire $a x$ : #box($phi = -B a x$).
             ],
-            question[Pour $x > a$][
+            question(réponse: [$phi = -B a^2$])[Pour $x > a$][
                 Toute la spire est dans la zone de champ : #box($phi = -B a^2$).
             ],
         )

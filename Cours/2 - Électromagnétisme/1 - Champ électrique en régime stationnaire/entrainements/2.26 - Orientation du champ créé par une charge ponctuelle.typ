@@ -32,14 +32,14 @@
     [
         Sur le schéma ci-contre, on trouve trois surfaces équipotentielles générées par une charge ponctuelle placée au centre.
 
-        #question[
+        #question(réponse: [ⓓ])[
             Donner l'orientation du vecteur $grad V$.
             #choix[$etheta$][$-er$][$-etheta$][$er$]
         ][
             Réponse ⓓ. Le gradient est dirigé dans le sens des potentiels croissants, orthogonalement aux équipotentielles. Ici, le potentiel croît de #quan[-8 V] à #quan[-2 V] quand on s'éloigne de la charge.
         ]
 
-        #question[
+        #question(réponse: [ⓑ])[
             Donner l'orientation du vecteur champ électrique $va(E)$.
             #choix[$etheta$][$-er$][$-etheta$][$er$]
         ][

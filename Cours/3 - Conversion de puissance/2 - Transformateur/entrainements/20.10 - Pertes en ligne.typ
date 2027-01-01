@@ -38,10 +38,10 @@ On considèrera par la suite que $u_"i" (t) = u_"s" (t)$, la résistance $R_ell$
 #grid(
     columns: (1fr, 1.3fr),
     column-gutter: 1.5em,
-    question[Donner l'expression de cette puissance.][
+    question(réponse: [$cal(P) = R_ell I_0^2$])[Donner l'expression de cette puissance.][
         La valeur efficace de $i_"s"$ est $I_0$, donc $cal(P) = R_ell I_0^2$.
     ],
-    question[Donner l'expression de la puissance moyenne $cal(P)_"i"$ absorbée par l'installation.][
+    question(réponse: [$cal(P)_"i" = U_0 I_0 cos(phi)$])[Donner l'expression de la puissance moyenne $cal(P)_"i"$ absorbée par l'installation.][
         $U_0$ et $I_0$ sont les valeurs efficaces, donc $cal(P)_"i" = U_0 I_0 cos(phi)$.
     ],
 )
@@ -50,6 +50,6 @@ On en déduit que la puissance dissipée par effet Joule s'exprime ainsi : $cal(
 
 On place en sortie de la source un transformateur permettant d'élever la tension de #quan[230 V] à #quan[400 kV].
 
-#question[De quel facteur la puissance dissipée par effet Joule est-elle réduite ?][
+#question(réponse: [$((#num("400e3"))/230)^2 = #num(calc.pow(400e3 / 230, 2), chiffres: 2)$])[De quel facteur la puissance dissipée par effet Joule est-elle réduite ?][
     À puissance $cal(P)_"i"$ et facteur de puissance fixés, $cal(P)$ est inversement proportionnelle à $U_0^2$. Elle est donc réduite d'un facteur $((#num("400e3"))/230)^2 = #num(calc.pow(400e3 / 230, 2), chiffres: 2)$.
 ]

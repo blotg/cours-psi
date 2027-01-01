@@ -73,7 +73,7 @@
     circuit-magnétique,
 )
 
-#question[
+#question(réponse: [$B approx #qty(B, "T", chiffres: 1)$])[
     Calculer avec un chiffre significatif la valeur du champ magnétostatique au sein du solénoïde.
 ][
     $ B = mu_0 mu_r (N I)/ell = 4 pi times 10^(-7) thin #unit("H/m") times #num("4000") times (#num("1000") times #quan[0.2 A])/#quan[2.5 m] approx #qty(B, "T", chiffres: 1) $
@@ -81,14 +81,14 @@
 
 // Cahier : φ = NBS (4·10² Wb), qui compte N fois le flux d'une spire. La
 // conservation du flux porte sur le flux à travers une section : φ = BS.
-#question[
+#question(réponse: [$phi = #qty(φ, "Wb", chiffres: 2)$])[
     Le flux magnétostatique à travers $(S)$, section de la colonne de gauche, s'exprime comme $phi = B S$. Calculer $phi$.
 ][
     $ phi = B a^2 = #qty(B, "T", chiffres: 1) times (#quan[0.2 m])^2 = #qty(φ, "Wb", chiffres: 2) $
 ]
 
 // Cahier : 3·10² Wb.
-#question[
+#question(réponse: [$phi_1 = #qty(0.75 * φ, "Wb", chiffres: 2)$])[
     Sachant que le flux $phi_2$ traversant $(S_2)$ vérifie $4 phi_2 = phi$, calculer le flux $phi_1$ traversant $(S_1)$.
 ][
     Le champ magnétique est à flux conservatif et il est guidé par le circuit : le flux qui monte par la colonne de gauche redescend par les deux autres. Donc $phi = phi_1 + phi_2$, soit

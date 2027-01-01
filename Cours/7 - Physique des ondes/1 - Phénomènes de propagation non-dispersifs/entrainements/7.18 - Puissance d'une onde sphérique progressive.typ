@@ -16,16 +16,16 @@ $ va(E)(r, t) = a/r cos(omega t - k r) etheta quad "et" quad va(B)(r, t) = a/(c 
 #grid(
     columns: (0.85fr, 1fr),
     column-gutter: 1em,
-    question[Calculer le vecteur de Poynting.][
+    question(réponse: [$va(Pi) = (epsilon_0 c a^2)/r^2 cos^2(omega t - k r) er$])[Calculer le vecteur de Poynting.][
         Comme $mu_0 epsilon_0 c^2 = 1$,
         $ va(Pi) = (va(E) and va(B))/mu_0 & = a^2/(mu_0 c r^2) cos^2(omega t - k r) etheta and ephi \ & = (epsilon_0 c a^2)/r^2 cos^2(omega t - k r) er $
     ],
-    question[Calculer la densité volumique d'énergie électromagnétique.][
+    question(réponse: [$w_"em" = (epsilon_0 a^2)/r^2 cos^2(omega t - k r)$])[Calculer la densité volumique d'énergie électromagnétique.][
         $ w_"em" & = (epsilon_0 E^2)/2 + B^2/(2 mu_0) \ & = ((epsilon_0 a^2)/(2 r^2) + a^2/(2 mu_0 c^2 r^2)) cos^2(omega t - k r) \ & = (epsilon_0 a^2)/r^2 cos^2(omega t - k r) $
     ],
 )
 
-#question[
+#question(réponse: [$P = 4 pi epsilon_0 c a^2 cos^2(omega t - k r)$])[
     Calculer la puissance rayonnée $P = integral.double va(Pi) dot va(dd(S))$ à travers une sphère de centre O et de rayon $r$.
 ][
     Sur la sphère, $va(dd(S)) = r^2 sin(theta) dd(theta) dd(phi) er$ et $Pi$ ne dépend ni de $theta$ ni de $phi$, donc

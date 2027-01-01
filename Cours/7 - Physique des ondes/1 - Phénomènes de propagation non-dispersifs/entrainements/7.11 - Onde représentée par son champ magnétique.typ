@@ -13,7 +13,7 @@ On étudie une onde électromagnétique dont le champ magnétique s'écrit $va(B
 // Le graphe est centré sur la lettre de la proposition.
 #let graphe(..args) = box(baseline: 50%, profil(..args))
 
-#question[
+#question(réponse: [ⓐ])[
     Choisir la représentation qui convient :
     #choix(
         graphe($B_y (x, t_0)$, u => calc.exp(-calc.pow((u - 0.5) / 0.2, 2))),

@@ -36,10 +36,10 @@ Exprimer les rapports suivants en fonction du rapport de transformation $m$.
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[$display(u_2/u_1)$][
+            question(réponse: [$u_2/u_1 = -m$])[$display(u_2/u_1)$][
                 $u_2$ est dirigée vers la borne homologue, mais pas $u_1$ : $u_2/u_1 = -m$.
             ],
-            question[$display(i_2/i_1)$][
+            question(réponse: [$i_2/i_1 = -1/m$])[$display(i_2/i_1)$][
                 Ni $i_1$ ni $i_2$ ne sont dirigés vers les bornes homologues : $i_2/i_1 = -1/m$.
             ],
         )
@@ -54,10 +54,10 @@ Exprimer les rapports suivants en fonction du rapport de transformation $m$.
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[$display(u_2/u_1)$][
+            question(réponse: [$u_2/u_1 = m$])[$display(u_2/u_1)$][
                 $u_1$ et $u_2$ sont dirigées vers les bornes homologues : $u_2/u_1 = m$.
             ],
-            question[$display(i_2/i_1)$][
+            question(réponse: [$i_2/i_1 = 1/m$])[$display(i_2/i_1)$][
                 $i_2$ entre par le bas, donc par la borne homologue, mais pas $i_1$ : $i_2/i_1 = 1/m$.
             ],
         )

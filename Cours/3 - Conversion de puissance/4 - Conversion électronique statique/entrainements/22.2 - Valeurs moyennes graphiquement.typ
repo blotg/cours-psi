@@ -30,21 +30,21 @@
 Déterminer la valeur moyenne des signaux $T$-périodiques suivants.
 
 #set par(justify: false)
-#let cas(graphe, corrigé) = question[#box(baseline: 100% - 1em, graphe)][#corrigé]
+#let cas(graphe, réponse, corrigé) = question(réponse: réponse)[#box(baseline: 100% - 1em, graphe)][#corrigé]
 #grid(
     columns: (1fr, 1.35fr, 1fr, 1fr),
     column-gutter: 0.6em,
-    cas(graphe-u)[
+    cas(graphe-u)[$mean(u(t)) = alpha E$][
         $ mean(u(t)) & = cal(A)/T = (E alpha T)/T \ & = alpha E $
     ],
-    cas(graphe-v)[
+    cas(graphe-v)[$mean(v(t)) = 0$][
         $ mean(v(t)) & = ((1 - alpha) E alpha T - alpha E (T - alpha T))/T \ & = 0 $
     ],
-    cas(graphe-i)[
+    cas(graphe-i)[$mean(i(t)) = I/2$][
         L'aire est celle de deux triangles de hauteur $I$ et de bases $alpha T$ et $T - alpha T$ :
         $ mean(i(t)) = 1/T times (I T)/2 = I/2 $
     ],
-    cas(graphe-j)[
+    cas(graphe-j)[$mean(j(t)) = (I_1 + I_2)/2$][
         On ajoute à celle de deux triangles de hauteur $I_1 - I_2$ l'aire d'un rectangle de hauteur $I_2$ :
         $ mean(j(t)) & = I_2 + (I_1 - I_2)/2 \ & = (I_1 + I_2)/2 $
     ],

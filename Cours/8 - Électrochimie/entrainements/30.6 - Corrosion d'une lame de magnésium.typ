@@ -43,32 +43,32 @@
 
 Le but de l'exercice est de déterminer si le magnésium métallique est susceptible d'être corrodé par une solution aqueuse acidifiée de $"pH" = 4$.
 
-#question[
+#question(réponse: [$E(cpl("Mg^2+", "Mg")) = E^circ (cpl("Mg^2+", "Mg")) + #num("0.03") log(["Mg"^(2+)]/C^circ)$])[
     Exprimer le potentiel de Nernst $E(cpl("Mg^2+", "Mg"))$ en fonction du potentiel standard $E^circ (cpl("Mg^2+", "Mg"))$ et de #ce("[Mg^2+]").
 ][
     Deux électrons sont échangés : $E(cpl("Mg^2+", "Mg")) = E^circ (cpl("Mg^2+", "Mg")) + #num("0.03") log(["Mg"^(2+)]/C^circ)$.
 ]
 
-#question[
+#question(réponse: [$E(cpl("Mg^2+", "Mg")) = #quan[-2.55 V]$])[
     On donne $E^circ (cpl("Mg^2+", "Mg")) = #quan[-2.37 V]$ et $ce("[Mg^2+]") = #quan[1e-6 mol/L]$. Calculer sa valeur numérique.
 ][
     $E(cpl("Mg^2+", "Mg")) = #num("-2.37") + #num("0.03") times (-6) = #quan[-2.55 V]$
 ]
 
-#question[
+#question(réponse: [$E(cpl("H+", "H2")) = E^circ (cpl("H+", "H2")) - #num("0.06") "pH" - #num("0.03") log(p_ce("H2")/p^circ)$])[
     Exprimer le potentiel de Nernst $E(cpl("H+", "H2"))$ en fonction du potentiel standard $E^circ (cpl("H+", "H2"))$, du pH et de la pression partielle en dihydrogène $p_ce("H2")$.
 ][
     La demi-équation est #ce("2 H+ + 2 e^- = H2"), donc
     $ E(cpl("H+", "H2")) = E^circ (cpl("H+", "H2")) + #num("0.06")/2 log(((ce("[H+]")\/C^circ)^2)/(p_ce("H2")\/p^circ)) = E^circ (cpl("H+", "H2")) - #num("0.06") "pH" - #num("0.03") log(p_ce("H2")/p^circ) $
 ]
 
-#question[
+#question(réponse: [$E(cpl("H+", "H2")) = #quan[-0.24 V]$])[
     On rappelle $E^circ (cpl("H+", "H2")) = #quan[0 V]$ et on suppose $p_ce("H2") = #quan[1 bar]$. Calculer sa valeur numérique.
 ][
     $E(cpl("H+", "H2")) = 0 - #num("0.06") times 4 - 0 = #quan[-0.24 V]$
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Le surpotentiel cathodique du couple #cpl("H+", "H2") sur une électrode de magnésium est de l'ordre de #quan[-0.1 V]. Parmi les diagrammes intensité-potentiel représentés ci-dessous, lequel correspond à la situation étudiée ?
     #grid(
         columns: (1fr,) * 4,
@@ -104,7 +104,7 @@ Le but de l'exercice est de déterminer si le magnésium métallique est suscept
     - Un courant d'oxydation est positif et un courant de réduction est négatif. Cela élimine ⓒ et ⓓ. L'intensité est d'ailleurs toujours une fonction croissante du potentiel, ce qui n'est pas le cas en ⓒ.
 ]
 
-#question[
+#question(réponse: [Elle sera corrodée])[
     En cherchant sur le diagramme courant-potentiel s'il existe un éventuel potentiel de corrosion, déterminer si la lame de magnésium sera corrodée.
 ][
     #grid(

@@ -23,10 +23,10 @@ L'inducteur avance à la vitesse $V$ : on a $x = V t - alpha$, où $alpha$ est u
 #grid(
     columns: (0.7fr, 1fr),
     column-gutter: 1em,
-    question[$F$][
+    question(réponse: [$F = K'' I I_e k sin(omega t - k x)$])[$F$][
         $ F = lr(pdv(cal(E)_"mag", x) \))_i = K'' I I_e k sin(omega t - k x) $
     ],
-    question[$mean(F)$][
+    question(réponse: [$mean(F) = 0$ si $omega != k V$ ; $mean(F) = K'' I I_e k sin(k alpha)$ si $omega = k V$])[$mean(F)$][
         // Cahier : sin((ω − kV)t − α), et donc sin(α) dans le résultat ; or
         // kx = kVt − kα, et α est une distance.
         On remplace $x$ : $F = K'' I I_e k sin((omega - k V) t + k alpha)$.

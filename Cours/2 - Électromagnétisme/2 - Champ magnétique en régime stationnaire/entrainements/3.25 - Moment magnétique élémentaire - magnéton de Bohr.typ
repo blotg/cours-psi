@@ -41,7 +41,7 @@
 
         On donne $e = #quan[1.602e-19 C]$, $m_e = #quan[9.11e-31 kg]$ et la constante de Planck $h = #quan[6.63e-34 J s]$.
 
-        #question[
+        #question(réponse: [ⓓ])[
             En considérant que l'électron définit une boucle de courant circulaire (une spire), comment s'exprime l'intensité $I$ correspondante (voir schéma pour l'orientation) ?
             #choix[$I = e T$][$I = e slash T$][$I = -e T$][$I = -e slash T$]
         ][
@@ -51,19 +51,19 @@
     orbite,
 )
 
-#question[
+#question(réponse: [$va(m) = -e/T pi r^2 ez$])[
     De loin, le système est équivalent à un dipôle magnétique de moment magnétique $va(m) = I va(S)$, avec $va(S)$ le vecteur surface de la spire. Donner l'expression de $va(m)$ en fonction de $e$, $T$, $r$ et $ez$.
 ][
     La spire a pour aire $pi r^2$. D'après la règle de la main droite et l'orientation choisie pour $I$, sa normale est $ez$ : $va(S) = pi r^2 ez$. Donc $va(m) = -e/T pi r^2 ez$.
 ]
 
-#question[
+#question(réponse: [$gamma = -e/(2 m_e)$])[
     Le moment cinétique de l'électron par rapport au noyau (point O) est $va(sigma) = (2 m_e)/T va(S)$. Montrer alors que $va(m) = gamma va(sigma)$, avec $gamma$ le rapport gyromagnétique de l'électron à exprimer en fonction de $e$ et $m_e$.
 ][
     $va(S) = T/(2 m_e) va(sigma)$, donc $va(m) = -e/T va(S) = -e/(2 m_e) va(sigma)$. On identifie $gamma = -e/(2 m_e)$.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     La quantification du moment cinétique $norm(va(sigma)) = n planck$, avec $n in NN^*$ et $planck = h/(2 pi)$, conduit à définir un moment magnétique élémentaire $mu_B$ (magnéton de Bohr). Indiquer alors la ou les propositions correctes.
     #choix[$mu_B = planck gamma$][$mu_B = (e planck)/(2 m_e)$][$mu_B = #quan[9.28e-24 N m]$]
 ][

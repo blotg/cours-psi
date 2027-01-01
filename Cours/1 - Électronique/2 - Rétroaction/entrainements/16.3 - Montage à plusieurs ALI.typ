@@ -52,14 +52,14 @@
     [
         On considère le montage amplificateur d'instrumentation suivant, dans lequel tous les ALI sont considérés comme idéaux.
 
-        #question[
+        #question(réponse: [ⓑ])[
             Pourquoi n'est-il pas intéressant d'écrire la loi des nœuds en B ?
             #choix(colonnes: 1)[L'intensité de sortie de l'ALI est nulle.][L'intensité de sortie de l'ALI est inconnue.][La sortie de l'ALI est reliée à la masse.]
         ][
             Réponse ⓑ. La loi des nœuds en B ferait intervenir cette intensité, qui dépend du reste du circuit.
         ]
 
-        #question[
+        #question(réponse: [$i_2 + i_4 = 0$])[
             Exprimer la loi des nœuds en termes d'intensité au point A en fonction des courants donnés sur le schéma.
         ][
             Les courants d'entrée d'un ALI idéal sont nuls, donc $i_1 = i_3 = 0$. Il reste $i_2 + i_4 = 0$.
@@ -68,20 +68,20 @@
     schéma,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     En appliquant la loi d'Ohm, quelle égalité obtient-on ?
     #choix[$(V_"B" - V_"A")/R + V_"A"/R' = 0$][$(V_"A" - V_"B")/R + V_"A"/R' = 0$][$(v_1 - v_"s")/R + (V_"C" - V_"A")/R' = 0$][$(V_"A" - V_"B")/R' + V_"A"/R = 0$]
 ][
     Réponse ⓑ. $i_2 = (V_"B" - V_"A")/R$ et $i_4 = -V_"A"/R'$ : on les reporte dans $i_2 + i_4 = 0$ et on change le signe.
 ]
 
-#question[
+#question(réponse: [$i_5 + i_6 = 0$])[
     Exprimer la loi des nœuds en termes d'intensité au point C en fonction des courants donnés sur le schéma.
 ][
     Le courant d'entrée $i_7$ est nul, donc $i_5 + i_6 = 0$.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     En utilisant la loi d'Ohm, quelle égalité obtient-on ?
     #choix(colonnes: 2)[$(V_"C" - V_"S")/R + (V_"B" - V_"C")/R = 0$][$(V_"C" - V_"A")/(2R) + (V_"C" - V_"S")/R = 0$][$2V_"C" = V_"B" + V_"S"$][$(V_"C" - V_"S")/R + (V_"C" - V_"B")/R + (V_"C" - V_"A")/R = 0$]
 ][

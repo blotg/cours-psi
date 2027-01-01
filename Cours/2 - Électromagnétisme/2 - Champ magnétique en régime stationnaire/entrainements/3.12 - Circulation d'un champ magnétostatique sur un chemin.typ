@@ -71,14 +71,14 @@ La circulation $cal(C) = integral_((Gamma)) va(B) dot va(dd(ell))$ du champ magn
     row-gutter: 0.6em,
     align: (x, y) => if y == 0 { center } else { left },
     schéma-a, schéma-b, schéma-c,
-    question[][
+    question(réponse: [$cal(C) = 4 B d$])[][
         Le chemin AB est perpendiculaire aux lignes de champ : $cal(C)_"AB" = 0$.
 
         Le chemin BC leur est parallèle et de même sens, sur une longueur $4 d$ : $cal(C)_"BC" = 4 B d$.
 
         Donc $cal(C) = 4 B d$.
     ],
-    question[][
+    question(réponse: [$cal(C) = -2 B d$])[][
         Seule compte la projection du chemin sur la direction du champ, dirigé vers la gauche.
 
         De A à B, on avance de $8 d$ vers la droite : $cal(C)_"AB" = -8 B d$.
@@ -87,7 +87,7 @@ La circulation $cal(C) = integral_((Gamma)) va(B) dot va(dd(ell))$ du champ magn
 
         Donc $cal(C) = -2 B d$.
     ],
-    question[][
+    question(réponse: [$cal(C) = (7 pi)/2 B d$])[][
         Le chemin AB est un demi-cercle de rayon $7/2 d$, parcouru dans le sens du champ : $cal(C)_"AB" = (7 pi)/2 B d$.
 
         Le chemin BC est perpendiculaire aux lignes de champ : $cal(C)_"BC" = 0$.

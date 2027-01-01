@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓐ])[
     Quelle expression est homogène à une norme $B$ de champ magnétique si $I$ est une intensité électrique, $N$ un nombre de spires, $S$ une surface et $L$ une inductance ?
     #choix[$B = (L I)/(N S)$][$B = (L S)/(N I)$][$B = (N S)/(L I)$][$B = (N L)/(I S)$]
 ][

@@ -41,7 +41,7 @@ On considère la combustion de l'éthanol #ce("C2H5OH(l)"), supposée adiabatiqu
     [$C_(P,m)^circ$ (#unit("J/K/mol"))], num("111"), num("29.9"), num("37.1"), num("33.6"),
 ))
 
-#question[
+#question(réponse: [ⓒ et ⓓ])[
     Parmi les affirmations, indiquer celles qui sont correctes.
     #choix(colonnes: 1)[Lors d'une transformation monobare, la pression du système est constante à tout instant.][Lors d'une transformation adiabatique, la température du système est constante à tout instant.][Lors d'une transformation adiabatique, le système n'échange pas de chaleur.][#sur-deux-lignes[Pour une transformation adiabatique et monobare sans travail autre que celui des forces de pression, la variation d'enthalpie du système est nulle : $Delta H = 0$.]]
 ][
@@ -54,7 +54,7 @@ On considère la combustion de l'éthanol #ce("C2H5OH(l)"), supposée adiabatiqu
     columns: (1fr, auto),
     column-gutter: 1em,
     [
-        #question[
+        #question(réponse: [Étape (1) : $Delta H_"chi"$ ; étape (2) : $Delta H_"phy"$])[
             On décompose la transformation précédente en deux étapes :
             - une étape chimique isobare et isotherme d'avancement $xi$ dont la variation d'enthalpie est notée $Delta H_"chi"$ ;
             - une étape physique isobare et isoavancement durant laquelle la température varie et dont la variation d'enthalpie est notée $Delta H_"phy"$.
@@ -63,7 +63,7 @@ On considère la combustion de l'éthanol #ce("C2H5OH(l)"), supposée adiabatiqu
             L'étape (1) fait passer des réactifs aux produits sans variation de température : sa variation d'enthalpie est $Delta H_"chi"$. L'étape (2) fait passer la température de $T_i$ à $T_f$ sans modifier l'avancement : sa variation d'enthalpie est $Delta H_"phy"$.
         ]
 
-        #question[
+        #question(réponse: [$Delta H_"chi" = n_0 Delta_r H^circ$])[
             Exprimer $Delta H_"chi"$ en fonction de l'enthalpie standard de réaction $Delta_r H^circ$ et de $n_0$. On pourra s'aider d'une analyse dimensionnelle.
         ][
             L'éthanol est entièrement consommé, donc $xi = n_0$ et $Delta H_"chi" = n_0 Delta_r H^circ$.
@@ -72,20 +72,20 @@ On considère la combustion de l'éthanol #ce("C2H5OH(l)"), supposée adiabatiqu
     cycle,
 )
 
-#question[
+#question(réponse: [$Delta H_"phy" = (3 C_(P,m)^circ (ce("H2O(g)")) + 2 C_(P,m)^circ (ce("CO2(g)"))) n_0 (T_f - T_i)$])[
     Exprimer $Delta H_"phy"$ en fonction de $T_i$, $T_f$, $n_0$ et des capacités thermiques molaires $C_(P,m)^circ$.
 ][
     Seuls les produits sont chauffés :
     $ Delta H_"phy" = integral_(T_i)^(T_f) C_P dd(T) = (3 C_(P,m)^circ (ce("H2O(g)")) + 2 C_(P,m)^circ (ce("CO2(g)"))) n_0 (T_f - T_i) $
 ]
 
-#question[
+#question(réponse: [$Delta H = Delta H_"phy" + Delta H_"chi"$])[
     Établir la relation entre $Delta H$, $Delta H_"phy"$ et $Delta H_"chi"$.
 ][
     L'enthalpie est une fonction d'état : $Delta H = Delta H_"phy" + Delta H_"chi"$.
 ]
 
-#question[
+#question(réponse: [$T_f = #quan[7088 °C]$])[
     Exprimer puis calculer $T_f$ en #unit("°C").
 ][
     La transformation est adiabatique et monobare, donc $Delta H = 0$, soit $Delta H_"phy" = -Delta H_"chi"$. On en déduit

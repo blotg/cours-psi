@@ -37,7 +37,7 @@
 ]
 avec $alpha$ et $sigma$ deux constantes positives telles que $sigma R_2 > alpha R_1^3 slash 3$.
 
-#question[
+#question(réponse: [ⓐ])[
     Laquelle de ces courbes décrit l'évolution de $E_r$ en fonction de $r$ ?
     #align(center, grid(
         columns: 4,

@@ -31,11 +31,11 @@
     [
         Le graphe ci-contre présente les courbes anodiques des couples #cpl("O2", "H2O") et #cpl("Cl2", "Cl^-"). Le solvant est l'eau.
 
-        #question[Quelle est la réaction associée à la courbe #rond(1) ?][
+        #question(réponse: [#ce("2 Cl^- -> Cl2 + 2 e^-")])[Quelle est la réaction associée à la courbe #rond(1) ?][
             Le courant est positif : c'est une oxydation. Il y a un palier de diffusion, donc ce ne peut pas être l'oxydation du solvant. C'est #ce("2 Cl^- -> Cl2 + 2 e^-").
         ]
 
-        #question[Quelle est la réaction associée à la courbe #rond(2) ?][
+        #question(réponse: [#ce("2 H2O -> O2 + 4 H+ + 4 e^-")])[Quelle est la réaction associée à la courbe #rond(2) ?][
             L'autre oxydation possible est celle de l'eau, le solvant. On n'observe d'ailleurs pas de palier de diffusion. C'est #ce("2 H2O -> O2 + 4 H+ + 4 e^-").
         ]
     ],

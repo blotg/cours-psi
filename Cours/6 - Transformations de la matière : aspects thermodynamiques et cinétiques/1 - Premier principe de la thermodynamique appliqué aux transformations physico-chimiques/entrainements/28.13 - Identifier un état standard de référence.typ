@@ -7,7 +7,7 @@
     lettres: false,
 )
 
-#question[
+#question(réponse: [ⓐ, ⓒ, ⓔ et ⓕ])[
     Parmi les corps ci-dessous, quels sont les corps simples dans leur état standard de référence à #quan[298 K] ?
     #choix[#ce("O2(g)")][#ce("H2(l)")][#ce("N2(g)")][#ce("Fe(l)")][#ce("C(s)")][#ce("I2(s)")][#ce("CO2(g)")][#ce("H2O(g)")]
 ][

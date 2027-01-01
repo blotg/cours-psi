@@ -35,7 +35,7 @@ On considère une alimentation de pulsation $omega = #quan[1.0e4 rad/s]$ et de t
     }
 })
 
-#question[
+#question(réponse: [ⓑ])[
     Une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'inductance #quan[2.0 mH].
     #choix(
         RLC(1, -1, L: (place: 85%), φ: 0.75),
@@ -47,7 +47,7 @@ On considère une alimentation de pulsation $omega = #quan[1.0e4 rad/s]$ et de t
     Réponse ⓑ. L'intensité dans la résistance, $U/R = #quan[10 A]$, est en phase avec $U$. L'intensité dans la bobine, $U/(L omega) = #quan[5.0 A]$, est en retard de $pi/2$ sur $U$.
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     Une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'inductance #quan[2.0 mH] suivie d'un condensateur $C$ de capacité #quan[10 uF] également en parallèle.
     #choix(
         RLC(2, -2, c: 1, L: (place: 38%), C: (place: 30%)),

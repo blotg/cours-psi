@@ -44,13 +44,13 @@
 
         Pour une boucle orientée $(cal(C))$, de surface $S$, parcourue par un courant $I$, on rappelle le moment magnétique associé $va(cal(M)) = I S va(n)$ où $va(n)$ est le vecteur unitaire normal à la surface, orienté en cohérence avec l'orientation de $(cal(C))$.
 
-        #question[
+        #question(réponse: [$I = -(e omega)/(2 pi)$])[
             Exprimer l'intensité $I$ de cette boucle de courant créée par le mouvement de l'électron en fonction des grandeurs $e$ et $omega$.
         ][
             La charge $-e$ passe une fois par période $T = (2 pi)/omega$, donc $I = (-e)/T = -(e omega)/(2 pi)$.
         ]
 
-        #question[
+        #question(réponse: [$va(cal(M)) = -(e omega)/2 R^2 ez$])[
             En déduire le moment magnétique $va(cal(M))$ associé à cette boucle de courant en fonction des grandeurs $e$, $omega$, $R$ et du vecteur unitaire $ez$.
         ][
             La surface de la boucle vaut $S = pi R^2$ et sa normale est $va(n) = ez$, donc $va(cal(M)) = -(e omega)/2 R^2 ez$.

@@ -36,21 +36,21 @@ Associer chacun des énoncés suivants au circuit électrique correspondant.
 #choix(colonnes: 1)[Une lampe modélisée par une résistance $R$ est alimentée par une dynamo, c'est-à-dire une machine à courant continu en fonctionnement générateur.][Un moteur à courant continu est alimenté par un générateur idéal.][L'induit d'une machine à courant continu en fonctionnement générateur est laissé en circuit ouvert.][L'arbre d'une machine à courant continu est entrainé, son induit étant court-circuité.]
 
 #set par(justify: false)
-#let cas(schéma, corrigé) = question[#box(baseline: 100% - 1em, schéma)][#corrigé]
+#let cas(schéma, réponse, corrigé) = question(réponse: réponse)[#box(baseline: 100% - 1em, schéma)][#corrigé]
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
     row-gutter: 0.6em,
-    cas(induit(charge: "fil", u: $U = 0$))[
+    cas(induit(charge: "fil", u: $U = 0$))[ⓓ][
         Réponse ⓓ. La force électromotrice suggère un fonctionnement générateur. La machine est court-circuitée.
     ],
-    cas(induit(i: $I = 0$))[
+    cas(induit(i: $I = 0$))[ⓒ][
         Réponse ⓒ. La force électromotrice suggère un fonctionnement générateur. La machine est laissée en circuit ouvert.
     ],
-    cas(induit(charge: $R$))[
+    cas(induit(charge: $R$))[ⓐ][
         Réponse ⓐ. La force électromotrice suggère un fonctionnement générateur. La machine est connectée à un résistor de résistance $R$.
     ],
-    cas(induit(source: $U$, charge: "source", u: $E_"cem"$, bobine-avant: true))[
+    cas(induit(source: $U$, charge: "source", u: $E_"cem"$, bobine-avant: true))[ⓑ][
         Réponse ⓑ. La force contre-électromotrice suggère un fonctionnement moteur. La machine est alimentée par une source de tension $U$.
     ],
 )

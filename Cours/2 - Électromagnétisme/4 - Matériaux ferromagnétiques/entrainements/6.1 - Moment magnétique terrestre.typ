@@ -52,20 +52,20 @@
     terre,
 )
 
-#question[
+#question(réponse: [ⓑ])[
     Le moment magnétique terrestre est dirigé du nord géographique vers le sud. En adoptant la notation $va(cal(M)) = cal(M) ez$, $cal(M)$ est-il :
     #choix[positif ?][négatif ?]
 ][
     Réponse ⓑ. Le vecteur $ez$ est dirigé du sud vers le nord, donc $cal(M) = va(cal(M)) dot ez < 0$.
 ]
 
-#question[
+#question(réponse: [$norm(va(B)) = (mu_0 abs(cal(M)))/(4 pi R_T^3) sqrt(4 cos^2 theta_P + sin^2 theta_P)$])[
     Exprimer la norme du champ magnétique à Paris en fonction de $cal(M)$, $mu_0$, $theta_P$ et $R_T$.
 ][
     $ norm(va(B)) = sqrt(B_r^2 + B_theta^2 + B_phi^2) = (mu_0 abs(cal(M)))/(4 pi R_T^3) sqrt(4 cos^2 theta_P + sin^2 theta_P) $
 ]
 
-#question[
+#question(réponse: [$cal(M) = #qty(moment, "A m^2", chiffres: 2)$])[
     En déduire la valeur de $cal(M)$ d'après la mesure de $B_T$.
 ][
     $cal(M)$ est négatif, donc
@@ -73,7 +73,7 @@
 ]
 
 // Cahier : pas de réponse à cette question.
-#question[
+#question(réponse: [Un résultat proche de #qty(moment, "A m^2", chiffres: 1)])[
     Prenez votre téléphone et trouvez une application qui permette de mesurer le champ magnétique terrestre à l'endroit exact où vous vous trouvez. On peut considérer que le rayon terrestre est le même chez vous qu'à Paris. Calculez $cal(M)$ à partir de vos valeurs.
 ][
     Dans l'expression précédente, on remplace $B_T$ par sa propre mesure et $theta_P$ par l'angle $theta = #quan[90 °] - "latitude"$ du lieu. On doit retrouver un résultat proche de #qty(moment, "A m^2", chiffres: 1), puisque $cal(M)$ ne dépend pas du lieu de la mesure.

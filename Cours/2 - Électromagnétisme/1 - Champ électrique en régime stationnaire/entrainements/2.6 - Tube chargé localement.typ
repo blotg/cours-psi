@@ -31,7 +31,7 @@
     [
         Un tube conducteur d'axe $(O z)$ possède une densité surfacique de charge $sigma(theta) = sigma_0 cos(theta)$, avec $sigma_0$ une constante et $theta$ l'angle des coordonnées cylindriques $(r, theta, z)$.
 
-        #question[
+        #question(réponse: [ⓑ])[
             Comment s'exprime l'aire d'un élément de surface $dd(S)$ du tube ?
             #choix[$dd(r) dd(z)$][$R dd(theta) dd(z)$][$R sin(theta) dd(theta) dd(z)$][$R dd(r) dd(theta)$]
         ][
@@ -41,7 +41,7 @@
     tube,
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Comment s'exprime la charge totale $Q$ portée par le tube ?
     #choix(
         colonnes: 2,
@@ -50,7 +50,7 @@
     Réponse ⓒ. On intègre $sigma dd(S)$ sur tout le tube : $theta$ varie de 0 à $2 pi$ et $z$ de 0 à $H$.
 ]
 
-#question[
+#question(réponse: [$Q = 0$])[
     À l'aide du calcul d'une intégrale, déterminer la charge totale $Q$.
 ][
     $ Q = sigma_0 R H integral_0^(2 pi) cos(theta) dd(theta) = sigma_0 R H [sin(theta)]_0^(2 pi) = 0 $

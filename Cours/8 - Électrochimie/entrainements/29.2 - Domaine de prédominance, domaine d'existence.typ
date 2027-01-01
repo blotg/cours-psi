@@ -39,11 +39,11 @@
         La courbe intensité-potentiel du couple #cpl("Cu^2+", "Cu") est donnée ci-contre. Cette courbe délimite deux domaines :
         #choix[Domaine du réducteur][Domaine de l'oxydant]
 
-        #question[À quel domaine correspond le domaine #rond(1) ?][
+        #question(réponse: [ⓐ])[À quel domaine correspond le domaine #rond(1) ?][
             Réponse ⓐ. Le domaine #rond(1) est du côté des potentiels faibles : c'est celui du réducteur.
         ]
 
-        #question[À quel domaine correspond le domaine #rond(2) ?][
+        #question(réponse: [ⓑ])[À quel domaine correspond le domaine #rond(2) ?][
             Réponse ⓑ. Le domaine #rond(2) est du côté des potentiels élevés : c'est celui de l'oxydant.
         ]
     ],
@@ -54,10 +54,10 @@ Au niveau de la courbe $i(E)$ sont indiqués les éléments $A$ et $B$ réagissa
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[Quelle est l'espèce $A$ ?][
+    question(réponse: [#ce("Cu")])[Quelle est l'espèce $A$ ?][
         $A$ appartient au domaine du réducteur : c'est #ce("Cu").
     ],
-    question[Quelle est l'espèce $B$ ?][
+    question(réponse: [#ce("Cu^2+")])[Quelle est l'espèce $B$ ?][
         $B$ appartient au domaine de l'oxydant : c'est #ce("Cu^2+").
     ],
 )

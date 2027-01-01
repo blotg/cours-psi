@@ -38,13 +38,13 @@ Attribuer à chaque potentiel électrique une courbe.
 #grid(
     columns: (1fr, 1.35fr, 1fr),
     column-gutter: 1em,
-    question[$V_"a"$][
+    question(réponse: [Courbe 3])[$V_"a"$][
         Courbe 3. Le potentiel s'annule en $r = r_0$, est positif pour $r < r_0$ et négatif pour $r > r_0$. Il décroit de moins en moins vite.
     ],
-    question[$V_"b"$][
+    question(réponse: [Courbe 1])[$V_"b"$][
         Courbe 1. Pour $r <= R$, c'est une parabole tournée vers les valeurs négatives ; pour $r >= R$, une branche d'hyperbole, toujours positive. Les deux expressions prennent la même valeur en $r = R$ : la fonction est continue.
     ],
-    question[$V_"c"$][
+    question(réponse: [Courbe 2])[$V_"c"$][
         Courbe 2. Le potentiel est une fonction affine décroissante de $x$ : c'est la seule droite.
     ],
 )

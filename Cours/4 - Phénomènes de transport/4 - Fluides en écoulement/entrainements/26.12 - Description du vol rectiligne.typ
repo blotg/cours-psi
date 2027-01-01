@@ -74,7 +74,7 @@ Les questions suivantes s'appuient sur les deux figures ci-dessous :
     text(9pt)[*Figure 1* – Divers axes pour un vol rectiligne], text(9pt)[*Figure 2* – Quatre angles],
 )
 
-#question[
+#question(réponse: [$va(u_3)$])[
     On considère qu'il n'y a pas de vent. Identifier, sur la figure 1, le vecteur donnant la direction du vent relatif (vitesse de l'air par rapport à l'avion).
 ][
     $va(u_3)$. L'air est immobile par rapport au sol, donc sa vitesse par rapport à l'avion est l'opposé de celle de l'avion, qui est portée par la trajectoire.
@@ -84,13 +84,13 @@ Les questions suivantes s'appuient sur les deux figures ci-dessous :
 #grid(
     columns: (1fr,) * 4,
     column-gutter: 1em,
-    question[Identifier, sur la figure 2, l'angle $phi$.][$A_2$, entre l'axe de l'avion et l'horizontale.],
-    question[Identifier, sur la figure 2, l'angle $epsilon$.][$A_1$, entre l'axe de l'aile et l'axe de l'avion.],
-    question[Identifier, sur la figure 2, l'angle $i$.][$A_4$, entre l'axe de l'aile et la trajectoire, qui porte le vent relatif.],
-    question[Identifier, sur la figure 2, l'angle $alpha_0$.][$A_3$, entre la trajectoire et l'horizontale.],
+    question(réponse: [$A_2$])[Identifier, sur la figure 2, l'angle $phi$.][$A_2$, entre l'axe de l'avion et l'horizontale.],
+    question(réponse: [$A_1$])[Identifier, sur la figure 2, l'angle $epsilon$.][$A_1$, entre l'axe de l'aile et l'axe de l'avion.],
+    question(réponse: [$A_4$])[Identifier, sur la figure 2, l'angle $i$.][$A_4$, entre l'axe de l'aile et la trajectoire, qui porte le vent relatif.],
+    question(réponse: [$A_3$])[Identifier, sur la figure 2, l'angle $alpha_0$.][$A_3$, entre la trajectoire et l'horizontale.],
 )
 
-#question[
+#question(réponse: [$i + alpha_0 = phi + epsilon$])[
     Quelle relation lie les quatre angles $epsilon$, $phi$, $alpha_0$ et $i$ ?
 ][
     On écrit de deux façons l'angle entre l'axe de l'aile et l'horizontale : $i + alpha_0 = phi + epsilon$.

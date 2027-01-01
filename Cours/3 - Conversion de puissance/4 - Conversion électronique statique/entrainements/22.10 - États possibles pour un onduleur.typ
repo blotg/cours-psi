@@ -50,7 +50,7 @@ On donne le schéma de l'onduleur et la liste des états pour les quatre interru
     schéma, tableaux(),
 )
 
-#question[
+#question(réponse: [4 états])[
     Parmi les états listés, combien sont permis ?
 ][
     - $K_1$ et $K_4$ ne peuvent pas être ouverts en même temps, car la source de courant serait en circuit ouvert. De même pour $K_2$ et $K_3$.

@@ -67,7 +67,7 @@
     [
         La carte de champ d'un dipôle magnétique de centre O et de moment magnétique $va(m)$ est représentée ci-contre. Le champ magnétostatique est noté $va(B)$.
 
-        #question[
+        #question(réponse: [ⓓ])[
             En s'aidant de la carte fournie et en étudiant la situation pour certains angles particuliers, identifier l'expression correcte de $va(B)$ en un point M quelconque loin du dipôle.
             #choix(colonnes: 1)[$va(B)("M") = (mu_0 m)/(4 pi r^3) (2 sin(theta) er - cos(theta) etheta)$][$va(B)("M") = (mu_0 m)/(4 pi r^3) (2 sin(theta) er + cos(theta) etheta)$][$va(B)("M") = (mu_0 m)/(4 pi r^3) (2 cos(theta) er - sin(theta) etheta)$][$va(B)("M") = (mu_0 m)/(4 pi r^3) (2 cos(theta) er + sin(theta) etheta)$]
         ][

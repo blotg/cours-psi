@@ -35,10 +35,10 @@
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    question[Exprimer l'impédance complexe du secondaire ramenée au primaire en fonction de $underline(Z)$ et $m$.][
+    question(réponse: [$underline(Z)_2 = underline(Z)/m^2$])[Exprimer l'impédance complexe du secondaire ramenée au primaire en fonction de $underline(Z)$ et $m$.][
         On divise l'impédance par $m^2$ : $underline(Z)_2 = underline(Z)/m^2$.
     ],
-    question[Calculer la valeur numérique du facteur de puissance de cette impédance.][
+    question(réponse: [$cos(phi) = #num("0.80")$])[Calculer la valeur numérique du facteur de puissance de cette impédance.][
         $m^2$ est un réel positif : $underline(Z)/m^2$ a le même argument que $underline(Z)$, donc le même facteur de puissance, #num("0.80").
     ],
 )
@@ -60,7 +60,7 @@
 })
 // Cahier : « les tensions du circuit », alors que les diagrammes portent les
 // intensités ; et rien n'y prévient qu'ils ne sont pas à l'échelle (Ie = 4 I₀).
-#question[
+#question(réponse: [ⓒ])[
     Parmi les diagrammes de Fresnel ci-dessous, lequel représente correctement les intensités du circuit ? _Les diagrammes ne sont pas à l'échelle._
     #choix(
         diagramme($va(I)_"e"$, $va(I)$, $va(I)_0$),
@@ -75,15 +75,15 @@
 #grid(
     columns: (1fr, 1.2fr),
     column-gutter: 1.5em,
-    question[Calculer la valeur de l'intensité efficace $I_0$ du courant traversant $R_0$.][
+    question(réponse: [$I_0 = #quan[2.3 A]$])[Calculer la valeur de l'intensité efficace $I_0$ du courant traversant $R_0$.][
         $I_0 = E/R_0 = #quan[230 V]/#quan[100 Ω] = #quan[2.3 A]$
     ],
-    question[Calculer la valeur de l'intensité efficace $I_"e"$ du courant traversant le circuit primaire.][
+    question(réponse: [$I_"e" = #quan[9.2 A]$])[Calculer la valeur de l'intensité efficace $I_"e"$ du courant traversant le circuit primaire.][
         $I_"e" = (m^2 E)/abs(underline(Z)) = (2^2 times #quan[230 V])/#quan[100 Ω] = #quan[9.2 A]$
     ],
 )
 
-#question[Calculer la valeur du facteur de puissance du générateur.][
+#question(réponse: [$cos(phi_"tot") = #num(calc.round((I0 + Ie * c) / calc.norm(I0 + Ie * c, Ie * 0.6), digits: 2))$])[Calculer la valeur du facteur de puissance du générateur.][
     On projette $va(I)$ sur l'horizontale, avec $sin(phi) = sqrt(1 - #num("0.80")^2) = #num("0.60")$ :
     $ cos(phi_"tot") = (I_0 + I_"e" cos(phi))/sqrt((I_0 + I_"e" cos(phi))^2 + (I_"e" sin(phi))^2) = (#num("2.3") + #num("9.2") times #num("0.80"))/sqrt((#num("2.3") + #num("9.2") times #num("0.80"))^2 + (#num("9.2") times #num("0.60"))^2) = #num(calc.round((I0 + Ie * c) / calc.norm(I0 + Ie * c, Ie * 0.6), digits: 2)) $
 ]

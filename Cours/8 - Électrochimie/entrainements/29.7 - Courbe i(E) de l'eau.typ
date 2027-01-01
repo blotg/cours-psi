@@ -54,21 +54,21 @@
 Le domaine d'électroactivité est le domaine de potentiel dans lequel il est possible d'étudier des couples rédox. Ce domaine est limité par les deux « murs du solvant » ou « fronts du solvant ». Voici la courbe $i$–$E$ de l'eau obtenue avec des électrodes de platine #ce("Pt").
 #align(center, courbe-eau)
 
-#question[
+#question(réponse: [ⓐ])[
     Que doit-on écrire sur la partie #rond(1) ?
     #choix[$ce("H+") --> ce("H2")$][$ce("Pt") --> ce("Pt^2+")$][$ce("H2O") --> ce("O2")$][pas de réaction]
 ][
     Réponse ⓐ. Le courant n'est pas nul, donc une réaction a lieu. Il est négatif : c'est une réduction. La seule réduction proposée est celle de #ce("H+") en #ce("H2").
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     Que doit-on écrire sur la partie #rond(2) ?
     #choix[$ce("H+") --> ce("H2")$][$ce("Pt") --> ce("Pt^2+")$][palier de diffusion][pas de réaction]
 ][
     Réponse ⓓ. Le courant est nul, donc il n'y a pas de réaction. Sur un palier de diffusion, une réaction a lieu : le courant est constant, mais non nul.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Que doit-on écrire sur la partie #rond(3) ?
     #choix[$ce("H+") --> ce("H2")$][palier de diffusion][$ce("H2O") --> ce("O2")$][pas de réaction]
 ][
@@ -78,7 +78,7 @@ Le domaine d'électroactivité est le domaine de potentiel dans lequel il est po
 
 // Cahier : couple « Ag²⁺/Ag, E° = 1,98 V ». Cette valeur est celle du couple Ag²⁺/Ag⁺ ;
 // pour Ag²⁺/Ag, ce serait (1,98 + 0,80)/2 = 1,39 V, dans le domaine d'électroactivité.
-#question[
+#question(réponse: [ⓐ et ⓑ])[
     Quels sont les couples que l'on pourrait éventuellement observer dans l'eau dans les conditions de l'expérience ?
     #choix[#cpl("Ag+", "Ag"), $E^circ = #quan[0.80 V]$][#cpl("I2", "I^-"), $E^circ = #quan[0.54 V]$][#cpl("Mg^2+", "Mg"), $E^circ = #quan[-2.37 V]$][#cpl("Ag^2+", "Ag+"), $E^circ = #quan[1.98 V]$]
 ][
@@ -91,7 +91,7 @@ Le domaine d'électroactivité est le domaine de potentiel dans lequel il est po
     [
         On a placé un des couples précédents dans l'eau et on fait l'acquisition de la courbe ci-contre.
 
-        #question[
+        #question(réponse: [ⓐ])[
             De quel couple s'agit-il ?
             #choix[#cpl("Ag+", "Ag")][#cpl("I2", "I^-")][#cpl("Mg^2+", "Mg")][#cpl("Ag^2+", "Ag+")]
         ][

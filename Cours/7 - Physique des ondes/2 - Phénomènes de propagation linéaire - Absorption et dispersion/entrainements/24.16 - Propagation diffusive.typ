@@ -18,7 +18,7 @@ On envisage la propagation d'une onde électromagnétique dans un conducteur de 
 ))
 L'analyse vectorielle stipule que $rot(rot va(E)) = grad(div va(E)) - va(Delta) va(E)$.
 
-#question[
+#question(réponse: [$rot(rot va(E)) = -va(Delta) va(E)$])[
     Simplifier cette relation en injectant (MG).
 ][
     Comme $div va(E) = 0$, on a $rot(rot va(E)) = -va(Delta) va(E)$.
@@ -26,13 +26,13 @@ L'analyse vectorielle stipule que $rot(rot va(E)) = grad(div va(E)) - va(Delta) 
 
 Le théorème de Schwarz assure que $rot(pdv(va(B), t)) = pdv(, t) (rot va(B))$.
 
-#question[
+#question(réponse: [$rot(rot va(E)) = -mu_0 gamma pdv(va(E), t)$])[
     Exploiter (MF) et (MA) pour exprimer $rot(rot va(E))$.
 ][
     $ rot(rot va(E)) = -rot(pdv(va(B), t)) = -pdv(, t) (rot va(B)) = -pdv(, t) (mu_0 gamma va(E)) = -mu_0 gamma pdv(va(E), t) $
 ]
 
-#question[
+#question(réponse: [$va(Delta) va(E) = mu_0 gamma pdv(va(E), t)$])[
     En déduire l'équation d'onde électrique dans le conducteur.
 ][
     En combinant les deux réponses précédentes, on obtient une équation de diffusion : $va(Delta) va(E) = mu_0 gamma pdv(va(E), t)$.

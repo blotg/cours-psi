@@ -11,7 +11,7 @@ Une force volumique se définit par la relation $va(f)_"vol" = dv(va(f), tau)$, 
 
 On considère : $va(j)$ le vecteur densité volumique de courant (on a $i = integral.double_S va(j) dot va(dd(S))$) ; $mu$ la masse volumique ; $rho$ la densité volumique de charge ; $sigma$ la densité surfacique de charge ; $P$ la pression.
 
-#question[
+#question(réponse: [ⓒ])[
     Quelle(s) expression(s) ne correspond(ent) pas à une force volumique ? _Vous aurez le souci de vérifier l'homogénéité des relations écrites._
     #choix[$mu va(g)$][$rho (va(E) + va(v) and va(B))$][$va(j) and va(E)$][$va(j) and va(B)$][$-grad P$]
 ][

@@ -60,7 +60,7 @@
 
         La calotte sphérique représentée ci-contre (en deux dimensions) est la portion de sphère de rayon $R$ qui intersecte le demi-cône d'axe de révolution $(O z)$ et de demi-angle $alpha > 0$.
 
-        #question[
+        #question(réponse: [ⓓ])[
             Comment s'exprime un élément de surface $dd(S)$ de la calotte sphérique ?
             #choix(
                 colonnes: 2,
@@ -72,7 +72,7 @@
     calotte,
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Comment s'exprime le flux $phi.alt$ du champ électrique $va(E)$ à travers la calotte sphérique ?
     #choix(
         colonnes: 2,
@@ -81,7 +81,7 @@
     Réponse ⓒ. La colatitude $theta$ est définie sur $[0, pi]$ et la longitude $phi$ sur $[0, 2 pi]$. Pour parcourir toute la calotte, un point $"M"(R, theta, phi)$ fait un tour complet autour de l'axe $(O z)$, donc $phi in [0, 2 pi]$ ; il décrit ainsi des cercles, dont le rayon va de $R sin alpha$ (pour $theta = pi - alpha$) à 0 (pour $theta = pi$, sur l'axe), donc $theta in [pi - alpha, pi]$.
 ]
 
-#question[
+#question(réponse: [$K = q/(2 epsilon_0)$])[
     Calculer la double intégrale. Écrire le résultat obtenu sous la forme $phi.alt = K (1 - cos alpha)$, avec $K$ une constante à exprimer en fonction de $q$ et $epsilon_0$.
 ][
     // Cahier : la charge q manque dans le facteur devant les intégrales.
@@ -92,7 +92,7 @@
     donc $K = q/(2 epsilon_0)$.
 ]
 
-#question[
+#question(réponse: [$phi.alt = #qty(e / ε0, "V m", chiffres: 2)$])[
     Réaliser l'application numérique de $phi.alt$ dans le cas où $alpha = pi$ et $q = e$.
 ][
     $phi.alt = e/epsilon_0 = #qty(e / ε0, "V m", chiffres: 2)$. La calotte est alors la sphère entière : on retrouve le théorème de Gauss.

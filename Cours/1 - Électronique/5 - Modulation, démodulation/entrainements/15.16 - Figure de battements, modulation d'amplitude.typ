@@ -57,21 +57,21 @@ des fonctions oscillant « lentement » à la période $T_"m"$.
 #grid(
     columns: (1fr,) * 4,
     column-gutter: 1em,
-    question[$T_"m"$][
+    question(réponse: [$T_"m" = #quan[0.10 ms]$])[$T_"m"$][
         Deux maximums successifs de l'enveloppe $u_+$ sont à $t = 0$ et #box($t = #quan[0.10 ms]$) :
         $ T_"m" = #quan[0.10 ms] $
     ],
-    question[$T_"p"$][
+    question(réponse: [$T_"p" = #quan[5.0 us]$])[$T_"p"$][
         On compte 20 oscillations de $u$ pendant $T_"m"$ :
         $ T_"p" = #quan[0.10 ms]/20 = #quan[5.0 us] $
     ],
-    question[$U_"p"$][
+    question(réponse: [$U_"p" = #quan[10 V]$])[$U_"p"$][
         $u_+$ oscille entre #quan[4 V] et #quan[16 V] :
         $ U_"p" (1 + m) & = #quan[16 V] \ U_"p" (1 - m) & = #quan[4 V] $
         La demi-somme donne
         $ U_"p" = #quan[10 V] $
     ],
-    question[$m$][
+    question(réponse: [$m = #num("0.6")$])[$m$][
         La demi-différence donne
         $ m U_"p" = #quan[6 V] $
         donc
@@ -84,10 +84,10 @@ En déduire les fréquences caractéristiques du signal $u(t)$ modulé en amplit
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1em,
-    question[$f_"p"$][
+    question(réponse: [$f_"p" = #quan[200 kHz]$])[$f_"p"$][
         $ f_"p" = 1/T_"p" = 1/#quan[5.0e-6 s] = #quan[200 kHz] $
     ],
-    question[$f_"m"$][
+    question(réponse: [$f_"m" = #quan[10 kHz]$])[$f_"m"$][
         $ f_"m" = 1/T_"m" = 1/#quan[0.10e-3 s] = #quan[10 kHz] $
     ],
 )

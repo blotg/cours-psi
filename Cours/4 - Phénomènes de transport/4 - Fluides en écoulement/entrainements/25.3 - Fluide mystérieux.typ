@@ -32,7 +32,7 @@
     ),
 )
 
-#question[
+#question(réponse: [ⓒ])[
     Quel est le fluide en circulation dans la canalisation ?
     #choix[la glycérine][l'huile ou l'eau][le miel ou la glycérine][aucun des fluides du tableau]
 ][

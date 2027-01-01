@@ -30,14 +30,14 @@
     [
         Le schéma ci-contre représente un condensateur plan dont les armatures sont portées aux potentiels $V_1 = #quan[-6 V]$ et $V_2 = #quan[3 V]$. Deux surfaces équipotentielles sont représentées par des lignes en tirets.
 
-        #question[
+        #question(réponse: [ⓐ])[
             Donner l'orientation du vecteur $grad V$.
             #choix[$ex$][$-ey$][$-ex$][$ez$]
         ][
             Réponse ⓐ. Le gradient est dirigé dans le sens des potentiels croissants, orthogonalement aux équipotentielles.
         ]
 
-        #question[
+        #question(réponse: [ⓒ])[
             Donner l'orientation du vecteur champ électrique $va(E)$.
             #choix[$ex$][$-ey$][$-ex$][$ez$]
         ][

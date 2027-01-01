@@ -55,14 +55,14 @@
         // absolue est alors appelée courant de corrosion » : ils sont opposés.
         Le surpotentiel cathodique du couple #cpl("H2O", "H2") n'est pas le même sur les deux métaux : un phénomène de corrosion différentielle peut apparaitre, où la réduction de l'eau n'a pas lieu sur le métal qui est oxydé. On rappelle que le potentiel de corrosion (ou potentiel mixte) est celui pour lequel le courant anodique est opposé au courant cathodique ; leur valeur absolue commune est alors appelée _courant de corrosion_.
 
-        #question[En raisonnant sur les potentiels standard, identifier le métal qui s'oxyde.][
+        #question(réponse: [Le zinc])[En raisonnant sur les potentiels standard, identifier le métal qui s'oxyde.][
             Le métal le plus facile à oxyder est le réducteur le plus fort, c'est-à-dire celui du couple de potentiel standard le plus faible : le zinc.
         ]
     ],
     diagramme(),
 )
 
-#question[
+#question(réponse: [ⓐ])[
     En supposant que la réduction de l'eau a lieu sur le zinc, déterminer graphiquement le potentiel de corrosion et le courant de corrosion.
     #choix[#quan[-0.85 V] et #quan[2 mA]][#quan[-0.65 V] et #quan[18 mA]][#quan[-0.60 V] et #quan[10 mA]][#quan[-0.40 V] et #quan[2 mA]]
 ][
@@ -77,19 +77,19 @@
     )
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Même question et mêmes valeurs proposées en supposant que la réduction de l'eau a lieu sur le fer.
 ][
     Réponse ⓑ. On utilise maintenant la courbe $ce("H2O") --> ce("H2")$ « sur Fe ». On lit $E_c approx #quan[-0.65 V]$ et $i_c approx #quan[18 mA]$ (segment violet).
 ]
 
-#question[
+#question(réponse: [Sur le fer])[
     Finalement, sur quel métal la réduction de l'eau a-t-elle lieu ?
 ][
     La réduction de l'eau est beaucoup plus rapide sur le fer. C'est donc là qu'elle a lieu, au moins en majorité.
 ]
 
-#question[
+#question(réponse: [ⓓ])[
     Comment se déplacent les électrons lors de la réaction ?
     #choix[Ils restent dans le zinc.][Ils restent dans le fer.][Du fer vers le zinc.][Du zinc vers le fer.]
 ][

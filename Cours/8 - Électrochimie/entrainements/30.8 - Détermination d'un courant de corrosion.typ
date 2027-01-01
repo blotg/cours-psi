@@ -47,12 +47,12 @@
     [
         Une lame de magnésium est plongée dans une solution aqueuse acidifiée, maintenue à $"pH" = 4$. Le magnésium (couple #cpl("Mg^2+", "Mg")) est alors corrodé par les ions #ce("H+") (couple #cpl("H+", "H2")).
 
-        #question[Écrire l'équation de la réaction de corrosion.][
+        #question(réponse: auto)[Écrire l'équation de la réaction de corrosion.][
             #ce("Mg + 2 H+ = Mg^2+ + H2")
         ]
 
         // Cahier : « pour lequel il y a égalité des courants anodique et cathodique ».
-        #question[Déterminer graphiquement le potentiel de corrosion, pour lequel les courants anodique et cathodique sont opposés.][
+        #question(réponse: [$E_c = #quan[-1 V]$])[Déterminer graphiquement le potentiel de corrosion, pour lequel les courants anodique et cathodique sont opposés.][
             On lit $E_c = #quan[-1 V]$ :
             #diagramme(solution: true)
         ]
@@ -60,13 +60,13 @@
     diagramme(),
 )
 
-#question[
+#question(réponse: [$Q = 2 n cal(F)$])[
     En raisonnant sur la demi-équation électronique appropriée, exprimer la charge électrique échangée lorsqu'il y a production de $n$ moles de dihydrogène.
 ][
     La demi-équation est #ce("2 H+ + 2 e^- = H2") : il faut deux moles d'électrons par mole de dihydrogène, donc $Q = 2 n cal(F)$.
 ]
 
-#question[
+#question(réponse: [$Q = #qty(2 * n * 96500, "C", chiffres: 2)$])[
     À #quan[25 °C] et sous #quan[1.0 bar], la réaction produit #quan[1.0 mL] de dihydrogène (gaz parfait) en dix minutes. Calculer numériquement la charge échangée pendant cette durée.
 ][
     $
@@ -74,7 +74,7 @@
     $
 ]
 
-#question[
+#question(réponse: [$i_c = #qty(calc.round(2 * n * 96500 / 600 * 1000), "mA")$])[
     En déduire la valeur numérique du courant de corrosion.
 ][
     $i_c = Q/(Delta t) = #num("7.8")/600 = #qty(calc.round(2 * n * 96500 / 600 * 1000), "mA")$

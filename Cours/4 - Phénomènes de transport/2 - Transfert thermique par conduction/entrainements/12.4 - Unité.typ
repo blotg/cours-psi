@@ -30,7 +30,7 @@
         $ va(j)_"cc" = h (T_p - T_f) va(n)_(p -> f) $
         où $h$ est nommé _coefficient de transfert conducto-convectif_.
 
-        #question[
+        #question(réponse: [#unit("W/K/m^2")])[
             En quelle unité s'exprime $h$ ?
         ][
             $j_"cc"$ s'exprime en #unit("W/m^2") et $T_p - T_f$ en #unit("K"), donc $h$ s'exprime en #unit("W/K/m^2").

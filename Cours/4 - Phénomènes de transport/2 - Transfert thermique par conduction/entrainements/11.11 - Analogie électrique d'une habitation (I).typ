@@ -75,7 +75,7 @@ Une habitation est isolée de l'extérieur où règne une température $theta_"e
     flèche(1.2, 0.5, 2, $theta_"i"$, côté: "east")
 })
 
-#question[
+#question(réponse: [ⓒ])[
     Parmi les circuits ci-dessous, lequel correspond à la situation étudiée ?
     #align(center, grid(
         columns: 3,

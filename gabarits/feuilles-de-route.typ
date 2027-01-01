@@ -26,6 +26,38 @@
 #let _hauteur = 210mm
 #let _marge = 12mm
 
+#let _liste(tâches) = grid(
+    columns: (auto, 1fr),
+    column-gutter: 0.7em,
+    row-gutter: 1.1em,
+    ..tâches
+        .map(t => (
+            checkbox,
+            {
+                markup(t.texte)
+                if t.détail.len() > 0 {
+                    list(spacing: 0.8em, ..t.détail.map(markup))
+                }
+            },
+        ))
+        .flatten()
+)
+
+// Une longue liste de tâches sans détail se lit mieux sur deux colonnes, de
+// haut en bas puis de gauche à droite, qu'en tout petit sur une seule.
+#let _tâches(tâches) = {
+    if tâches.len() > 16 and tâches.all(t => t.détail.len() == 0) {
+        let moitié = calc.ceil(tâches.len() / 2)
+        grid(
+            columns: (1fr, 1fr),
+            column-gutter: 1.5em,
+            _liste(tâches.slice(0, moitié)), _liste(tâches.slice(moitié)),
+        )
+    } else {
+        _liste(tâches)
+    }
+}
+
 #let _contenu(groupe) = {
     grid(
         columns: (auto, 1fr),
@@ -46,23 +78,7 @@
     v(0.4em)
     line(length: 100%, stroke: 0.6pt)
     v(0.4em)
-    grid(
-        columns: (auto, 1fr),
-        column-gutter: 0.7em,
-        row-gutter: 1.1em,
-        ..groupe
-            .tâches
-            .map(t => (
-                checkbox,
-                {
-                    markup(t.texte)
-                    if t.détail.len() > 0 {
-                        list(spacing: 0.8em, ..t.détail.map(markup))
-                    }
-                },
-            ))
-            .flatten()
-    )
+    _tâches(groupe.tâches)
 }
 
 // Une feuille de route tient sur son A5 : on la rétrécit au besoin, et on

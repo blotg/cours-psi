@@ -18,17 +18,17 @@ On rappelle que l'impédance acoustique $Z$ d'un fluide est donnée par $Z = mu 
 #grid(
     columns: (1.4fr, 1fr),
     column-gutter: 1em,
-    question[Calculer $R$ à l'interface air/eau.][
+    question(réponse: [$R approx 1$])[Calculer $R$ à l'interface air/eau.][
         $Z_"air" = #num("1.3") times 340 = #qty(Zair, "kg/m^2/s")$ et $Z_"eau" = #qty(Zeau, "kg/m^2/s", chiffres: 2)$, donc $R = #num(calc.round(R(Zair, Zeau), digits: 4)) approx 1$ : l'onde sonore est presque totalement réfléchie à l'interface air/eau.
     ],
-    question[Calculer $R$ à l'interface eau/air.][
+    question(réponse: [$R approx 1$])[Calculer $R$ à l'interface eau/air.][
         Permuter $Z_1$ et $Z_2$ dans l'expression de $R$ ne modifie pas sa valeur : $R approx 1$ comme précédemment.
     ],
 )
 
 On admet que l'impédance acoustique $Z$ d'un solide s'écrit $Z = rho c$ où $rho$ désigne sa masse volumique et $c$ la célérité de l'onde sonore, et on donne $rho = #quan[2400 kg/m^3]$ et $c = #quan[3100 m/s]$ pour le béton.
 
-#question[
+#question(réponse: [$T = #num(T(Zair, Zbéton), chiffres: 2)$])[
     Calculer $T$ à l'interface air/béton.
 ][
     $Z_"béton" = 2400 times 3100 = #qty(Zbéton, "kg/m^2/s", chiffres: 2)$, donc $T = #num(T(Zair, Zbéton), chiffres: 2)$. Comme $T << 1$, l'onde est presque totalement réfléchie.

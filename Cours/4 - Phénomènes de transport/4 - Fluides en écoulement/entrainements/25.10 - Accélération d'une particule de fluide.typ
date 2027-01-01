@@ -14,13 +14,13 @@ On étudie un écoulement uniforme de la forme $va(v)(x, y, z, t) = v_0 ey$.
 #grid(
     columns: (1fr, 1.25fr, 0.9fr),
     column-gutter: 1em,
-    question[Calculer l'accélération locale de la particule $pdv(va(v)(x, y, z, t), t)$.][
+    question(réponse: [$pdv(va(v), t) = va(0)$])[Calculer l'accélération locale de la particule $pdv(va(v)(x, y, z, t), t)$.][
         $pdv(va(v), t) = pdv((v_0 ey), t) = va(0)$
     ],
-    question[Calculer l'accélération convective de la particule $(va(v)(x, y, z, t) dot grad) va(v)(x, y, z, t)$.][
+    question(réponse: [$(va(v) dot grad) va(v) = va(0)$])[Calculer l'accélération convective de la particule $(va(v)(x, y, z, t) dot grad) va(v)(x, y, z, t)$.][
         $(va(v) dot grad) va(v) = v_0 pdv((v_0 ey), y) = va(0)$
     ],
-    question[En déduire l'accélération de la particule.][
+    question(réponse: [$va(a)_"M" = va(0)$])[En déduire l'accélération de la particule.][
         $va(a)_"M" = va(0) + va(0) = va(0)$
     ],
 )

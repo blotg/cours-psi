@@ -31,14 +31,14 @@
 
         On mesure les valeurs efficaces des courants $i_R$ et $i_D$ et on obtient $I_(R,"eff") = #quan[5.0 A]$ et $I_(D,"eff") = #quan[2.0 A]$. On mesure de plus la valeur efficace de $u$, qui vaut #quan[100 V].
 
-        #question[Exprimer le déphasage entre $i_R$ et $i_D$ en fonction de $phi$.][
+        #question(réponse: [$plus.minus phi$])[Exprimer le déphasage entre $i_R$ et $i_D$ en fonction de $phi$.][
             $i_R$ est en phase avec $u$, et $i_D$ est déphasée de $phi$ par rapport à $u$. Le déphasage vaut donc $plus.minus phi$, selon le sens dans lequel on le compte.
         ]
     ],
     montage,
 )
 
-#question[Exprimer $I_"eff"$ la valeur efficace de $i$ en fonction de $I_(R,"eff")$, $I_(D,"eff")$ et $cos(phi)$ en utilisant la loi des nœuds.][
+#question(réponse: [$I_"eff" = sqrt(I_(R,"eff")^2 + I_(D,"eff")^2 + 2 I_(R,"eff") I_(D,"eff") cos(phi))$])[Exprimer $I_"eff"$ la valeur efficace de $i$ en fonction de $I_(R,"eff")$, $I_(D,"eff")$ et $cos(phi)$ en utilisant la loi des nœuds.][
     La loi des nœuds donne $i = i_R + i_D$, donc $i^2 = i_R^2 + i_D^2 + 2 i_R i_D$. On passe à la valeur moyenne, avec $mean(i_R i_D) = I_(R,"eff") I_(D,"eff") cos(phi)$ :
     $ I_"eff" = sqrt(I_(R,"eff")^2 + I_(D,"eff")^2 + 2 I_(R,"eff") I_(D,"eff") cos(phi)) $
 ]
@@ -46,10 +46,10 @@
 #grid(
     columns: (1fr, 2fr),
     column-gutter: 1.5em,
-    question[Calculer la valeur efficace de $i$.][
+    question(réponse: [$I_"eff" = #qty(I, "A", chiffres: 2)$])[Calculer la valeur efficace de $i$.][
         $I_"eff" = sqrt(5^2 + 2^2 + 2 times 5 times 2 times #num("0.7")) thick unit("A") = #qty(I, "A", chiffres: 2)$
     ],
-    question[Calculer la valeur du module de l'impédance de l'association parallèle entre $R$ et $D$.][
+    question(réponse: [$abs(underline(Z)) = #qty(calc.round(100 / I), "Ω")$])[Calculer la valeur du module de l'impédance de l'association parallèle entre $R$ et $D$.][
         $abs(underline(Z)) = U_"eff"/I_"eff" = #quan[100 V]/#qty(I, "A", chiffres: 2) = #qty(calc.round(100 / I), "Ω")$
     ],
 )

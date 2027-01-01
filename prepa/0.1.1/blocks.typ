@@ -186,6 +186,9 @@
     body,
     ..autres,
     coups-de-pouce: (),
+    // La réponse sans sa justification, que le site montre avant le corrigé
+    // (entrainements). `auto` : le corrigé n'est rien d'autre que la réponse.
+    réponse: none,
 ) = {
     if type(coups-de-pouce) == str { coups-de-pouce = (coups-de-pouce,) }
     assert(type(coups-de-pouce) == array)
@@ -214,9 +217,11 @@
         question: numQuestion.get().first(),
         coups-de-pouce: coups-de-pouce,
     )) <coups-de-pouce>]
+    // N'imprime rien, comme les coups de pouce : seul le site s'en sert.
+    if réponse != none { [#metadata(if réponse == auto { corrigé } else { réponse }) <réponse>] }
     if corrigé != none {
         // Style volontairement à part : un simple filet gris à gauche.
-        [#block(
+        let bloc = [#block(
             breakable: true,
             width: 100%,
             above: 0.7em,
@@ -225,6 +230,8 @@
             inset: (left: 0.9em, top: 0.15em, bottom: 0.15em),
             corrigé,
         ) <correction>]
+        // Le site a déjà tout dit dans la réponse : pas de second volet.
+        if réponse == auto { context if target() != "html" { bloc } } else { bloc }
     }
 }
 
@@ -312,7 +319,10 @@
 // s'écrit comme un exercice, un par fichier dans `<chapitre>/entrainements/` :
 //
 //     #show: entrainement.with(numéro: "10.4", titre: "…", durée: 2)
-//     #question[énoncé][corrigé]
+//     #question(réponse: [$L = 3$])[énoncé][corrigé]
+//
+// `réponse` est ce que le site affiche avant le corrigé : le résultat seul, ou
+// la lettre d'une question à choix. `auto` quand le corrigé ne dit rien de plus.
 //
 // Mêmes questions, mêmes corrigés masqués par <correction>, mais en compact :
 // corps réduit, blancs resserrés, titre à la taille du texte, questions
@@ -386,13 +396,15 @@
 // les autres lui laissent de la place.
 #let choix(colonnes: auto, ..propositions) = {
     let propositions = propositions.pos()
-    block(width: 100%, inset: (left: 0.6em, right: 1.5em), above: 0.6em, below: 0.6em, grid(
+    // L'étiquette sert au site, où ces colonnes sont trop étroites pour qu'on
+    // s'y tienne (cf. gabarits/site.typ).
+    block(width: 100%, inset: (left: 0.6em, right: 1.5em), above: 0.6em, below: 0.6em, [#grid(
         columns: (auto,) * if colonnes == auto { propositions.len() } else { colonnes },
         column-gutter: 1fr,
         row-gutter: 0.55em,
         align: left + horizon,
         ..propositions.enumerate().map(((i, p)) => [#_lettre-choix(i) #p]),
-    ))
+    )<choix>])
 }
 
 // -- Marqueur « savoir-faire » (bout de bandeau des encadrés) --------------

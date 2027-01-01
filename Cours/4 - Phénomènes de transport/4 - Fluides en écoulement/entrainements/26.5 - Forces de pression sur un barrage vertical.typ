@@ -43,7 +43,7 @@
         $ va(F)_"p" = F_"p" va(u) = (integral.double_S p("M") dd(S)) va(u) = (integral.double_S p(y, z) dd(y) dd(z)) va(u) $
         où $va(u)$ est un vecteur unitaire, perpendiculaire à la surface du barrage, orienté du fluide vers le barrage.
 
-        #question[
+        #question(réponse: [$va(F_1) = p_0 h L ex$])[
             Exprimer la résultante des forces de pression $va(F_1)$ de l'air sur le barrage.
         ][
             Pour l'air, $va(u) = ex$ et la pression est uniforme : $va(F_1) = p_0 S ex = p_0 h L ex$.
@@ -52,7 +52,7 @@
     barrage,
 )
 
-#question[
+#question(réponse: [$va(F_2) = -(p_0 + (mu g h)/2) h L ex$])[
     Exprimer la résultante des forces de pression $va(F_2)$ de l'eau sur le barrage.
 ][
     Pour l'eau, $va(u) = -ex$ et
@@ -60,7 +60,7 @@
     donc $va(F_2) = -(p_0 + (mu g h)/2) h L ex$.
 ]
 
-#question[
+#question(réponse: [$va(F) = -(mu g h^2)/2 L ex$])[
     En déduire la résultante de force de pression $va(F)$ agissant sur le barrage.
 ][
     $ va(F) = va(F_1) + va(F_2) = -(mu g h^2)/2 L ex $

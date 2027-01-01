@@ -12,7 +12,7 @@ En milieu acide aéré, le cuivre se corrode en ion cuivrique #ce("Cu^2+"). La v
 
 Données : masse volumique $rho_ce("Cu") = #quan[8.96 g/cm^3]$ ; masse molaire $M_ce("Cu") = #quan[63.5 g/mol]$.
 
-#question[
+#question(réponse: [$tau = (2 cal(F) m_0)/(i_"corr" M_ce("Cu"))$])[
     En supposant le courant de corrosion constant, déterminer le temps $tau$ nécessaire à la corrosion d'une masse $m_0$ de cuivre en fonction de $i_"corr"$, $M_ce("Cu")$, $cal(F)$ et $m_0$.
 ][
     Le courant est constant, donc $i_"corr" tau = 2 cal(F) xi_f$. La masse $m_0$ est entièrement consommée quand $xi_f = m_0/M_ce("Cu")$, donc $tau = (2 cal(F) m_0)/(i_"corr" M_ce("Cu"))$.
@@ -20,7 +20,7 @@ Données : masse volumique $rho_ce("Cu") = #quan[8.96 g/cm^3]$ ; masse molaire $
 
 #let m0 = 8.96 * 2 * 0.002
 #let τ = 2 * 96500 * m0 / (65e-6 * 63.5)
-#question[
+#question(réponse: [ⓑ])[
     Une plaque de cuivre de surface $S = #quan[2 cm^2]$ voit son épaisseur passer de $e_1 = #quan[5.00 mm]$ à $e_2 = #quan[4.98 mm]$ en un temps $tau$. Déterminer $tau$ sachant que le courant de corrosion est de #quan[65 uA].
     #choix[19 jours et 4 heures][19 jours et 10 heures][193 jours et 23 heures][1 jour et 22 heures]
 ][
@@ -35,7 +35,7 @@ Données : masse volumique $rho_ce("Cu") = #quan[8.96 g/cm^3]$ ; masse molaire $
 // Cahier : « perd 0,1 mg » et « 55,8 g/mol ». Une électrode en cuivre perdrait
 // 0,114 mg : il faut deux chiffres significatifs pour conclure.
 #let M = 2 * 96500 * 0.10e-3 / (55e-6 * 6300)
-#question[
+#question(réponse: [Non])[
     Une seconde électrode perd #quan[0.10 mg] en 1 heure et 45 minutes. L'intensité du courant de corrosion est de #quan[55 uA]. Peut-elle être en cuivre ?
 ][
     La durée est $tau = 3600 + 45 times 60 = #quan[6300 s]$. Si le métal échange deux électrons, comme le cuivre, sa masse molaire est

@@ -6,9 +6,9 @@ Les sources du cours de physique-chimie de PSI de Guillaume Blot-Teyssedre : cou
 
 [**https://blotg.github.io/cours-psi/**](https://blotg.github.io/cours-psi/)
 
-On y lit en ligne les cours et les exercices de chaque chapitre, les TP et les révisions de PCSI.
+On y lit en ligne les cours, les entrainements et les exercices de chaque chapitre, les TP et les révisions de PCSI.
 
-Les coups de pouce et les corrigés sont floutés : il faut maintenir le survol, appuyer sur un écran tactile, cinq secondes pour un coup de pouce et quinze pour un corrigé. Le sommaire de chaque chapitre propose aussi le poly en PDF et les flashcards à télécharger, en planche à imprimer et en paquet [Anki](https://apps.ankiweb.net/).
+Les coups de pouce, les réponses et les corrigés sont masqués : un bouton les affiche, au bout de cinq secondes pour un coup de pouce ou la réponse d'un entrainement, de quinze pour le corrigé d'un exercice et de trente pour celui d'un entrainement. Le sommaire de chaque chapitre propose aussi le poly en PDF et les flashcards à télécharger, en planche à imprimer et en paquet [Anki](https://apps.ankiweb.net/).
 
 ## Contenu
 

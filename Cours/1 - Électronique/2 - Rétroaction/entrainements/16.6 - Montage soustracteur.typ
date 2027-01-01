@@ -37,25 +37,25 @@
     [
         L'amplificateur linéaire intégré suivant est idéal et fonctionne en régime linéaire.
 
-        #question[
+        #question(réponse: [$i_1 = i_3$])[
             Donner la relation entre les intensités $i_1$ et $i_3$.
         ][
             Le courant entrant dans l'entrée inverseuse est nul, donc $i_1 = i_3$.
         ]
 
-        #question[
+        #question(réponse: [$i_2 = i_4$])[
             Donner la relation entre les intensités $i_2$ et $i_4$.
         ][
             Le courant entrant dans l'entrée non-inverseuse est nul, donc $i_2 = i_4$.
         ]
 
-        #question[
+        #question(réponse: [$display(V_+ = R_4/(R_2 + R_4) u_2)$])[
             Exprimer le potentiel $V_+$ en fonction de $R_2$, $R_4$ et $u_2$, à l'aide d'un pont diviseur de tension.
         ][
             $R_2$ et $R_4$ sont parcourues par le même courant, donc $display(V_+ = R_4/(R_2 + R_4) u_2)$.
         ]
 
-        #question[
+        #question(réponse: [$V_- = R_3/(R_1 + R_3) u_1 + R_1/(R_1 + R_3) u_"s"$])[
             Exprimer le potentiel $V_-$ en fonction de $R_1$, $R_3$, $u_1$ et $u_"s"$, à l'aide d'un autre pont diviseur de tension.
         ][
             $R_1$ et $R_3$ sont parcourues par le même courant :

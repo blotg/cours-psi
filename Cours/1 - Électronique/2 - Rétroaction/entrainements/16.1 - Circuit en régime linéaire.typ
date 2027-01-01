@@ -67,16 +67,16 @@ Pour chacun des circuits ci-dessous, choisir la phrase qui convient.
 #grid(
     columns: (auto,) * 4,
     column-gutter: 1fr,
-    question[#box(baseline: 100% - 0.7em, montage-a)][
+    question(réponse: [ⓐ])[#box(baseline: 100% - 0.7em, montage-a)][
         #block(width: 3.2cm)[Réponse ⓐ. La rétroaction est négative.]
     ],
-    question[#box(baseline: 100% - 0.7em, montage-b)][
+    question(réponse: [ⓑ])[#box(baseline: 100% - 0.7em, montage-b)][
         #block(width: 3.6cm)[Réponse ⓑ. La rétroaction est positive.]
     ],
-    question[#box(baseline: 100% - 0.7em, montage-c)][
+    question(réponse: [ⓐ])[#box(baseline: 100% - 0.7em, montage-c)][
         #block(width: 4cm)[Réponse ⓐ. La rétroaction est négative.]
     ],
-    question[#box(baseline: 100% - 0.7em, montage-d)][
+    question(réponse: [ⓒ])[#box(baseline: 100% - 0.7em, montage-d)][
         #block(width: 4.2cm)[Réponse ⓒ. Il y a deux rétroactions, une négative et une positive : on ne peut pas prédire le régime de fonctionnement de l'ALI.]
     ],
 )

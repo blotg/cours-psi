@@ -42,14 +42,14 @@
     [
         On étudie le mouvement du rotor d'axe $(O z)$ d'une turbine entrainée par un écoulement d'eau avec un coefficient de frottement $lambda$.
 
-        #question[
+        #question(réponse: [Il est nul suivant l'axe $(O z)$])[
             On modélise la liaison du rotor par un pivot parfait. Quel est le moment résultant de l'action de liaison ?
         ][
             // Cahier : « 0 ». C'est vrai de sa projection sur l'axe seulement.
             Il est nul suivant l'axe $(O z)$ : une liaison pivot parfaite ne transmet aucun moment suivant son axe.
         ]
 
-        #question[
+        #question(réponse: [$-lambda omega ez$ avec $lambda > 0$])[
             On note $omega$ la vitesse angulaire de rotation. La charge mécanique du rotor exerce un couple résistant linéaire. Quelle est son expression ?
         ][
             $-lambda omega ez$ avec $lambda > 0$ : il s'oppose à la rotation.
@@ -58,7 +58,7 @@
     turbine,
 )
 
-#question[
+#question(réponse: [$-va(Gamma)$])[
     On néglige les effets de pesanteur, et les effets pressants sont de résultante nulle sur l'écoulement ; on note $va(Gamma)$ le moment ressenti par l'écoulement. Exprimer le moment des forces exercé par l'eau sur le rotor.
 ][
     $-va(Gamma)$, d'après le principe des actions réciproques.
@@ -66,7 +66,7 @@
 
 // Cahier : « on montre que Γ = D_m (ℓ₁v₁ - ℓ₂v₂) ». C'est le moment reçu par le
 // rotor, donc la norme de Γ : l'eau reçoit, suivant (Oz), D_m (ℓ₂v₂ - ℓ₁v₁).
-#question[
+#question(réponse: [ⓐ])[
     Par application du théorème du moment cinétique, on montre que $norm(va(Gamma)) = D_m (ell_1 v_1 - ell_2 v_2)$ en négligeant les frottements et avec $D_m$ le débit massique. Que représentent $ell_1$ et $ell_2$ ?
     #choix(colonnes: 2)[Les bras de levier des écoulements d'entrée et de sortie.][Le rayon des tubes d'entrée et de sortie.][La longueur des tubes d'entrée et de sortie.][Les diamètres du carter et de la turbine.]
 ][

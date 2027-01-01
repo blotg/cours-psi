@@ -42,19 +42,19 @@
 
         On notera $P_1$, $S_1$ et $v_1$ les pression, surface et vitesse en amont et $P_2$, $S_2$ et $v_2$ les pression, surface et vitesse en aval de l'écoulement.
 
-        #question[
+        #question(réponse: [$P_1 S_1 ex$])[
             Exprimer la force pressante qui s'exerce sur $("S"^*)$ en amont.
         ][
             L'écoulement est unidimensionnel, donc la pression est uniforme sur toute section droite de la canalisation. En amont, la force pressante est motrice : $P_1 S_1 ex$.
         ]
 
-        #question[
+        #question(réponse: [$-P_2 S_2 ex$])[
             Exprimer la force pressante qui s'exerce sur $("S"^*)$ en aval.
         ][
             De même, en aval, la force pressante est résistante : $-P_2 S_2 ex$.
         ]
 
-        #question[
+        #question(réponse: [$-va(F)$])[
             On note $va(F)$ la force exercée par $("S"^*)$ sur la canalisation. Quelle force exerce la canalisation sur $("S"^*)$ ?
         ][
             $-va(F)$, d'après le principe des actions réciproques (troisième loi de Newton).
@@ -65,19 +65,19 @@
 
 // Cahier : la quantité de mouvement « qui sort de (S*) », puis « qui entre
 // dans (S*) » ; or (S*) est un système fermé, c'est (S) que le fluide traverse.
-#question[
+#question(réponse: [$D_m va(v_2) dd(t)$])[
     On note $D_m$ le débit massique entrant et sortant de la canalisation. Exprimer la quantité de mouvement qui sort de (S) pendant une durée élémentaire $dd(t)$.
 ][
     La masse élémentaire $D_m dd(t)$ sort en aval à la vitesse $va(v_2)$ pendant la durée $dd(t)$ : elle emporte la quantité de mouvement $D_m va(v_2) dd(t)$.
 ]
 
-#question[
+#question(réponse: [$D_m va(v_1) dd(t)$])[
     Exprimer la quantité de mouvement qui entre dans (S) pendant la même durée élémentaire $dd(t)$.
 ][
     La masse élémentaire $D_m dd(t)$ entre en amont à la vitesse $va(v_1)$ pendant la durée $dd(t)$ : elle apporte la quantité de mouvement $D_m va(v_1) dd(t)$.
 ]
 
-#question[
+#question(réponse: [$va(F) = (P_1 S_1 - P_2 S_2) ex$])[
     Par application du théorème de la quantité de mouvement $dv(va(p)^*, t) = sum va(F)_"ext"$ à $("S"^*)$, exprimer $va(F)$ si l'écoulement est lent et horizontal. _On ne prendra en compte dans cette question que les forces horizontales._
 ][
     // Cahier : « … = P₁S₁ - P₂S₂ - F puisque v₁ et v₂ peuvent être négligées » ;
@@ -87,7 +87,7 @@
     L'écoulement est lent : on néglige le membre de gauche, et $va(F) = (P_1 S_1 - P_2 S_2) ex$.
 ]
 
-#question[
+#question(réponse: [$F = #quan[200 N]$])[
     La formule de Bernoulli assure que $P_1 = P_2 = P$. Calculer $F = norm(va(F))$ si $P = #quan[2 bar]$ et $S_2 = S_1 slash 2 = #quan[10 cm^2]$.
 ][
     $F = P (S_1 - S_2) = P S_2 = #num("2e5") times #num("10e-4") = #quan[200 N]$

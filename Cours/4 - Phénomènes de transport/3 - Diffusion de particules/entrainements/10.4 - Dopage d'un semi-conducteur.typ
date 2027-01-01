@@ -13,13 +13,13 @@ $ n(x, t) = K/sqrt(t) exp(-(a x^2)/t) $
 À tout instant, le nombre total $N$ d'atomes de dopage par unité de surface vérifie l'égalité
 $ N = integral_0^(+infinity) n(x, t) dd(x) = alpha op("erf")(+infinity) quad "où, par définition," quad op("erf")(u) = 2/sqrt(pi) integral_0^u exp(-x^2) dd(x) $
 
-#question[
+#question(réponse: [$dd(x) = dd(u) sqrt(t/a)$])[
     Pour le changement de variable $u = x sqrt(a/t)$, exprimer $dd(x)$ en fonction de $dd(u)$ (à $t$ fixé).
 ][
     $x = u sqrt(t/a)$, donc $dd(x) = dd(u) sqrt(t/a)$.
 ]
 
-#question[
+#question(réponse: [$N = K/2 sqrt(pi/a) op("erf")(+infinity)$])[
     En déduire l'expression de $N$ en fonction de $K$, $a$ et $op("erf")(+infinity)$.
 ][
     Comme $u^2 = (a x^2)/t$,
@@ -28,7 +28,7 @@ $ N = integral_0^(+infinity) n(x, t) dd(x) = alpha op("erf")(+infinity) quad "o�
     $
 ]
 
-#question[
+#question(réponse: [$alpha = K/2 sqrt(pi/a)$])[
     En déduire l'expression de $alpha$ en fonction de $K$ et $a$.
 ][
     Par identification, $alpha = K/2 sqrt(pi/a)$.

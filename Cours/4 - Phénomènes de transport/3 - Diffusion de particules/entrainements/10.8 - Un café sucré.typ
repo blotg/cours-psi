@@ -34,14 +34,14 @@
     [
         L'équation de diffusion caractérise l'évolution temporelle de la densité particulaire due au phénomène de diffusion. En raisonnant en ordres de grandeur, cette équation fait le lien entre un temps caractéristique $tau$ et une longueur caractéristique de diffusion $L$ : on a $L = sqrt(D tau)$.
 
-        #question[
+        #question(réponse: [$tau approx #qty(L * L / D, "s", chiffres: 1) approx #calc.round(L * L / D / 86400) "jours"$])[
             Le coefficient de diffusion du sucre dans le café vaut $D = #quan[4e-10 m^2/s]$. Déterminer le temps caractéristique de diffusion du sucre dans la tasse de café ci-contre.
         ][
             $ tau = L^2/D = (#quan[4e-2 m])^2/#quan[4e-10 m^2/s] = #qty(L * L / D, "s", chiffres: 1) approx #calc.round(L * L / D / 86400) "jours" $
             Mieux vaut « mélanger » son café, c'est-à-dire créer un transport par convection !
         ]
 
-        #question[
+        #question(réponse: [Le sel diffuse cinq fois plus vite])[
             Un farceur a remplacé la sucrière par une salière. Sachant que le coefficient de diffusion du sel dans le café vaut $D_"sel" = #quan[20e-10 m^2/s]$, comparer le temps caractéristique de diffusion du sel à celui du sucre dans une tasse de café identique.
         ][
             $tau_"sel"/tau = D/D_"sel" = 1/5$ : le sel diffuse cinq fois plus vite, car ses ions sont plus petits que les molécules de sucre, donc plus mobiles. Le temps caractéristique reste de plusieurs jours.

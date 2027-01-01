@@ -17,19 +17,19 @@ On fait l'acquisition, à #quan[25 °C], de la courbe $i$–$E$ du couple #cpl("
 - On constate que le courant en oxydation devient non nul quand le potentiel de l'électrode devient supérieur à $V_"ox" = #quan[0.2 V]$.
 - De même, le courant devient non nul en réduction quand le potentiel de l'électrode devient inférieur à $V_"red" = #quan[-0.5 V]$.
 
-#question[
+#question(réponse: [Lent])[
     Dans les conditions de l'expérience, le couple #cpl("HSO4^-", "SO2") est-il lent ou rapide ?
 ][
     $V_"ox" != V_"red"$ : entre ces deux potentiels, le courant est nul. Le couple est donc lent.
 ]
 
-#question[
+#question(réponse: auto)[
     Écrire la demi-équation d'oxydoréduction associée au couple #cpl("HSO4^-", "SO2").
 ][
     #ce("HSO4^- + 3 H+ + 2 e^- = SO2 + 2 H2O")
 ]
 
-#question[
+#question(réponse: [$#E-ox = #quan[0.13 V]$])[
     Calculer la valeur du potentiel de Nernst dans les conditions de l'expérience.
 ][
     $
@@ -37,13 +37,13 @@ On fait l'acquisition, à #quan[25 °C], de la courbe $i$–$E$ du couple #cpl("
     $
 ]
 
-#question[
+#question(réponse: [$eta_(a,0) = #quan[0.07 V]$])[
     Déterminer le surpotentiel anodique à courant nul $eta_(a,0)$ dans les conditions expérimentales proposées.
 ][
     $eta_(a,0) = V_"ox" - #E-ox = #num("0.20") - #num("0.13") = #quan[0.07 V]$
 ]
 
-#question[
+#question(réponse: [$eta_(c,0) = #quan[-0.63 V]$])[
     Déterminer le surpotentiel cathodique à courant nul $eta_(c,0)$ dans les conditions expérimentales proposées.
 ][
     $eta_(c,0) = V_"red" - #E-ox = #num("-0.50") - #num("0.13") = #quan[-0.63 V]$

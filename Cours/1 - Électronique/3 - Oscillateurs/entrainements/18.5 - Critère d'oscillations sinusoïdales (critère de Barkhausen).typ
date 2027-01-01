@@ -10,28 +10,28 @@ On considère un oscillateur constitué d'un filtre passe-bande et d'un amplific
 $ underline(H_"f") = H_0/(1 + j Q (omega/omega_0 - omega_0/omega)) $
 L'équation différentielle associée s'écrit alors : $dv(u, t, 2) + omega_0/Q (1 - H_0 A) dv(u, t) + omega_0^2 u = 0$.
 
-#question[
+#question(réponse: [ⓑ])[
     Pour que des oscillations apparaissent, indiquer l'état que doit avoir le montage bouclé.
     #choix[stable][instable]
 ][
     Réponse ⓑ. Si le système est stable, il y a amortissement, donc pas d'oscillations.
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     Indiquer la condition pratique de démarrage des oscillations.
     #choix[$H_0 A > 1$][$H_0 A = 1$][$H_0 A < 1$]
 ][
     Réponse ⓐ. Pour démarrer, il faut qu'il y ait amplification et non amortissement : le coefficient de $dv(u, t)$ dans l'équation différentielle doit être négatif, donc $1 - H_0 A < 0$.
 ]
 
-#question[
+#question(réponse: [ⓒ])[
     Que vaut alors la pulsation des oscillations si celles-ci sont quasi sinusoïdales ?
     #choix[$omega_0 (1 - H_0 A)$][$(omega_0 (1 - H_0 A))/Q$][$omega_0$]
 ][
     Réponse ⓒ. Les oscillations sinusoïdales sont décrites par l'équation différentielle $dv(u, t, 2) + omega_0^2 u = 0$, de pulsation $omega_0$.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Quelles sont les conditions pour que le système soit le siège d'oscillations *parfaitement* sinusoïdales ?
     #choix(colonnes: 3)[$H_0 A > 1$ et $omega = omega_0$][$H_0 A = 1$ et $omega = omega_0$][$H_0 A < 1$ et $omega = omega_0$][$H_0 A > 1$ et $omega eq.not omega_0$][$H_0 A = 1$ et $omega eq.not omega_0$][$H_0 A < 1$ et $omega eq.not omega_0$]
 ][

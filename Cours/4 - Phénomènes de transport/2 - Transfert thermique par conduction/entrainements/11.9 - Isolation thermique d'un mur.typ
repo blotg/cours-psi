@@ -51,11 +51,11 @@
         #grid(
             columns: (1fr, 1fr),
             column-gutter: 1em,
-            question[$R_"b"$ de la brique ?][
+            question(réponse: [$R_"b" = #qty(Rb, "K/W", chiffres: 2)$])[$R_"b"$ de la brique ?][
                 La surface de brique est $S = S_"tot" - S_"f" = #quan[6.3 m^2]$, donc
                 $ R_"b" = e_"b"/(lambda_"b" S) = #qty(Rb, "K/W", chiffres: 2) $
             ],
-            question[$R_"i"$ de l'isolant ?][
+            question(réponse: [$R_"i" = #qty(calc.round(Ri, digits: 2), "K/W")$])[$R_"i"$ de l'isolant ?][
                 $ R_"i" = e_"i"/(lambda_"i" S) = #qty(calc.round(Ri, digits: 2), "K/W") $
             ],
         )
@@ -71,7 +71,7 @@
     fils(R, (..points) => line(..points, stroke: 0.6pt))
 })
 
-#question[
+#question(réponse: [ⓒ])[
     Parmi les montages suivants, lequel correspond à la situation étudiée ?
     #align(center, grid(
         columns: 3,
@@ -110,14 +110,14 @@
     Réponse ⓒ. Le même flux thermique traverse la brique puis l'isolant : ils sont en série. Le mur et la fenêtre sont soumis au même écart de température : ils sont en parallèle.
 ]
 
-#question[
+#question(réponse: [$R_"th,tot" = #qty(calc.round(Rtot, digits: 2), "K/W")$])[
     Quelle est la résistance thermique globale $R_"th,tot"$ du mur ?
 ][
     La brique et l'isolant ont pour résistance $R_"mur" = R_"b" + R_"i" = #qty(calc.round(Rmur, digits: 2), "K/W")$, en parallèle avec celle de la fenêtre :
     $ R_"th,tot" = (R_"mur" R_"f")/(R_"mur" + R_"f") = #qty(calc.round(Rtot, digits: 2), "K/W") $
 ]
 
-#question[
+#question(réponse: [ⓐ])[
     En considérant que les échanges thermiques ne peuvent se faire qu'à travers cette paroi, quelle puissance thermique $phi$ doit développer le système de chauffage pour maintenir cet écart de température ?
     #choix[#quan[47.5 W]][#quan[475 W]][#quan[4.75 kW]]
 ][

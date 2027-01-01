@@ -11,7 +11,7 @@ On considère différentes associations de dipôles en parallèle, alimentées a
 
 Pour une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'inductance #quan[2.0 mH] :
 
-#question[
+#question(réponse: [ⓑ])[
     Quelle est l'expression correcte de l'impédance (en #unit("Ω")) ?
     #choix[$underline(Z) = (20 j)/(#nb("1.0") - 20 j)$][$underline(Z) = (20 j)/(#nb("1.0") + #nb("2.0") j)$][$underline(Z) = (#nb("1.0") + 20 j)/(#nb("2.0") j)$][$underline(Z) = (#nb("1.0") + #nb("2.0") j)/(20 j)$]
 ][
@@ -23,17 +23,17 @@ Pour une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'ind
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    question[Calculer le module de l'impédance.][
+    question(réponse: [$abs(underline(Z)) = #qty(calc.round(module, digits: 1), "Ω")$])[Calculer le module de l'impédance.][
         $abs(underline(Z)) = 20/sqrt(1^2 + 2^2) thick unit("Ω") = #qty(calc.round(module, digits: 1), "Ω")$
     ],
-    question[Calculer le facteur de puissance.][
+    question(réponse: [$cos(phi) = #num(calc.round(facteur, digits: 2))$])[Calculer le facteur de puissance.][
         $underline(Z) = (20 j (1 - 2 j))/5 thick unit("Ω") = (8 + 4 j) thick unit("Ω")$, donc $cos(phi) = Re(underline(Z))/abs(underline(Z)) = 2/sqrt(5) = #num(calc.round(facteur, digits: 2))$.
     ],
 )
 
 Pour une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'inductance #quan[2.0 mH] et avec un condensateur $C$ de capacité #quan[10 uF], également en parallèle :
 
-#question[
+#question(réponse: [ⓐ])[
     Quelle est l'expression correcte de l'impédance (en #unit("Ω")) ?
     #choix[$underline(Z) = (20 j)/(-#nb("1.0") + #nb("2.0") j)$][$underline(Z) = (20 j)/(#nb("1.0") - 20 j)$][$underline(Z) = (#nb("2.0") + 10 j)/(#nb("1.0") j)$][$underline(Z) = (#nb("1.0") - #nb("2.0") j)/(20 j)$]
 ][
@@ -43,10 +43,10 @@ Pour une résistance $R$ de #quan[10 Ω] en parallèle avec une bobine $L$ d'ind
 #grid(
     columns: (1fr, 1fr),
     column-gutter: 1.5em,
-    question[Calculer le module de l'impédance.][
+    question(réponse: [$abs(underline(Z)) = #qty(calc.round(module, digits: 1), "Ω")$])[Calculer le module de l'impédance.][
         $abs(underline(Z)) = 20/sqrt(1^2 + 2^2) thick unit("Ω") = #qty(calc.round(module, digits: 1), "Ω")$
     ],
-    question[Calculer le facteur de puissance.][
+    question(réponse: [$cos(phi) = #num(calc.round(facteur, digits: 2))$])[Calculer le facteur de puissance.][
         $underline(Z) = (20 j (-1 - 2 j))/5 thick unit("Ω") = (8 - 4 j) thick unit("Ω")$, donc $cos(phi) = 2/sqrt(5) = #num(calc.round(facteur, digits: 2))$.
     ],
 )

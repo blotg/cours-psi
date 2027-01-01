@@ -16,7 +16,7 @@
 
         Le conducteur thermique est le siège d'une production algébrique volumique d'énergie de puissance $p_"prod"$ (effet Joule, réaction chimique, etc.).
 
-        #question[
+        #question(réponse: [$dd(U) = mu c pdv(T, t) S dd(x) dd(t)$])[
             Donner l'expression de la variation d'énergie interne $dd(U)$ de la tranche $dd(x)$ du conducteur entre les instants $t$ et $t+dd(t)$.
         ][
             La tranche est assez fine pour considérer sa température uniforme. D'après la première loi de Joule, $U(t) = mu S dd(x) c T(x, t) + "cste"$, donc
@@ -26,20 +26,20 @@
     tranche,
 )
 
-#question[
+#question(réponse: [$delta Q = lambda pdv(T, x, 2) S dd(x) dd(t)$])[
     Exprimer le transfert thermique algébriquement reçu par la tranche dû aux transferts conductifs.
 ][
     La tranche reçoit $j_Q (x, t) S dd(t)$ en $x$ et $-j_Q (x+dd(x), t) S dd(t)$ en $x+dd(x)$, donc
     $ delta Q = (j_Q (x, t) - j_Q (x+dd(x), t)) S dd(t) = -pdv(j_Q, x) S dd(x) dd(t) = lambda pdv(T, x, 2) S dd(x) dd(t) $
 ]
 
-#question[
+#question(réponse: [$p_"prod" S dd(x) dd(t)$])[
     Donner l'expression de l'énergie produite dans la tranche entre $t$ et $t+dd(t)$.
 ][
     La tranche a pour volume $S dd(x)$, donc l'énergie produite est $p_"prod" S dd(x) dd(t)$.
 ]
 
-#question[
+#question(réponse: [$mu c pdv(T, t) = lambda pdv(T, x, 2) + p_"prod"$])[
     En déduire l'équation aux dérivées partielles vérifiée par $T$.
 ][
     Le bilan d'énergie s'écrit $mu c pdv(T, t) S dd(x) dd(t) = lambda pdv(T, x, 2) S dd(x) dd(t) + p_"prod" S dd(x) dd(t)$. On simplifie :

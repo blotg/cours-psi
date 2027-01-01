@@ -87,13 +87,13 @@ En repérage cartésien et dans le plan d'équation $z = 0$, les composantes du 
 ))
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     Quelle carte de champ correspond à l'expression du champ donnée ci-dessus ?
 ][
     La carte ⓑ. Aux points où $x = 0$, le champ s'écrit $va(B) = k y ex$ : il est perpendiculaire à l'axe $(O y)$. Cela élimine ⓐ, où il est parallèle à cet axe, et ⓓ, où il est incliné à #quan[45 °]. Aux points où $y = 0$, il s'écrit $va(B) = k x ey$ : il est perpendiculaire à l'axe $(O x)$, ce qui élimine ⓒ.
 ]
 
-#question[
+#question(réponse: [ⓑ])[
     En ce qui concerne la carte de champ ⓐ, quelle est la proposition valide ?
     #choix[$va(B)("M") = va(B)("N")$][$B("M") < B("N")$][$B("M") > B("N")$]
 ][
